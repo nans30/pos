@@ -23,8 +23,6 @@ import {
   MapThumbnailSvg,
   MenuIcon,
   MoonIcon,
-  PauseIcon,
-  PlayIcon,
   SunIcon,
   UserIcon,
 } from './components/Icons'
@@ -149,12 +147,10 @@ export default function App() {
   const [subEmail, setSubEmail] = useState<string>('')
   const [subMessage, setSubMessage] = useState<string>('')
 
-  // Manifesto kinetic motion state (R-39 pause control + pointer parallax)
-  const [manifestoPaused, setManifestoPaused] = useState<boolean>(false)
+  // Manifesto pointer parallax state
   const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
 
   function handleManifestoMove(event: MouseEvent<HTMLElement>) {
-    if (manifestoPaused) return
     const rect = event.currentTarget.getBoundingClientRect()
     const nx = (event.clientX - rect.left) / rect.width - 0.5
     const ny = (event.clientY - rect.top) / rect.height - 0.5
@@ -561,15 +557,12 @@ export default function App() {
         </section>
 
         {/* CHECKERED CAFE DIVIDER */}
-        <div
-          className={`checker-strip checker-live${manifestoPaused ? ' is-paused' : ''}`}
-          aria-hidden="true"
-        />
+        <div className="checker-strip checker-live" aria-hidden="true" />
 
         {/* SECTION 2: KINETIC MANIFESTO BAND */}
         <section
           id="about"
-          className={`manifesto-band${manifestoPaused ? ' is-paused' : ''}`}
+          className="manifesto-band"
           aria-labelledby="manifesto-heading"
           onMouseMove={handleManifestoMove}
           onMouseLeave={handleManifestoLeave}
@@ -622,25 +615,6 @@ export default function App() {
                 <a href="#menu" className="btn btn-lime manifesto-cta">
                   <span>Explore Full Menu</span>
                 </a>
-                <button
-                  type="button"
-                  className="motion-toggle-pill"
-                  aria-label={manifestoPaused ? 'Play section motion' : 'Pause section motion'}
-                  aria-pressed={manifestoPaused}
-                  onClick={() => setManifestoPaused((prev) => !prev)}
-                >
-                  {manifestoPaused ? (
-                    <>
-                      <PlayIcon width={12} height={12} />
-                      <span>Play Motion</span>
-                    </>
-                  ) : (
-                    <>
-                      <PauseIcon width={12} height={12} />
-                      <span>Pause Motion</span>
-                    </>
-                  )}
-                </button>
               </div>
             </div>
 

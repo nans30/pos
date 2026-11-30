@@ -344,10 +344,13 @@ textarea {
 .btn-dark {
   background-color: var(--forest-950);
   color: var(--cream-100);
+  border-color: rgba(226, 251, 206, 0.28);
 }
 
 .btn-dark:hover:not(:disabled) {
-  background-color: var(--forest-700);
+  background-color: var(--lime-400);
+  color: var(--forest-950);
+  border-color: var(--lime-400);
 }
 
 .btn-outline-light {
