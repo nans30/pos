@@ -95,22 +95,15 @@ export function BrewLoader({
     window.setTimeout(() => setBoosting(false), 180)
   }
 
-  function handleSkip() {
-    if (exiting) return
-    setProgress(100)
-    setExiting(true)
-    window.setTimeout(onComplete, 420)
-  }
-
   // SVG liquid clip height (y=168 empty -> y=54 full)
   const liquidTop = 168 - (progress / 100) * 114
 
   return (
     <div
       className={`brew-loader${exiting ? ' is-exiting' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Preparing Starbucks storefront"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Starbucks storefront"
     >
       <div className="brew-loader-top">
         <div className="brew-brand-row">
@@ -118,9 +111,7 @@ export function BrewLoader({
           <span className="brew-brand-name">STARBUCKS</span>
         </div>
 
-        <button type="button" className="brew-skip-btn" onClick={handleSkip}>
-          Skip Intro
-        </button>
+        <span className="brew-picks-label">PREPARING MENU</span>
       </div>
 
       <div className="brew-loader-center">
