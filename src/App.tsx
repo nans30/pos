@@ -15,6 +15,8 @@ import {
   CloseIcon,
   MapThumbnailSvg,
   MenuIcon,
+  MoonIcon,
+  SunIcon,
   UserIcon,
 } from './components/Icons'
 
@@ -57,6 +59,18 @@ export default function App() {
 
   const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('starbuck-theme')
+      if (saved === 'light' || saved === 'dark') return saved
+    }
+    return 'dark'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    window.localStorage.setItem('starbuck-theme', theme)
+  }, [theme])
 
   // Hero state
   const [heroDrinkId, setHeroDrinkId] = useState<string>(heroDrinks[0].id)
@@ -319,6 +333,26 @@ export default function App() {
 
           <div className="header-actions">
             <span className="header-phone">(212) 555-0148</span>
+
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={theme === 'light'}
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            >
+              {theme === 'dark' ? (
+                <>
+                  <SunIcon width={18} height={18} />
+                  <span className="theme-toggle-label">Light</span>
+                </>
+              ) : (
+                <>
+                  <MoonIcon width={18} height={18} />
+                  <span className="theme-toggle-label">Dark</span>
+                </>
+              )}
+            </button>
 
             <button
               type="button"
@@ -834,10 +868,10 @@ export default function App() {
         <section id="branches" className="branches-section" aria-labelledby="branches-heading">
           <div className="container">
             <div className="editorial-header">
-              <h2 id="branches-heading" className="editorial-title" style={{ color: '#FFFDEE' }}>
+              <h2 id="branches-heading" className="editorial-title branches-title">
                 OUR BRANCHES
               </h2>
-              <p className="editorial-script-sub" style={{ color: '#E3EF26' }}>
+              <p className="editorial-script-sub branches-script">
                 Visit a Neighborhood Bar
               </p>
             </div>
