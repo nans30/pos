@@ -7,17 +7,51 @@ interface BrewLoaderProps {
   onSelectDrink: (drinkId: string) => void
 }
 
-const QUICK_PICKS = [
-  { id: 'mocha-frapp', label: 'Mocha' },
-  { id: 'caramel-latte', label: 'Caramel' },
-  { id: 'hazelnut-brew', label: 'Hazelnut' },
+interface QuickPick {
+  id: string
+  label: string
+  title: string
+  liquidColor: string
+  waveColor: string
+  swirlColor: string
+  stageVerb: string
+}
+
+const QUICK_PICKS: QuickPick[] = [
+  {
+    id: 'mocha-frapp',
+    label: 'Mocha',
+    title: 'MOCHA FRAPP',
+    liquidColor: '#4A2511',
+    waveColor: '#9C6644',
+    swirlColor: '#2B1308',
+    stageVerb: 'dark cocoa & roast',
+  },
+  {
+    id: 'caramel-latte',
+    label: 'Caramel',
+    title: 'CARAMEL LATTE',
+    liquidColor: '#C57B27',
+    waveColor: '#F3C677',
+    swirlColor: '#8B4F10',
+    stageVerb: 'golden caramel swirl',
+  },
+  {
+    id: 'hazelnut-brew',
+    label: 'Hazelnut',
+    title: 'HAZELNUT BREW',
+    liquidColor: '#6F4E37',
+    waveColor: '#D4A373',
+    swirlColor: '#3E2717',
+    stageVerb: 'toasted hazelnut cold brew',
+  },
 ]
 
-function getBrewStage(progress: number): string {
-  if (progress < 32) return 'Grinding small-batch arabica...'
-  if (progress < 66) return 'Blending chilled micro-ice...'
-  if (progress < 98) return 'Finishing whipped cream pour...'
-  return 'Your cup is ready.'
+function getBrewStage(progress: number, pick: QuickPick): string {
+  if (progress < 32) return `Grinding beans for ${pick.stageVerb}...`
+  if (progress < 66) return `Blending chilled micro-ice with ${pick.label.toLowerCase()}...`
+  if (progress < 98) return `Finishing ${pick.title} whipped pour...`
+  return `${pick.title} is ready.`
 }
 
 export function BrewLoader({
@@ -29,7 +63,9 @@ export function BrewLoader({
   const [exiting, setExiting] = useState<boolean>(false)
   const [boosting, setBoosting] = useState<boolean>(false)
 
-  // Auto-fill timer (smooth ~2.4s default; faster when user clicks/taps to pour)
+  const activePick =
+    QUICK_PICKS.find((p) => p.id === selectedDrinkId) ?? QUICK_PICKS[0]
+
   useEffect(() => {
     if (exiting) return
     if (progress >= 100) {
@@ -42,14 +78,20 @@ export function BrewLoader({
 
     const tick = window.setInterval(() => {
       setProgress((prev) => Math.min(100, prev + 2))
-    }, 48)
+    }, 52)
     return () => window.clearInterval(tick)
   }, [progress, exiting, onComplete])
 
   function handleBoostPour() {
     if (exiting) return
     setBoosting(true)
-    setProgress((prev) => Math.min(100, prev + 16))
+    setProgress((prev) => Math.min(100, prev + 14))
+    window.setTimeout(() => setBoosting(false), 180)
+  }
+
+  function handlePickFlavor(pickId: string) {
+    onSelectDrink(pickId)
+    setBoosting(true)
     window.setTimeout(() => setBoosting(false), 180)
   }
 
@@ -60,8 +102,8 @@ export function BrewLoader({
     window.setTimeout(onComplete, 420)
   }
 
-  // SVG liquid clip height (y=152 empty -> y=44 full)
-  const liquidTop = 152 - (progress / 100) * 108
+  // SVG liquid clip height (y=168 empty -> y=54 full)
+  const liquidTop = 168 - (progress / 100) * 114
 
   return (
     <div
@@ -85,7 +127,7 @@ export function BrewLoader({
         <button
           type="button"
           className={`brew-cup-trigger${boosting ? ' is-boosting' : ''}`}
-          aria-label="Tap cup to pour faster"
+          aria-label={`Tap ${activePick.title} cup to pour faster`}
           onClick={handleBoostPour}
         >
           <svg
@@ -118,21 +160,30 @@ export function BrewLoader({
               strokeWidth="3.5"
             />
 
-            {/* Animated Rising Coffee Liquid */}
+            {/* Animated Rising Flavor-Matched Coffee Liquid */}
             <g clipPath="url(#brew-cup-clip)">
               <rect
                 x="30"
                 y={liquidTop}
                 width="100"
-                height="140"
-                fill="#076653"
-                className="brew-liquid-rect"
+                height="150"
+                fill={activePick.liquidColor}
+                style={{ transition: 'fill 260ms ease, y 120ms linear' }}
               />
               <path
-                d={`M20 ${liquidTop} Q50 ${liquidTop - 7} 80 ${liquidTop} T140 ${liquidTop} L140 185 L20 185 Z`}
-                fill="#E3EF26"
-                opacity="0.35"
-                className="brew-liquid-wave"
+                d={`M20 ${liquidTop} Q50 ${liquidTop - 8} 80 ${liquidTop} T140 ${liquidTop} L140 185 L20 185 Z`}
+                fill={activePick.waveColor}
+                opacity="0.55"
+                style={{ transition: 'fill 260ms ease' }}
+              />
+              <path
+                d={`M38 ${liquidTop + 26} Q72 ${liquidTop + 14} 118 ${liquidTop + 34}`}
+                fill="none"
+                stroke={activePick.swirlColor}
+                strokeWidth="4"
+                strokeLinecap="round"
+                opacity="0.7"
+                style={{ transition: 'stroke 260ms ease' }}
               />
             </g>
 
@@ -149,19 +200,21 @@ export function BrewLoader({
             <rect x="30" y="48" width="100" height="8" rx="4" fill="currentColor" />
 
             {/* Center Emblem Dot */}
-            <circle cx="80" cy="114" r="16" fill="#06231D" stroke="#E3EF26" strokeWidth="2.5" />
+            <circle cx="80" cy="114" r="16" fill="#06231D" stroke={activePick.waveColor} strokeWidth="2.5" />
             <path
               d="M80 105L82 110.5L87.5 111L83.2 114.6L84.6 120L80 117L75.4 120L76.8 114.6L72.5 111L78 110.5L80 105Z"
               fill="#FFFDEE"
             />
           </svg>
-          <span className="brew-tap-hint">Tap cup to pour faster</span>
+          <span className="brew-tap-hint">
+            Brewing {activePick.title} · Tap cup to pour faster
+          </span>
         </button>
 
         <p className="brew-percent" aria-live="polite">
           {String(progress).padStart(2, '0')}%
         </p>
-        <p className="brew-stage-text">{getBrewStage(progress)}</p>
+        <p className="brew-stage-text">{getBrewStage(progress, activePick)}</p>
 
         <div className="brew-progress-track" aria-hidden="true">
           <div
@@ -174,17 +227,14 @@ export function BrewLoader({
           <span className="brew-picks-label">Pick your starting pour:</span>
           <div className="brew-picks-row">
             {QUICK_PICKS.map((pick) => {
-              const active = selectedDrinkId === pick.id
+              const active = activePick.id === pick.id
               return (
                 <button
                   key={pick.id}
                   type="button"
                   className={`brew-pick-pill${active ? ' is-active' : ''}`}
                   aria-pressed={active}
-                  onClick={() => {
-                    onSelectDrink(pick.id)
-                    handleBoostPour()
-                  }}
+                  onClick={() => handlePickFlavor(pick.id)}
                 >
                   {pick.label}
                 </button>
