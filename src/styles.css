@@ -1956,15 +1956,170 @@ textarea {
   animation: modal-pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* =========================================================
+   KINETIC MANIFESTO & LIVE CHECKERBOARD ANIMATIONS (R-19 / R-39)
+   ========================================================= */
+@keyframes checker-glide {
+  from {
+    background-position: 0 0, 0 22px, 22px -22px, -22px 0;
+  }
+  to {
+    background-position: 44px 0, 44px 22px, 66px -22px, 22px 0;
+  }
+}
+
+@keyframes float-cup-left {
+  0%,
+  100% {
+    transform: translate3d(calc(var(--mx, 0px) * -0.7), calc(var(--my, 0px) * -0.7 - 9px), 0) rotate(-3.5deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx, 0px) * -0.7), calc(var(--my, 0px) * -0.7 + 9px), 0) rotate(2.5deg);
+  }
+}
+
+@keyframes float-cup-right {
+  0%,
+  100% {
+    transform: translate3d(calc(var(--mx, 0px) * 0.7), calc(var(--my, 0px) * 0.7 + 9px), 0) rotate(3.5deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx, 0px) * 0.7), calc(var(--my, 0px) * 0.7 - 9px), 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes script-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+
+.checker-live {
+  animation: checker-glide 2.4s linear infinite;
+  will-change: background-position;
+}
+
+.checker-live.is-paused {
+  animation-play-state: paused;
+}
+
+.manifesto-thumb {
+  padding: 0;
+  width: 92px;
+  height: 92px;
+  background-color: var(--forest-950);
+  transition: box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.manifesto-thumb-left {
+  animation: float-cup-left 4.2s ease-in-out infinite;
+}
+
+.manifesto-thumb-right {
+  animation: float-cup-right 4.6s ease-in-out infinite;
+}
+
+.manifesto-thumb:hover {
+  box-shadow: 0 18px 34px rgba(6, 35, 29, 0.45);
+}
+
+.manifesto-script-live {
+  display: inline-block;
+  animation: script-sway 3.8s ease-in-out infinite;
+}
+
+.manifesto-band.is-paused .manifesto-thumb-left,
+.manifesto-band.is-paused .manifesto-thumb-right,
+.manifesto-band.is-paused .manifesto-script-live {
+  animation-play-state: paused;
+}
+
+.manifesto-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.manifesto-inner.is-visible .m-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.m-accent {
+  color: var(--lime-400);
+  transition: color 220ms ease;
+}
+
+[data-theme='light'] .manifesto-band .m-accent {
+  color: var(--lm-lime);
+}
+
+.manifesto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.manifesto-cta {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 220ms ease;
+}
+
+.manifesto-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(6, 35, 29, 0.34);
+}
+
+.motion-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 253, 238, 0.4);
+  background-color: rgba(6, 35, 29, 0.45);
+  color: var(--cream-100);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.motion-toggle-pill:hover {
+  background-color: var(--forest-950);
+  border-color: var(--lime-400);
+}
+
 /* R-39: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .m-line {
     opacity: 1;
     transform: none;
+  }
+
+  .checker-live,
+  .manifesto-thumb-left,
+  .manifesto-thumb-right,
+  .manifesto-script-live {
+    animation: none !important;
   }
 
   *,

@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type MouseEvent,
+} from 'react'
 import {
   BRANCHES,
   CAFE_PASSES,
@@ -16,6 +23,8 @@ import {
   MapThumbnailSvg,
   MenuIcon,
   MoonIcon,
+  PauseIcon,
+  PlayIcon,
   SunIcon,
   UserIcon,
 } from './components/Icons'
@@ -139,6 +148,22 @@ export default function App() {
   // Newsletter state
   const [subEmail, setSubEmail] = useState<string>('')
   const [subMessage, setSubMessage] = useState<string>('')
+
+  // Manifesto kinetic motion state (R-39 pause control + pointer parallax)
+  const [manifestoPaused, setManifestoPaused] = useState<boolean>(false)
+  const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
+
+  function handleManifestoMove(event: MouseEvent<HTMLElement>) {
+    if (manifestoPaused) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const nx = (event.clientX - rect.left) / rect.width - 0.5
+    const ny = (event.clientY - rect.top) / rect.height - 0.5
+    setParallax({ x: Number((nx * 24).toFixed(1)), y: Number((ny * 18).toFixed(1)) })
+  }
+
+  function handleManifestoLeave() {
+    setParallax({ x: 0, y: 0 })
+  }
 
   // Escape closes dialogs & drawers (R-26, R-32)
   useEffect(() => {
@@ -536,40 +561,105 @@ export default function App() {
         </section>
 
         {/* CHECKERED CAFE DIVIDER */}
-        <div className="checker-strip" aria-hidden="true" />
+        <div
+          className={`checker-strip checker-live${manifestoPaused ? ' is-paused' : ''}`}
+          aria-hidden="true"
+        />
 
-        {/* SECTION 2: CENTERED MANIFESTO BAND */}
-        <section id="about" className="manifesto-band" aria-labelledby="manifesto-heading">
+        {/* SECTION 2: KINETIC MANIFESTO BAND */}
+        <section
+          id="about"
+          className={`manifesto-band${manifestoPaused ? ' is-paused' : ''}`}
+          aria-labelledby="manifesto-heading"
+          onMouseMove={handleManifestoMove}
+          onMouseLeave={handleManifestoLeave}
+          style={
+            {
+              '--mx': `${parallax.x}px`,
+              '--my': `${parallax.y}px`,
+            } as CSSProperties
+          }
+        >
           <div className="container manifesto-inner reveal" data-reveal>
-            <div className="manifesto-thumb">
+            <button
+              type="button"
+              className="manifesto-thumb manifesto-thumb-left"
+              aria-label="Preview Caramel Latte in hero"
+              onClick={() => {
+                setHeroDrinkId('caramel-latte')
+                window.location.hash = '#home'
+              }}
+            >
               <img
                 src="/images/caramel-latte.jpg"
                 alt="Caramel Latte Frappuccino thumbnail"
-                width={84}
-                height={84}
+                width={92}
+                height={92}
               />
-            </div>
+            </button>
 
             <div className="manifesto-copy-wrap">
-              <p className="manifesto-script">Starbucks Craft</p>
-              <h2 id="manifesto-heading" className="manifesto-text">
-                WAS CREATED FROM A SIMPLE IDEA: TO MAKE SMALL-BATCH ICED COFFEE
-                ACCESSIBLE TO EVERYONE. WHAT STARTED AS A PASSION FOR FRESH
-                ROASTING AND BALANCED BLENDS HAS GROWN INTO YOUR DAILY POUR.
+              <p className="manifesto-script manifesto-script-live">Starbucks Craft</p>
+              <h2 id="manifesto-heading" className="manifesto-text manifesto-lines">
+                <span className="m-line" style={{ '--d': '0ms' } as CSSProperties}>
+                  WAS CREATED FROM A SIMPLE IDEA: TO MAKE
+                </span>
+                <span className="m-line" style={{ '--d': '90ms' } as CSSProperties}>
+                  <span className="m-accent">SMALL-BATCH</span> ICED COFFEE ACCESSIBLE TO
+                </span>
+                <span className="m-line" style={{ '--d': '180ms' } as CSSProperties}>
+                  EVERYONE. WHAT STARTED AS A PASSION FOR
+                </span>
+                <span className="m-line" style={{ '--d': '270ms' } as CSSProperties}>
+                  <span className="m-accent">FRESH ROASTING</span> AND BALANCED BLENDS HAS
+                </span>
+                <span className="m-line" style={{ '--d': '360ms' } as CSSProperties}>
+                  GROWN INTO YOUR <span className="m-accent">DAILY POUR.</span>
+                </span>
               </h2>
-              <a href="#menu" className="btn btn-lime">
-                Explore Full Menu
-              </a>
+
+              <div className="manifesto-actions">
+                <a href="#menu" className="btn btn-lime manifesto-cta">
+                  <span>Explore Full Menu</span>
+                </a>
+                <button
+                  type="button"
+                  className="motion-toggle-pill"
+                  aria-label={manifestoPaused ? 'Play section motion' : 'Pause section motion'}
+                  aria-pressed={manifestoPaused}
+                  onClick={() => setManifestoPaused((prev) => !prev)}
+                >
+                  {manifestoPaused ? (
+                    <>
+                      <PlayIcon width={12} height={12} />
+                      <span>Play Motion</span>
+                    </>
+                  ) : (
+                    <>
+                      <PauseIcon width={12} height={12} />
+                      <span>Pause Motion</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="manifesto-thumb">
+            <button
+              type="button"
+              className="manifesto-thumb manifesto-thumb-right"
+              aria-label="Preview Hazelnut Cold Brew in hero"
+              onClick={() => {
+                setHeroDrinkId('hazelnut-brew')
+                window.location.hash = '#home'
+              }}
+            >
               <img
                 src="/images/hazelnut-brew.jpg"
                 alt="Hazelnut Cold Brew thumbnail"
-                width={84}
-                height={84}
+                width={92}
+                height={92}
               />
-            </div>
+            </button>
           </div>
         </section>
 
