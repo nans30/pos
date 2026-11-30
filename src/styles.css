@@ -386,9 +386,9 @@ textarea {
 
 .hero-stacked-h1 {
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 7.6vw, 6.2rem);
+  font-size: clamp(2.65rem, 8.2vw, 6.2rem);
   font-weight: 900;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--cream-100);
@@ -403,7 +403,7 @@ textarea {
   color: var(--lime-400);
   border: 2px solid var(--lime-400);
   border-radius: 8px;
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-size: clamp(1.65rem, 4.8vw, 3.4rem);
   line-height: 1;
 }
 
@@ -1466,6 +1466,8 @@ textarea {
 
 .modal-panel {
   width: min(100%, 480px);
+  max-height: 90dvh;
+  overflow-y: auto;
   background-color: var(--forest-900);
   color: var(--cream-100);
   border: 1.5px solid rgba(226, 251, 206, 0.35);
@@ -1570,29 +1572,62 @@ textarea {
   font-weight: 600;
 }
 
-/* Responsive Breakpoints (R-03) */
+/* Responsive Breakpoints (R-03 & antislop-layoutmobile) */
 @media (max-width: 1024px) {
   .poster-hero-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 24px;
   }
 
   .hero-right-col {
     grid-column: 1 / -1;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     text-align: left;
+    gap: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(226, 251, 206, 0.18);
+  }
+
+  .hero-tag-row {
+    justify-content: flex-start;
   }
 
   .poster-trio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poster-card-receipt {
+    grid-column: 1 / -1;
+    max-width: 460px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .branches-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 820px) {
+  .header-inner {
+    min-height: 64px;
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
   .desktop-nav,
   .header-phone {
     display: none;
@@ -1602,33 +1637,134 @@ textarea {
     display: inline-flex;
   }
 
+  .poster-hero {
+    padding: 24px 0 36px;
+  }
+
   .poster-hero-grid,
   .manifesto-inner,
   .craft-grid,
-  .branches-grid,
   .contact-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-right-col {
-    flex-direction: column;
-    align-items: flex-start;
+  .hero-center-stage {
+    padding-inline: 8px;
+  }
+
+  .hero-cup-card {
+    width: min(100%, 310px);
   }
 
   .quick-order-circle {
-    right: 8px;
-    bottom: 72px;
+    width: 90px;
+    height: 90px;
+    font-size: 1rem;
+    right: 4px;
+    bottom: 66px;
   }
 
+  .hero-right-col {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .pixel-corner-motif,
   .manifesto-thumb {
     display: none;
+  }
+
+  .checker-strip {
+    height: 32px;
+    background-size: 32px 32px;
+    background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+  }
+
+  .manifesto-band,
+  .poster-trio-section,
+  .menu-section,
+  .craft-section,
+  .branches-section,
+  .contact-section {
+    padding: 48px 0;
+  }
+
+  .poster-trio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-card {
+    min-height: auto;
+  }
+
+  .poster-card-receipt {
+    max-width: none;
   }
 }
 
 @media (max-width: 560px) {
+  .container {
+    width: min(100% - 24px, var(--container-max));
+  }
+
+  .brand-link {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-pill-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .hero-pill-btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 10px;
+  }
+
+  .menu-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
   .menu-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .editorial-card {
+    padding: 16px;
+  }
+
+  .customizer-panel,
+  .contact-card,
+  .thankyou-card,
+  .modal-panel,
+  .drawer-panel {
+    padding: 20px;
+  }
+
+  .customizer-summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .customizer-summary .btn {
+    width: 100%;
+  }
+
+  .ticket-card {
+    padding: 20px 18px;
   }
 
   .branch-card {
@@ -1637,11 +1773,20 @@ textarea {
 
   .branch-map {
     width: 100%;
-    height: 110px;
+    height: 112px;
   }
 
   .subscribe-form {
     flex-direction: column;
+  }
+
+  .subscribe-form .btn {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
   }
 }
 
