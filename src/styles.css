@@ -894,8 +894,8 @@ textarea {
    PAPER & FOREST BANDS (MENU, CUSTOMIZER, BRANCHES, CONTACT)
    ========================================================= */
 .paper-band {
-  background-color: var(--cream-100);
-  color: var(--forest-950);
+  background-color: var(--forest-900);
+  color: var(--cream-100);
 }
 
 .forest-band {
@@ -925,11 +925,11 @@ textarea {
 }
 
 .paper-band .editorial-title {
-  color: var(--forest-900);
+  color: var(--cream-100);
 }
 
 .paper-band .editorial-script-sub {
-  color: var(--forest-700);
+  color: var(--lime-400);
 }
 
 .forest-band .editorial-title {
@@ -957,22 +957,24 @@ textarea {
   min-height: 44px;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--forest-700);
-  background-color: transparent;
-  color: var(--forest-950);
+  border: 1.5px solid rgba(226, 251, 206, 0.35);
+  background-color: var(--forest-950);
+  color: var(--cream-100);
   font-size: 0.86rem;
   font-weight: 700;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .filter-pill:hover {
-  background-color: var(--mint-soft);
+  background-color: var(--forest-700);
+  border-color: var(--lime-400);
+  transform: translateY(-2px);
 }
 
 .filter-pill.is-active {
-  background-color: var(--forest-950);
-  border-color: var(--forest-950);
-  color: var(--lime-400);
+  background-color: var(--lime-400);
+  border-color: var(--lime-400);
+  color: var(--forest-950);
 }
 
 .menu-search-bar {
@@ -988,7 +990,7 @@ textarea {
 .menu-search-label {
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--forest-900);
+  color: var(--mint-soft);
 }
 
 .menu-search-input {
@@ -996,9 +998,13 @@ textarea {
   min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--forest-700);
-  background-color: var(--white);
-  color: var(--forest-950);
+  border: 1.5px solid rgba(226, 251, 206, 0.38);
+  background-color: var(--forest-950);
+  color: var(--cream-100);
+}
+
+.menu-search-input::placeholder {
+  color: rgba(226, 251, 206, 0.65);
 }
 
 .menu-grid {
@@ -1009,20 +1015,21 @@ textarea {
 
 .editorial-card {
   position: relative;
-  background-color: var(--white);
-  color: var(--forest-950);
-  border: 1.5px solid rgba(7, 102, 83, 0.24);
+  background-color: var(--forest-950);
+  color: var(--cream-100);
+  border: 1.5px solid rgba(226, 251, 206, 0.22);
   border-radius: var(--radius-md);
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: transform var(--transition-med), box-shadow var(--transition-med);
+  transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-fast);
 }
 
 .editorial-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-card);
+  border-color: var(--lime-400);
+  box-shadow: var(--shadow-elevated);
 }
 
 .card-price-tag {
@@ -1031,11 +1038,11 @@ textarea {
   right: 12px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background-color: var(--forest-950);
-  color: var(--lime-400);
+  background-color: var(--lime-400);
+  color: var(--forest-950);
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .card-media {
@@ -1054,12 +1061,12 @@ textarea {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--forest-950);
+  color: var(--cream-100);
 }
 
 .card-desc {
   font-size: 0.86rem;
-  color: var(--forest-800);
+  color: var(--mint-soft);
 }
 
 .card-spec-list {
@@ -1071,8 +1078,8 @@ textarea {
 .card-spec-chip {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background-color: var(--mint-soft);
-  color: var(--forest-950);
+  background-color: var(--forest-800);
+  color: var(--mint-soft);
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -1082,10 +1089,22 @@ textarea {
   padding-top: 6px;
 }
 
-.state-panel {
-  background-color: var(--white);
+.editorial-card .btn-dark {
+  background-color: var(--lime-400);
   color: var(--forest-950);
-  border: 1.5px dashed var(--forest-700);
+  border-color: var(--lime-400);
+}
+
+.editorial-card .btn-dark:hover {
+  background-color: var(--cream-100);
+  color: var(--forest-950);
+  border-color: var(--cream-100);
+}
+
+.state-panel {
+  background-color: var(--forest-950);
+  color: var(--cream-100);
+  border: 1.5px dashed var(--lime-400);
   border-radius: var(--radius-md);
   padding: 36px 24px;
   text-align: center;
@@ -1344,9 +1363,9 @@ textarea {
 }
 
 .contact-card {
-  background-color: var(--white);
-  color: var(--forest-950);
-  border: 1.5px solid rgba(7, 102, 83, 0.24);
+  background-color: var(--forest-950);
+  color: var(--cream-100);
+  border: 1.5px solid rgba(226, 251, 206, 0.24);
   border-radius: var(--radius-lg);
   padding: 32px;
 }
@@ -1356,6 +1375,7 @@ textarea {
   font-size: 2rem;
   font-weight: 900;
   margin-bottom: 18px;
+  color: var(--cream-100);
 }
 
 .form-field {
@@ -1370,7 +1390,7 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--forest-950);
+  color: var(--mint-soft);
 }
 
 .form-input {
@@ -1378,9 +1398,21 @@ textarea {
   min-height: 44px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--forest-700);
-  background-color: var(--white);
+  border: 1.5px solid rgba(226, 251, 206, 0.35);
+  background-color: var(--forest-900);
+  color: var(--cream-100);
+}
+
+.contact-card .btn-dark {
+  background-color: var(--lime-400);
   color: var(--forest-950);
+  border-color: var(--lime-400);
+}
+
+.contact-card .btn-dark:hover {
+  background-color: var(--cream-100);
+  color: var(--forest-950);
+  border-color: var(--cream-100);
 }
 
 .form-textarea {
@@ -2504,12 +2536,14 @@ textarea {
 }
 
 [data-theme='light'] .filter-pill {
+  background-color: var(--lm-white);
   border-color: rgba(34, 79, 16, 0.35);
   color: var(--lm-ink);
 }
 
 [data-theme='light'] .filter-pill:hover {
   background-color: var(--lm-ivory);
+  border-color: var(--lm-forest);
 }
 
 [data-theme='light'] .filter-pill.is-active {
@@ -2518,9 +2552,37 @@ textarea {
   color: var(--lm-ivory);
 }
 
+[data-theme='light'] .menu-search-label {
+  color: var(--lm-forest);
+}
+
+[data-theme='light'] .menu-search-input {
+  background-color: var(--lm-white);
+  border-color: rgba(34, 79, 16, 0.35);
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .menu-search-input::placeholder {
+  color: rgba(13, 13, 13, 0.55);
+}
+
 [data-theme='light'] .editorial-card {
   background-color: var(--lm-canvas);
+  color: var(--lm-ink);
   border-color: rgba(34, 79, 16, 0.16);
+}
+
+[data-theme='light'] .editorial-card:hover {
+  border-color: var(--lm-forest);
+  box-shadow: 0 14px 28px rgba(13, 13, 13, 0.1);
+}
+
+[data-theme='light'] .card-title {
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .card-desc {
+  color: var(--lm-forest);
 }
 
 [data-theme='light'] .card-price-tag {
@@ -2531,6 +2593,43 @@ textarea {
 [data-theme='light'] .card-spec-chip {
   background-color: var(--lm-ivory);
   color: var(--lm-forest);
+}
+
+[data-theme='light'] .editorial-card .btn-dark,
+[data-theme='light'] .contact-card .btn-dark {
+  background-color: var(--lm-ink);
+  color: var(--lm-white);
+  border-color: var(--lm-ink);
+}
+
+[data-theme='light'] .editorial-card .btn-dark:hover,
+[data-theme='light'] .contact-card .btn-dark:hover {
+  background-color: var(--lm-forest);
+  color: var(--lm-lime);
+  border-color: var(--lm-forest);
+}
+
+[data-theme='light'] .state-panel {
+  background-color: var(--lm-canvas);
+  color: var(--lm-ink);
+  border-color: var(--lm-forest);
+}
+
+[data-theme='light'] .contact-card {
+  background-color: var(--lm-canvas);
+  color: var(--lm-ink);
+  border-color: rgba(34, 79, 16, 0.2);
+}
+
+[data-theme='light'] .contact-heading,
+[data-theme='light'] .form-label {
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .form-input {
+  background-color: var(--lm-white);
+  border-color: rgba(34, 79, 16, 0.35);
+  color: var(--lm-ink);
 }
 
 /* Light Craft & Passes Section */
