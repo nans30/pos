@@ -26,6 +26,7 @@ import {
   SunIcon,
   UserIcon,
 } from './components/Icons'
+import { BrewLoader } from './components/BrewLoader'
 
 interface CartEntry {
   id: string
@@ -66,6 +67,7 @@ export default function App() {
 
   const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
+  const [showLoader, setShowLoader] = useState<boolean>(true)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('starbuck-theme')
@@ -355,6 +357,14 @@ export default function App() {
 
   return (
     <>
+      {showLoader && (
+        <BrewLoader
+          selectedDrinkId={heroDrinkId}
+          onSelectDrink={setHeroDrinkId}
+          onComplete={() => setShowLoader(false)}
+        />
+      )}
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -1163,7 +1173,16 @@ export default function App() {
 
           <div className="footer-bottom">
             <span>Demo coffee storefront built with React &amp; TypeScript.</span>
-            <span>Palette: #06231D · #0C342C · #076653 · #E3EF26 · #E2FBCE · #FFFDEE</span>
+            <button
+              type="button"
+              className="replay-intro-btn"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+                setShowLoader(true)
+              }}
+            >
+              Replay Brew Intro
+            </button>
           </div>
         </div>
       </footer>

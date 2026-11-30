@@ -2185,6 +2185,257 @@ textarea {
   border-color: var(--lime-400);
 }
 
+/* =========================================================
+   INTERACTIVE BREW LOADER SCREEN (DARK & LIGHT MODE)
+   ========================================================= */
+.brew-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--grad-hero);
+  color: var(--cream-100);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1), opacity 420ms ease;
+}
+
+.brew-loader.is-exiting {
+  transform: translateY(-100%);
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+.brew-loader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 40px);
+}
+
+.brew-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brew-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brew-skip-btn {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 253, 238, 0.45);
+  background-color: rgba(6, 35, 29, 0.45);
+  color: var(--cream-100);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.brew-skip-btn:hover {
+  background-color: var(--lime-400);
+  border-color: var(--lime-400);
+  color: var(--forest-950);
+}
+
+.brew-loader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+.brew-cup-trigger {
+  background: transparent;
+  border: none;
+  color: var(--cream-100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brew-cup-trigger:hover {
+  transform: scale(1.04);
+}
+
+.brew-cup-trigger.is-boosting {
+  transform: scale(0.94) rotate(-3deg);
+}
+
+.brew-cup-svg {
+  width: 148px;
+  height: 184px;
+}
+
+.brew-liquid-rect,
+.brew-liquid-wave {
+  transition: y 120ms linear, d 120ms linear;
+}
+
+.brew-tap-hint {
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--lime-400);
+}
+
+.brew-percent {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--cream-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.brew-stage-text {
+  font-size: 0.94rem;
+  color: var(--mint-soft);
+}
+
+.brew-progress-track {
+  width: min(100%, 300px);
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 253, 238, 0.2);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.brew-progress-fill {
+  height: 100%;
+  background-color: var(--lime-400);
+  border-radius: var(--radius-pill);
+  transition: width 90ms linear;
+}
+
+.brew-picks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.brew-picks-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mint-soft);
+}
+
+.brew-picks-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.brew-pick-pill {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(226, 251, 206, 0.45);
+  background-color: rgba(6, 35, 29, 0.5);
+  color: var(--cream-100);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background-color 170ms ease, color 170ms ease, transform 170ms ease;
+}
+
+.brew-pick-pill:hover {
+  border-color: var(--lime-400);
+  transform: translateY(-2px);
+}
+
+.brew-pick-pill.is-active {
+  background-color: var(--lime-400);
+  border-color: var(--lime-400);
+  color: var(--forest-950);
+}
+
+.brew-loader-checker {
+  height: 28px;
+  width: 100%;
+  background-color: var(--cream-100);
+  background-image:
+    linear-gradient(45deg, var(--forest-700) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--forest-700) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--forest-700) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--forest-700) 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+  animation: checker-glide 2s linear infinite;
+}
+
+.replay-intro-btn {
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  color: inherit;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+.replay-intro-btn:hover {
+  color: var(--lime-400);
+}
+
+/* Light Mode Overrides for Brew Loader */
+[data-theme='light'] .brew-loader {
+  background: linear-gradient(180deg, #F4F3F8 0%, #EAFFD0 100%);
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .brew-cup-trigger,
+[data-theme='light'] .brew-percent {
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .brew-tap-hint,
+[data-theme='light'] .brew-stage-text,
+[data-theme='light'] .brew-picks-label {
+  color: var(--lm-forest);
+}
+
+[data-theme='light'] .brew-skip-btn,
+[data-theme='light'] .brew-pick-pill {
+  background-color: var(--lm-white);
+  border-color: var(--lm-forest);
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .brew-skip-btn:hover,
+[data-theme='light'] .brew-pick-pill.is-active {
+  background-color: var(--lm-forest);
+  border-color: var(--lm-forest);
+  color: var(--lm-lime);
+}
+
+[data-theme='light'] .brew-progress-track {
+  background-color: rgba(34, 79, 16, 0.18);
+}
+
+[data-theme='light'] .brew-progress-fill {
+  background-color: var(--lm-forest);
+}
+
+[data-theme='light'] .replay-intro-btn:hover {
+  color: var(--lm-ink);
+}
+
 /* R-39: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
