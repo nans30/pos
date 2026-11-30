@@ -118,6 +118,7 @@ export default function App() {
   // Cart drawer state
   const [cart, setCart] = useState<CartEntry[]>([])
   const [cartOpen, setCartOpen] = useState<boolean>(false)
+  const [bagPulse, setBagPulse] = useState<boolean>(false)
   const [checkoutState, setCheckoutState] = useState<'idle' | 'submitting' | 'done'>('idle')
   const [lastOrderRef, setLastOrderRef] = useState<string>('')
 
@@ -153,6 +154,36 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  // Purposeful one-shot scroll reveal (R-19, respects prefers-reduced-motion)
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (nodes.length === 0) return
+
+    if (
+      typeof window === 'undefined' ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      nodes.forEach((node) => node.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    )
+
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
   const cartCount = cart.reduce((sum, entry) => sum + entry.quantity, 0)
   const cartSubtotal = cart.reduce(
     (sum, entry) => sum + entry.price * entry.quantity,
@@ -174,6 +205,8 @@ export default function App() {
       }
       return [...prev, { ...entry, quantity: 1 }]
     })
+    setBagPulse(true)
+    window.setTimeout(() => setBagPulse(false), 360)
     setCartOpen(true)
   }
 
@@ -365,7 +398,7 @@ export default function App() {
 
             <button
               type="button"
-              className="icon-btn icon-btn-accent"
+              className={`icon-btn icon-btn-accent${bagPulse ? ' is-pulsing' : ''}`}
               aria-label={`Open shopping bag with ${cartCount} items`}
               onClick={() => setCartOpen(true)}
             >
@@ -458,7 +491,7 @@ export default function App() {
             </div>
 
             <div className="hero-center-stage">
-              <div className="hero-cup-card">
+              <div key={activeHeroDrink.id} className="hero-cup-card cup-swap-in">
                 <img
                   src={activeHeroDrink.image}
                   alt={activeHeroDrink.imageAlt}
@@ -507,7 +540,7 @@ export default function App() {
 
         {/* SECTION 2: CENTERED MANIFESTO BAND */}
         <section id="about" className="manifesto-band" aria-labelledby="manifesto-heading">
-          <div className="container manifesto-inner">
+          <div className="container manifesto-inner reveal" data-reveal>
             <div className="manifesto-thumb">
               <img
                 src="/images/caramel-latte.jpg"
@@ -549,7 +582,7 @@ export default function App() {
 
             <div className="poster-trio-grid">
               {/* Poster 1 */}
-              <article className="poster-card poster-card-pour">
+              <article className="poster-card poster-card-pour reveal" data-reveal style={{ transitionDelay: '0ms' }}>
                 <div>
                   <p className="poster-script-top">Ready to Sip</p>
                   <h3 className="poster-big-title">
@@ -584,7 +617,7 @@ export default function App() {
               </article>
 
               {/* Poster 2 */}
-              <article className="poster-card poster-card-roast">
+              <article className="poster-card poster-card-roast reveal" data-reveal style={{ transitionDelay: '90ms' }}>
                 <div>
                   <p className="poster-script-top">The</p>
                   <h3 className="poster-big-title">DARK ROAST</h3>
@@ -610,7 +643,7 @@ export default function App() {
               </article>
 
               {/* Poster 3: Clipped Paper Receipt */}
-              <article className="poster-card poster-card-receipt">
+              <article className="poster-card poster-card-receipt reveal" data-reveal style={{ transitionDelay: '180ms' }}>
                 <div className="receipt-clip" aria-hidden="true" />
                 <div className="receipt-card">
                   <h3 className="receipt-title">DOUBLE MOCHA</h3>
@@ -638,7 +671,7 @@ export default function App() {
 
         {/* SECTION 4: FULL SIGNATURE MENU ON CREAM PAPER */}
         <section id="menu" className="paper-band menu-section" aria-labelledby="menu-heading">
-          <div className="container">
+          <div className="container reveal" data-reveal>
             <div className="editorial-header">
               <h2 id="menu-heading" className="editorial-title">
                 SIGNATURE MENU
@@ -739,7 +772,7 @@ export default function App() {
 
         {/* SECTION 5: LIVE CUP CUSTOMIZER + 2 CAFE PASSES */}
         <section id="craft" className="forest-band craft-section" aria-labelledby="craft-heading">
-          <div className="container">
+          <div className="container reveal" data-reveal>
             <div className="editorial-header">
               <p className="editorial-script-sub">Build Your Routine</p>
               <h2 id="craft-heading" className="editorial-title">
@@ -866,7 +899,7 @@ export default function App() {
 
         {/* SECTION 6: BRANCHES */}
         <section id="branches" className="branches-section" aria-labelledby="branches-heading">
-          <div className="container">
+          <div className="container reveal" data-reveal>
             <div className="editorial-header">
               <h2 id="branches-heading" className="editorial-title branches-title">
                 OUR BRANCHES
@@ -913,7 +946,7 @@ export default function App() {
 
         {/* SECTION 7: CONTACT & THANK YOU */}
         <section id="contact" className="paper-band contact-section" aria-labelledby="contact-heading">
-          <div className="container contact-grid">
+          <div className="container contact-grid reveal" data-reveal>
             <div className="contact-card">
               <h2 id="contact-heading" className="contact-heading">
                 CONTACT OUR ROASTERY
