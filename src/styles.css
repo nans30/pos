@@ -1039,11 +1039,10 @@ textarea {
 
 .menu-search-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  max-width: 520px;
+  justify-content: center;
+  gap: 12px;
+  max-width: 540px;
   margin: 0 auto 30px;
 }
 
@@ -1051,20 +1050,61 @@ textarea {
   font-size: 0.86rem;
   font-weight: 700;
   color: var(--mint-soft);
+  white-space: nowrap;
+}
+
+.menu-search-field {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.menu-search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--mint-soft);
+  pointer-events: none;
 }
 
 .menu-search-input {
-  flex: 1 1 240px;
-  min-height: 44px;
-  padding: 8px 14px;
+  width: 100%;
+  height: 46px;
+  padding: 8px 42px 8px 44px;
   border-radius: var(--radius-pill);
   border: 1.5px solid rgba(226, 251, 206, 0.38);
   background-color: var(--forest-950);
   color: var(--cream-100);
+  font-size: 0.94rem;
 }
 
 .menu-search-input::placeholder {
   color: rgba(226, 251, 206, 0.65);
+}
+
+.menu-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--forest-800);
+  color: var(--cream-100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-search-clear:hover {
+  background-color: var(--lime-400);
+  color: var(--forest-950);
 }
 
 .menu-grid {
@@ -1959,6 +1999,21 @@ textarea {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .menu-search-field {
+    flex: none;
+  }
+
+  .filter-pill-row {
+    gap: 6px;
+  }
+
+  .filter-pill {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
   }
 
   .menu-grid {
@@ -2982,8 +3037,19 @@ textarea {
   color: var(--lm-ivory);
 }
 
-[data-theme='light'] .menu-search-label {
+[data-theme='light'] .menu-search-label,
+[data-theme='light'] .menu-search-icon {
   color: var(--lm-forest);
+}
+
+[data-theme='light'] .menu-search-clear {
+  background-color: var(--lm-ivory);
+  color: var(--lm-forest);
+}
+
+[data-theme='light'] .menu-search-clear:hover {
+  background-color: var(--lm-forest);
+  color: var(--lm-lime);
 }
 
 [data-theme='light'] .menu-search-input {

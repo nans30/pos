@@ -23,6 +23,7 @@ import {
   MapThumbnailSvg,
   MenuIcon,
   MoonIcon,
+  SearchIcon,
   SunIcon,
   UserIcon,
 } from './components/Icons'
@@ -828,14 +829,27 @@ export default function App() {
               <label htmlFor="menu-search" className="menu-search-label">
                 Search menu
               </label>
-              <input
-                id="menu-search"
-                type="search"
-                className="menu-search-input"
-                placeholder="Mocha, caramel, croissant, tumbler..."
-                value={menuQuery}
-                onChange={(e) => setMenuQuery(e.target.value)}
-              />
+              <div className="menu-search-field">
+                <SearchIcon className="menu-search-icon" width={18} height={18} />
+                <input
+                  id="menu-search"
+                  type="search"
+                  className="menu-search-input"
+                  placeholder="Mocha, caramel, croissant..."
+                  value={menuQuery}
+                  onChange={(e) => setMenuQuery(e.target.value)}
+                />
+                {menuQuery && (
+                  <button
+                    type="button"
+                    className="menu-search-clear"
+                    aria-label="Clear search"
+                    onClick={() => setMenuQuery('')}
+                  >
+                    <CloseIcon width={14} height={14} />
+                  </button>
+                )}
+              </div>
             </div>
 
             {menuLoading ? (
