@@ -4,7 +4,6 @@ import {
   CAFE_PASSES,
   CATEGORIES,
   MENU_ITEMS,
-  POUR_PILLARS,
   type BranchLocation,
   type CafePass,
   type MenuCategory,
@@ -16,8 +15,6 @@ import {
   CloseIcon,
   MapThumbnailSvg,
   MenuIcon,
-  PauseIcon,
-  PlayIcon,
   UserIcon,
 } from './components/Icons'
 
@@ -32,12 +29,11 @@ interface CartEntry {
 }
 
 const NAV_LINKS = [
-  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'posters', label: 'Featured', href: '#posters' },
   { id: 'menu', label: 'Menu', href: '#menu' },
   { id: 'craft', label: 'Craft', href: '#craft' },
-  { id: 'passes', label: 'Passes', href: '#passes' },
-  { id: 'branches', label: 'Branches', href: '#branches' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'branches', label: 'Location', href: '#branches' },
 ]
 
 const MILK_OPTIONS = [
@@ -59,16 +55,13 @@ export default function App() {
     []
   )
 
-  const [activeNav, setActiveNav] = useState<string>('home')
+  const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
 
   // Hero state
   const [heroDrinkId, setHeroDrinkId] = useState<string>(heroDrinks[0].id)
   const activeHeroDrink =
     heroDrinks.find((d) => d.id === heroDrinkId) ?? heroDrinks[0]
-
-  // Ticker pause toggle (R-39)
-  const [tickerPaused, setTickerPaused] = useState<boolean>(false)
 
   // Menu filter state (includes loading & empty states for R-27)
   const [activeCategory, setActiveCategory] = useState<MenuCategory>('all')
@@ -292,9 +285,6 @@ export default function App() {
     window.setTimeout(() => setCopiedBranchId(null), 1800)
   }
 
-  const leftPillars = POUR_PILLARS.filter((p) => p.side === 'left')
-  const rightPillars = POUR_PILLARS.filter((p) => p.side === 'right')
-
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -303,29 +293,33 @@ export default function App() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <a
-            href="#home"
-            className="brand-link"
-            onClick={() => setActiveNav('home')}
-          >
-            <BrandEmblem className="brand-emblem" />
-            <span>STARBUCKS</span>
-          </a>
+          <div className="header-left">
+            <a
+              href="#home"
+              className="brand-link"
+              onClick={() => setActiveNav('about')}
+            >
+              <BrandEmblem className="brand-emblem" />
+              <span>STARBUCKS</span>
+            </a>
 
-          <nav className="desktop-nav" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`nav-link${activeNav === link.id ? ' is-active' : ''}`}
-                onClick={() => setActiveNav(link.id)}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+            <nav className="desktop-nav" aria-label="Primary">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`nav-link${activeNav === link.id ? ' is-active' : ''}`}
+                  onClick={() => setActiveNav(link.id)}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
           <div className="header-actions">
+            <span className="header-phone">(212) 555-0148</span>
+
             <button
               type="button"
               className="icon-btn"
@@ -386,40 +380,31 @@ export default function App() {
       </header>
 
       <main id="main-content">
-        {/* SECTION 1: FULL-BLEED EDITORIAL POSTER HERO */}
-        <section id="home" className="hero-band">
-          <div className="container hero-editorial-grid">
-            <div className="hero-copy-col">
-              <p className="hero-script-kicker">Handcrafted Cold Blends</p>
-              <h1 className="hero-poster-h1">PERSONALISED</h1>
-              <p className="hero-lead">{activeHeroDrink.description}</p>
+        {/* SECTION 1: STACKED POSTER HERO */}
+        <section id="home" className="poster-hero">
+          <div className="container poster-hero-grid">
+            <div className="hero-headline-block">
+              <h1 className="hero-stacked-h1">
+                COLD BREW
+                <br />
+                DELIVERED
+                <br />
+                <span className="hero-stacked-accent">TO YOUR DOOR</span>
+              </h1>
 
-              <div className="hero-price-line">
-                <span className="hero-price-value">
+              <div className="hero-price-meta">
+                <span className="hero-price-num">
                   ${activeHeroDrink.price.toFixed(2)}
                 </span>
-                <span className="hero-price-meta">
-                  {activeHeroDrink.name} · {activeHeroDrink.size} · {activeHeroDrink.calories}
+                <span className="hero-drink-label">
+                  {activeHeroDrink.name} · {activeHeroDrink.size}
                 </span>
-              </div>
-
-              <div className="hero-cta-row">
-                <button
-                  type="button"
-                  className="btn btn-sage"
-                  onClick={() => addMenuItem(activeHeroDrink)}
-                >
-                  Order {activeHeroDrink.shortName}
-                </button>
-                <a href="#craft" className="btn btn-outline-light">
-                  Customize Your Cup
-                </a>
               </div>
 
               <div
-                className="hero-switcher"
+                className="hero-pill-switcher"
                 role="group"
-                aria-label="Preview signature drinks"
+                aria-label="Choose featured Frappuccino"
               >
                 {heroDrinks.map((drink) => {
                   const isActive = drink.id === activeHeroDrink.id
@@ -427,7 +412,7 @@ export default function App() {
                     <button
                       key={drink.id}
                       type="button"
-                      className={`hero-switch-pill${isActive ? ' is-active' : ''}`}
+                      className={`hero-pill-btn${isActive ? ' is-active' : ''}`}
                       aria-pressed={isActive}
                       onClick={() => setHeroDrinkId(drink.id)}
                     >
@@ -438,57 +423,186 @@ export default function App() {
               </div>
             </div>
 
-            <div className="hero-photo-stage">
-              <div className="hero-photo-frame">
+            <div className="hero-center-stage">
+              <div className="hero-cup-card">
                 <img
                   src={activeHeroDrink.image}
                   alt={activeHeroDrink.imageAlt}
-                  width={420}
-                  height={560}
+                  width={340}
+                  height={453}
                   fetchPriority="high"
-                  className="hero-photo-img"
+                  className="hero-cup-img"
                 />
-                <div className="editorial-stamp" aria-hidden="true">
-                  <span className="editorial-stamp-top">BLENDED</span>
-                  <span className="editorial-stamp-main">16 OZ</span>
+                <div className="hero-cup-banner">
+                  <p className="hero-cup-banner-title">{activeHeroDrink.shortName}</p>
                 </div>
+              </div>
+
+              <button
+                type="button"
+                className="quick-order-circle"
+                onClick={() => addMenuItem(activeHeroDrink)}
+              >
+                Quick Order
+              </button>
+            </div>
+
+            <div className="hero-right-col">
+              <div className="pixel-corner-motif" aria-hidden="true">
+                <span className="pixel-sq" />
+                <span className="pixel-sq is-empty" />
+                <span className="pixel-sq" />
+                <span className="pixel-sq is-empty" />
+                <span className="pixel-sq" />
+                <span className="pixel-sq is-empty" />
+              </div>
+
+              <p className="hero-side-blurb">{activeHeroDrink.description}</p>
+
+              <div className="hero-tag-row">
+                <span className="hero-tag-chip">Fresh</span>
+                <span className="hero-tag-chip">Roasted</span>
+                <span className="hero-tag-chip">Chilled</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* TICKER STRIP WITH PAUSE CONTROL (R-39) */}
-        <div className="ticker-strip" aria-label="Menu highlights ticker">
-          <div className="ticker-viewport">
-            <div className={`ticker-track${tickerPaused ? ' is-paused' : ''}`}>
-              {Array.from({ length: 8 }).map((_, idx) => (
-                <span key={idx}>
-                  HANDCRAFTED FRAPPUCCINO · OAT &amp; ALMOND MILK AVAILABLE · SMALL-BATCH ROAST · PICKUP IN STORE
-                </span>
-              ))}
+        {/* CHECKERED CAFE DIVIDER */}
+        <div className="checker-strip" aria-hidden="true" />
+
+        {/* SECTION 2: CENTERED MANIFESTO BAND */}
+        <section id="about" className="manifesto-band" aria-labelledby="manifesto-heading">
+          <div className="container manifesto-inner">
+            <div className="manifesto-thumb">
+              <img
+                src="/images/caramel-latte.jpg"
+                alt="Caramel Latte Frappuccino thumbnail"
+                width={84}
+                height={84}
+              />
+            </div>
+
+            <div className="manifesto-copy-wrap">
+              <p className="manifesto-script">Starbucks Craft</p>
+              <h2 id="manifesto-heading" className="manifesto-text">
+                WAS CREATED FROM A SIMPLE IDEA: TO MAKE SMALL-BATCH ICED COFFEE
+                ACCESSIBLE TO EVERYONE. WHAT STARTED AS A PASSION FOR FRESH
+                ROASTING AND BALANCED BLENDS HAS GROWN INTO YOUR DAILY POUR.
+              </h2>
+              <a href="#menu" className="btn btn-lime">
+                Explore Full Menu
+              </a>
+            </div>
+
+            <div className="manifesto-thumb">
+              <img
+                src="/images/hazelnut-brew.jpg"
+                alt="Hazelnut Cold Brew thumbnail"
+                width={84}
+                height={84}
+              />
             </div>
           </div>
-          <button
-            type="button"
-            className="ticker-pause-btn"
-            aria-label={tickerPaused ? 'Resume ticker motion' : 'Pause ticker motion'}
-            onClick={() => setTickerPaused((prev) => !prev)}
-          >
-            {tickerPaused ? (
-              <>
-                <PlayIcon width={12} height={12} />
-                <span>Play</span>
-              </>
-            ) : (
-              <>
-                <PauseIcon width={12} height={12} />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
-        </div>
+        </section>
 
-        {/* SECTION 2: SIGNATURE MENU ON MINT-PAPER */}
+        {/* SECTION 3: 3-POSTER EDITORIAL TRIO (WITH CLIPPED RECEIPT) */}
+        <section id="posters" className="poster-trio-section" aria-labelledby="posters-heading">
+          <div className="container">
+            <h2 id="posters-heading" className="sr-only">
+              Featured Poster Highlights
+            </h2>
+
+            <div className="poster-trio-grid">
+              {/* Poster 1 */}
+              <article className="poster-card poster-card-pour">
+                <div>
+                  <p className="poster-script-top">Ready to Sip</p>
+                  <h3 className="poster-big-title">
+                    COLD BREW
+                    <br />
+                    DELIVERED
+                  </h3>
+                  <p className="poster-sub-copy">
+                    Velvety dark mocha blended over micro-ice and topped to order.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-lime"
+                    onClick={() => addMenuItem(heroDrinks[0])}
+                    style={{ marginBottom: 18 }}
+                  >
+                    Order Mocha Frapp
+                  </button>
+                </div>
+
+                <div>
+                  <div className="poster-photo-inset">
+                    <img
+                      src="/images/mocha-frapp.jpg"
+                      alt="Mocha Frappuccino poster preview"
+                      width={320}
+                      height={240}
+                    />
+                  </div>
+                  <div className="poster-mini-checker" aria-hidden="true" />
+                </div>
+              </article>
+
+              {/* Poster 2 */}
+              <article className="poster-card poster-card-roast">
+                <div>
+                  <p className="poster-script-top">The</p>
+                  <h3 className="poster-big-title">DARK ROAST</h3>
+                  <p className="poster-sub-copy">
+                    Slow-steeped hazelnut cold brew with sweet cream foam and nut crumble.
+                  </p>
+                </div>
+
+                <div className="poster-roast-visual">
+                  <div className="poster-roast-ring" aria-hidden="true" />
+                  <img
+                    src="/images/hazelnut-brew.jpg"
+                    alt="Hazelnut Cold Brew circular feature"
+                    width={196}
+                    height={196}
+                    className="poster-roast-img"
+                  />
+                </div>
+
+                <a href="#craft" className="btn btn-dark">
+                  Customize Your Cup
+                </a>
+              </article>
+
+              {/* Poster 3: Clipped Paper Receipt */}
+              <article className="poster-card poster-card-receipt">
+                <div className="receipt-clip" aria-hidden="true" />
+                <div className="receipt-card">
+                  <h3 className="receipt-title">DOUBLE MOCHA</h3>
+                  <p className="receipt-desc">
+                    Double espresso shot swirled with dark cocoa, chilled oat milk,
+                    and whipped cream finish.
+                  </p>
+                  <div className="receipt-total-row">
+                    <span className="receipt-total-label">TOTAL</span>
+                    <span className="receipt-total-price">$6.45</span>
+                  </div>
+                  <div className="receipt-barcode" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="btn btn-dark"
+                    onClick={() => addMenuItem(heroDrinks[0])}
+                  >
+                    Add Receipt Item
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: FULL SIGNATURE MENU ON CREAM PAPER */}
         <section id="menu" className="paper-band menu-section" aria-labelledby="menu-heading">
           <div className="container">
             <div className="editorial-header">
@@ -589,36 +703,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3: FOLDED-CORNER CRAFT SPREAD + LIVE CUP CUSTOMIZER */}
-        <section id="craft" className="paper-band craft-section" aria-labelledby="craft-heading">
+        {/* SECTION 5: LIVE CUP CUSTOMIZER + 2 CAFE PASSES */}
+        <section id="craft" className="forest-band craft-section" aria-labelledby="craft-heading">
           <div className="container">
             <div className="editorial-header">
+              <p className="editorial-script-sub">Build Your Routine</p>
               <h2 id="craft-heading" className="editorial-title">
-                BUILD YOUR CUP
+                CUSTOM CUP &amp; PASSES
               </h2>
-              <p className="editorial-script-sub">Freshly Blended in Minutes</p>
             </div>
 
-            <div className="craft-spread">
-              <div className="craft-cards-col">
-                <article className="folded-card">
-                  <p className="folded-card-script">Dark Pine Roast</p>
-                  <p className="folded-card-text">
-                    Every iced Frappuccino starts with espresso roasted for cocoa
-                    sweetness and clean body, chilled quickly so ice dilution never
-                    flattens the aroma.
-                  </p>
-                </article>
-
-                <article className="folded-card">
-                  <p className="folded-card-script">Micro-Ice Texture</p>
-                  <p className="folded-card-text">
-                    Milk, syrup, and crushed ice are pulsed to an even velvet pour,
-                    then finished with cold foam or whipped cream right before pickup.
-                  </p>
-                </article>
-              </div>
-
+            <div className="craft-grid">
               <div className="customizer-panel" aria-label="Live cup customizer">
                 <h3 className="customizer-title">CUSTOMIZE YOUR BLEND</h3>
 
@@ -687,122 +782,55 @@ export default function App() {
                 </div>
 
                 <div className="customizer-summary">
-                  <div>
-                    <span className="customizer-summary-price">
-                      ${customPrice.toFixed(2)}
-                    </span>
-                  </div>
+                  <span className="customizer-summary-price">
+                    ${customPrice.toFixed(2)}
+                  </span>
                   <button
                     type="button"
-                    className="btn btn-sage"
+                    className="btn btn-lime"
                     onClick={addCustomCup}
                   >
                     Add Custom Cup to Bag
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* SECTION 4: PERFORATED TICKET CAFE PASSES (2 ASYMMETRIC TICKETS) */}
-        <section id="passes" className="forest-band passes-section" aria-labelledby="passes-heading">
-          <div className="container">
-            <div className="editorial-header">
-              <p className="editorial-script-sub">Choose the Pass</p>
-              <h2 id="passes-heading" className="editorial-title">
-                THAT FITS YOUR ROUTINE
-              </h2>
-            </div>
-
-            <div className="tickets-grid">
-              {CAFE_PASSES.map((pass) => {
-                const isLight = pass.theme === 'light'
-                return (
-                  <article
-                    key={pass.id}
-                    className={`ticket-card ${isLight ? 'ticket-light' : 'ticket-dark'}`}
-                  >
-                    <div>
-                      <h3 className="ticket-name">{pass.name}</h3>
-                      <p className="ticket-tagline">{pass.tagline}</p>
-                    </div>
-
-                    <hr className="ticket-divider" />
-
-                    <ul className="ticket-perks">
-                      {pass.perks.map((perk) => (
-                        <li key={perk} className="ticket-perk-item">
-                          <span className="ticket-dot" aria-hidden="true" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="ticket-price-row">
-                      <span className="ticket-price">${pass.price}</span>
-                      <span className="ticket-cadence">{pass.cadence}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      className={`btn ${isLight ? 'btn-dark' : 'btn-sage'}`}
-                      onClick={() => addPassToBag(pass)}
+              <div className="passes-stack">
+                {CAFE_PASSES.map((pass) => {
+                  const isLight = pass.theme === 'light'
+                  return (
+                    <article
+                      key={pass.id}
+                      className={`ticket-card ${isLight ? 'ticket-light' : 'ticket-dark'}`}
                     >
-                      {pass.ctaLabel}
-                    </button>
-                  </article>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5: RADIAL EDITORIAL CENTERPIECE */}
-        <section className="paper-band difference-section" aria-labelledby="difference-heading">
-          <div className="container">
-            <div className="editorial-header">
-              <h2 id="difference-heading" className="editorial-title">
-                WHAT MAKES OUR
-              </h2>
-              <p className="editorial-script-sub">Pour Different?</p>
-            </div>
-
-            <div className="radial-showcase">
-              <div className="pillar-col">
-                {leftPillars.map((pillar) => (
-                  <article key={pillar.id} className="pillar-card">
-                    <h3 className="pillar-title">{pillar.title}</h3>
-                    <p className="pillar-detail">{pillar.detail}</p>
-                  </article>
-                ))}
-              </div>
-
-              <div className="radial-center-wrap">
-                <div className="radial-ring" aria-hidden="true" />
-                <div className="radial-center-photo">
-                  <img
-                    src="/images/mocha-frapp.jpg"
-                    alt="Handcrafted Mocha Frappuccino centerpiece"
-                    width={248}
-                    height={248}
-                  />
-                </div>
-              </div>
-
-              <div className="pillar-col">
-                {rightPillars.map((pillar) => (
-                  <article key={pillar.id} className="pillar-card">
-                    <h3 className="pillar-title">{pillar.title}</h3>
-                    <p className="pillar-detail">{pillar.detail}</p>
-                  </article>
-                ))}
+                      <div className="ticket-head">
+                        <h3 className="ticket-name">{pass.name}</h3>
+                        <span className="ticket-price">${pass.price}/mo</span>
+                      </div>
+                      <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>{pass.tagline}</p>
+                      <ul className="ticket-perks">
+                        {pass.perks.slice(0, 3).map((perk) => (
+                          <li key={perk}>• {perk}</li>
+                        ))}
+                      </ul>
+                      <div>
+                        <button
+                          type="button"
+                          className={`btn ${isLight ? 'btn-dark' : 'btn-lime'}`}
+                          onClick={() => addPassToBag(pass)}
+                        >
+                          {pass.ctaLabel}
+                        </button>
+                      </div>
+                    </article>
+                  )
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 6: NEIGHBORHOOD BRANCHES */}
+        {/* SECTION 6: BRANCHES */}
         <section id="branches" className="branches-section" aria-labelledby="branches-heading">
           <div className="container">
             <div className="editorial-header">
@@ -840,7 +868,7 @@ export default function App() {
             <div className="branches-more-wrap">
               <button
                 type="button"
-                className="btn btn-sage"
+                className="btn btn-lime"
                 onClick={() => setShowAllBranches((prev) => !prev)}
               >
                 {showAllBranches ? 'Show Fewer Branches' : 'Show All 6 Branches'}
@@ -919,13 +947,13 @@ export default function App() {
 
             <div className="thankyou-card" aria-live="polite">
               <div>
-                <p className="folded-card-script">Freshly Brewed Support</p>
+                <p className="poster-script-top">Freshly Brewed Support</p>
                 <h3 className="thankyou-title">
                   {contactStatus === 'sent'
                     ? `THANK YOU, ${submittedSender.toUpperCase()}!`
                     : 'THANK YOU!'}
                 </h3>
-                <p className="thankyou-copy">
+                <p>
                   {contactStatus === 'sent'
                     ? 'Your note is in our inbox. Our barista support team will follow up by email within one business day.'
                     : 'Questions about seasonal Frappuccino blends, whole-bean roasts, or local cafe hours? Drop us a line and we will get back to you.'}
@@ -936,13 +964,13 @@ export default function App() {
                 {contactStatus === 'sent' ? (
                   <button
                     type="button"
-                    className="btn btn-sage"
+                    className="btn btn-lime"
                     onClick={() => setContactStatus('idle')}
                   >
                     Send Another Note
                   </button>
                 ) : (
-                  <a href="#home" className="btn btn-sage">
+                  <a href="#home" className="btn btn-lime">
                     Back to Top
                   </a>
                 )}
@@ -962,8 +990,8 @@ export default function App() {
                 <span>STARBUCKS</span>
               </a>
               <p className="footer-blurb">
-                Editorial coffee storefront pairing handcrafted Frappuccino blends
-                and whole-bean roasts with your 6-tone forest and mint palette.
+                Bold poster storefront pairing handcrafted Frappuccino blends and
+                whole-bean roasts with your citrus-emerald palette.
               </p>
             </div>
 
@@ -981,7 +1009,7 @@ export default function App() {
                   value={subEmail}
                   onChange={(e) => setSubEmail(e.target.value)}
                 />
-                <button type="submit" className="btn btn-sage">
+                <button type="submit" className="btn btn-lime">
                   Subscribe
                 </button>
               </form>
@@ -1035,7 +1063,7 @@ export default function App() {
                 </p>
                 <button
                   type="button"
-                  className="btn btn-sage"
+                  className="btn btn-lime"
                   onClick={() => {
                     setCheckoutState('idle')
                     setCartOpen(false)
@@ -1053,7 +1081,7 @@ export default function App() {
                 </p>
                 <a
                   href="#menu"
-                  className="btn btn-sage"
+                  className="btn btn-lime"
                   onClick={() => setCartOpen(false)}
                 >
                   Go to Menu
@@ -1115,7 +1143,7 @@ export default function App() {
                   </div>
                   <button
                     type="button"
-                    className="btn btn-sage"
+                    className="btn btn-lime"
                     disabled={checkoutState === 'submitting'}
                     onClick={handleCheckout}
                   >
@@ -1198,7 +1226,7 @@ export default function App() {
                     onChange={(e) => setMemberEmail(e.target.value)}
                   />
                 </div>
-                <button type="submit" className="btn btn-sage">
+                <button type="submit" className="btn btn-lime">
                   Sign In to Demo Account
                 </button>
               </form>
@@ -1248,7 +1276,7 @@ export default function App() {
 
               <button
                 type="button"
-                className="btn btn-sage"
+                className="btn btn-lime"
                 onClick={() => copyBranchAddress(selectedBranch)}
               >
                 {copiedBranchId === selectedBranch.id
