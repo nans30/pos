@@ -974,26 +974,35 @@ export default function App() {
             </div>
 
             <div className="branches-grid">
-              {visibleBranches.map((branch) => (
-                <article key={branch.id} className="branch-card">
-                  <MapThumbnailSvg className="branch-map" />
-                  <div>
-                    <h3 className="branch-city">
-                      {branch.city} · {branch.district}
-                    </h3>
-                    <p className="branch-address">{branch.address}</p>
-                    <p className="branch-hours">{branch.hours}</p>
-                    <button
-                      type="button"
-                      className="btn btn-outline-light"
-                      style={{ minHeight: 38, padding: '6px 14px', fontSize: '0.8rem' }}
-                      onClick={() => setSelectedBranch(branch)}
-                    >
-                      Branch Details
-                    </button>
-                  </div>
-                </article>
-              ))}
+              {visibleBranches.map((branch, idx) => {
+                const cityCode = branch.city.slice(0, 3).toUpperCase()
+                return (
+                  <article key={branch.id} className="branch-card">
+                    <div className="branch-map-frame">
+                      <MapThumbnailSvg
+                        variant={idx}
+                        cityCode={cityCode}
+                        className="branch-map"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="branch-city">
+                        {branch.city} · {branch.district}
+                      </h3>
+                      <p className="branch-address">{branch.address}</p>
+                      <p className="branch-hours">{branch.hours}</p>
+                      <button
+                        type="button"
+                        className="btn btn-outline-light"
+                        style={{ minHeight: 38, padding: '6px 14px', fontSize: '0.8rem' }}
+                        onClick={() => setSelectedBranch(branch)}
+                      >
+                        Branch Details
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
 
             <div className="branches-more-wrap">
@@ -1393,6 +1402,13 @@ export default function App() {
             </div>
 
             <div style={{ marginTop: 18 }}>
+              <div className="branch-modal-map">
+                <MapThumbnailSvg
+                  variant={BRANCHES.findIndex((b) => b.id === selectedBranch.id)}
+                  cityCode={selectedBranch.city.slice(0, 3).toUpperCase()}
+                  style={{ width: '100%', height: '100%' }}
+                />
+              </div>
               <p className="branch-address">{selectedBranch.address}</p>
               <p className="branch-hours">Hours: {selectedBranch.hours}</p>
               <p className="branch-hours">Phone: {selectedBranch.phone}</p>
@@ -1405,15 +1421,25 @@ export default function App() {
                 ))}
               </ul>
 
-              <button
-                type="button"
-                className="btn btn-lime"
-                onClick={() => copyBranchAddress(selectedBranch)}
-              >
-                {copiedBranchId === selectedBranch.id
-                  ? 'Address Copied'
-                  : 'Copy Street Address'}
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button
+                  type="button"
+                  className="btn btn-lime"
+                  onClick={() => copyBranchAddress(selectedBranch)}
+                >
+                  {copiedBranchId === selectedBranch.id
+                    ? 'Address Copied'
+                    : 'Copy Street Address'}
+                </button>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
             </div>
           </div>
         </div>

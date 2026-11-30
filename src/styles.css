@@ -1269,8 +1269,8 @@ textarea {
 
 .branch-card {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 16px;
   align-items: center;
   background-color: var(--forest-900);
   border: 1px solid rgba(226, 251, 206, 0.25);
@@ -1278,10 +1278,32 @@ textarea {
   padding: 16px;
 }
 
+.branch-map-frame {
+  width: 148px;
+  height: 112px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 251, 206, 0.3);
+  box-shadow: 0 6px 14px rgba(6, 35, 29, 0.14);
+}
+
 .branch-map {
-  width: 110px;
-  height: 88px;
-  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.branch-card:hover .branch-map {
+  transform: scale(1.06);
+}
+
+.branch-modal-map {
+  width: 100%;
+  height: 170px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1.5px solid rgba(226, 251, 206, 0.28);
 }
 
 .branch-city {
@@ -1795,9 +1817,9 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .branch-map {
+  .branch-map-frame {
     width: 100%;
-    height: 112px;
+    height: 140px;
   }
 
   .subscribe-form {
@@ -2740,6 +2762,16 @@ textarea {
 [data-theme='light'] .modal-panel .btn-lime {
   background-color: var(--lm-forest);
   color: var(--lm-lime);
+}
+
+[data-theme='light'] .modal-panel .btn-outline-light {
+  color: var(--lm-forest);
+  border-color: var(--lm-forest);
+}
+
+[data-theme='light'] .modal-panel .btn-outline-light:hover {
+  background-color: var(--lm-forest);
+  color: var(--lm-white);
 }
 
 [data-theme='light'] .modal-panel .form-label {
