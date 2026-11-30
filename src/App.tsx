@@ -69,6 +69,9 @@ export default function App() {
   const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
   const [showLoader, setShowLoader] = useState<boolean>(true)
+  const [scrolled, setScrolled] = useState<boolean>(false)
+  const [scrollProgress, setScrollProgress] = useState<number>(0)
+  const [phoneCopied, setPhoneCopied] = useState<boolean>(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('starbuck-theme')
@@ -176,6 +179,31 @@ export default function App() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  // Topbar scroll-spy & live reading progress bar
+  useEffect(() => {
+    function handleScroll() {
+      const y = window.scrollY
+      setScrolled(y > 36)
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0)
+
+      const sectionIds = ['about', 'posters', 'menu', 'craft', 'branches']
+      let current = 'about'
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 140) {
+          current = id
+        }
+      }
+      setActiveNav(current)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   // Purposeful one-shot scroll reveal (R-19, respects prefers-reduced-motion)
@@ -356,6 +384,16 @@ export default function App() {
     window.setTimeout(() => setCopiedBranchId(null), 1800)
   }
 
+  async function copyHotline() {
+    try {
+      await navigator.clipboard.writeText('(212) 555-0148')
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+    setPhoneCopied(true)
+    window.setTimeout(() => setPhoneCopied(false), 1800)
+  }
+
   return (
     <>
       {showLoader && (
@@ -370,7 +408,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container header-inner">
           <div className="header-left">
             <a
@@ -388,6 +426,7 @@ export default function App() {
                   key={link.id}
                   href={link.href}
                   className={`nav-link${activeNav === link.id ? ' is-active' : ''}`}
+                  aria-current={activeNav === link.id ? 'true' : undefined}
                   onClick={() => setActiveNav(link.id)}
                 >
                   {link.label}
@@ -397,7 +436,14 @@ export default function App() {
           </div>
 
           <div className="header-actions">
-            <span className="header-phone">(212) 555-0148</span>
+            <button
+              type="button"
+              className={`header-phone-btn${phoneCopied ? ' is-copied' : ''}`}
+              aria-label="Copy cafe phone number"
+              onClick={copyHotline}
+            >
+              {phoneCopied ? 'Number Copied' : '(212) 555-0148'}
+            </button>
 
             <button
               type="button"
@@ -476,6 +522,12 @@ export default function App() {
             </div>
           </nav>
         )}
+        <div className="header-scroll-bar" aria-hidden="true">
+          <div
+            className="header-scroll-fill"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        </div>
       </header>
 
       <main id="main-content">
