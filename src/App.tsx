@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useMemo,
   useState,
@@ -29,6 +31,8 @@ import {
 } from './components/Icons'
 import { BrewLoader } from './components/BrewLoader'
 import { CustomCupPreview } from './components/CustomCupPreview'
+
+const HeroCup3D = lazy(() => import('./components/HeroCup3D'))
 
 interface CartEntry {
   id: string
@@ -576,19 +580,27 @@ export default function App() {
             </div>
 
             <div className="hero-center-stage">
-              <div key={activeHeroDrink.id} className="hero-cup-card cup-swap-in">
-                <img
-                  src={activeHeroDrink.image}
-                  alt={activeHeroDrink.imageAlt}
-                  width={340}
-                  height={453}
-                  fetchPriority="high"
-                  className="hero-cup-img"
+              <Suspense
+                fallback={
+                  <div className="hero-cup-card">
+                    <img
+                      src={activeHeroDrink.image}
+                      alt={activeHeroDrink.imageAlt}
+                      width={340}
+                      height={453}
+                      fetchPriority="high"
+                      className="hero-cup-img"
+                    />
+                  </div>
+                }
+              >
+                <HeroCup3D
+                  drinkId={activeHeroDrink.id}
+                  drinkName={activeHeroDrink.shortName}
+                  fallbackImage={activeHeroDrink.image}
+                  theme={theme}
                 />
-                <div className="hero-cup-banner">
-                  <p className="hero-cup-banner-title">{activeHeroDrink.shortName}</p>
-                </div>
-              </div>
+              </Suspense>
 
               <button
                 type="button"

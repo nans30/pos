@@ -532,6 +532,92 @@ textarea {
   z-index: 2;
 }
 
+/* Interactive 3D Floating Hero Cup Stage (Olipop-style) */
+.hero-3d-stage {
+  position: relative;
+  width: min(100%, 380px);
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.hero-3d-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.hero-3d-backdrop-disc {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 239, 38, 0.14) 0%, rgba(7, 102, 83, 0) 72%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme='light'] .hero-3d-backdrop-disc {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(34, 79, 16, 0.88) 0%, rgba(34, 79, 16, 0.72) 56%, rgba(34, 79, 16, 0) 74%);
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 410px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-3d-shadow {
+  width: 170px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(6, 35, 29, 0.55) 0%, rgba(6, 35, 29, 0) 72%);
+  margin-top: -16px;
+  z-index: 1;
+}
+
+.hero-3d-hint {
+  margin-top: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(6, 35, 29, 0.72);
+  border: 1px solid rgba(227, 239, 38, 0.45);
+  color: var(--lime-400);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+
+[data-theme='light'] .hero-3d-hint {
+  background-color: var(--lm-forest);
+  border-color: var(--lm-forest);
+  color: var(--lm-lime);
+}
+
+@media (max-width: 560px) {
+  .hero-3d-stage {
+    height: 380px;
+  }
+
+  .hero-3d-backdrop-disc {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero-3d-canvas {
+    height: 340px;
+  }
+}
+
 .hero-cup-card {
   position: relative;
   width: min(100%, 340px);
