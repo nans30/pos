@@ -27,6 +27,7 @@ import {
   UserIcon,
 } from './components/Icons'
 import { BrewLoader } from './components/BrewLoader'
+import { CustomCupPreview } from './components/CustomCupPreview'
 
 interface CartEntry {
   id: string
@@ -858,67 +859,81 @@ export default function App() {
               <div className="customizer-panel" aria-label="Live cup customizer">
                 <h3 className="customizer-title">CUSTOMIZE YOUR BLEND</h3>
 
-                <div>
-                  <p className="customizer-group-label">1. Base Drink</p>
-                  <div className="option-chip-row">
-                    {heroDrinks.map((drink) => (
-                      <button
-                        key={drink.id}
-                        type="button"
-                        className={`option-chip${customBaseId === drink.id ? ' is-active' : ''}`}
-                        aria-pressed={customBaseId === drink.id}
-                        onClick={() => setCustomBaseId(drink.id)}
-                      >
-                        {drink.shortName}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <div className="customizer-body-grid">
+                  <CustomCupPreview
+                    baseId={customBase.id}
+                    baseName={customBase.shortName}
+                    milkId={customMilk.id}
+                    milkLabel={customMilk.label.split(' (')[0]}
+                    sweetness={customSweetness}
+                    toppingId={customTopping.id}
+                    toppingLabel={customTopping.label.split(' (')[0]}
+                  />
 
-                <div>
-                  <p className="customizer-group-label">2. Milk Choice</p>
-                  <div className="option-chip-row">
-                    {MILK_OPTIONS.map((milk) => (
-                      <button
-                        key={milk.id}
-                        type="button"
-                        className={`option-chip${customMilkId === milk.id ? ' is-active' : ''}`}
-                        aria-pressed={customMilkId === milk.id}
-                        onClick={() => setCustomMilkId(milk.id)}
-                      >
-                        {milk.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                  <div className="customizer-controls-col">
+                    <div>
+                      <p className="customizer-group-label">1. Base Drink</p>
+                      <div className="option-chip-row">
+                        {heroDrinks.map((drink) => (
+                          <button
+                            key={drink.id}
+                            type="button"
+                            className={`option-chip${customBaseId === drink.id ? ' is-active' : ''}`}
+                            aria-pressed={customBaseId === drink.id}
+                            onClick={() => setCustomBaseId(drink.id)}
+                          >
+                            {drink.shortName}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                <div>
-                  <p className="customizer-group-label">3. Sweetness &amp; Topping</p>
-                  <div className="option-chip-row" style={{ marginBottom: 8 }}>
-                    {SWEETNESS_OPTIONS.map((level) => (
-                      <button
-                        key={level}
-                        type="button"
-                        className={`option-chip${customSweetness === level ? ' is-active' : ''}`}
-                        aria-pressed={customSweetness === level}
-                        onClick={() => setCustomSweetness(level)}
-                      >
-                        {level}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="option-chip-row">
-                    {TOPPING_OPTIONS.map((top) => (
-                      <button
-                        key={top.id}
-                        type="button"
-                        className={`option-chip${customToppingId === top.id ? ' is-active' : ''}`}
-                        aria-pressed={customToppingId === top.id}
-                        onClick={() => setCustomToppingId(top.id)}
-                      >
-                        {top.label}
-                      </button>
-                    ))}
+                    <div>
+                      <p className="customizer-group-label">2. Milk Choice</p>
+                      <div className="option-chip-row">
+                        {MILK_OPTIONS.map((milk) => (
+                          <button
+                            key={milk.id}
+                            type="button"
+                            className={`option-chip${customMilkId === milk.id ? ' is-active' : ''}`}
+                            aria-pressed={customMilkId === milk.id}
+                            onClick={() => setCustomMilkId(milk.id)}
+                          >
+                            {milk.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="customizer-group-label">3. Sweetness &amp; Topping</p>
+                      <div className="option-chip-row" style={{ marginBottom: 8 }}>
+                        {SWEETNESS_OPTIONS.map((level) => (
+                          <button
+                            key={level}
+                            type="button"
+                            className={`option-chip${customSweetness === level ? ' is-active' : ''}`}
+                            aria-pressed={customSweetness === level}
+                            onClick={() => setCustomSweetness(level)}
+                          >
+                            {level}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="option-chip-row">
+                        {TOPPING_OPTIONS.map((top) => (
+                          <button
+                            key={top.id}
+                            type="button"
+                            className={`option-chip${customToppingId === top.id ? ' is-active' : ''}`}
+                            aria-pressed={customToppingId === top.id}
+                            onClick={() => setCustomToppingId(top.id)}
+                          >
+                            {top.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
