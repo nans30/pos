@@ -806,10 +806,10 @@ export default function App() {
         <section id="branches" className="branches-section" aria-labelledby="branches-heading">
           <div className="container">
             <div className="editorial-header">
-              <h2 id="branches-heading" className="editorial-title" style={{ color: '#DAF1DE' }}>
+              <h2 id="branches-heading" className="editorial-title" style={{ color: '#FFFDEE' }}>
                 OUR BRANCHES
               </h2>
-              <p className="editorial-script-sub" style={{ color: '#8EB69B' }}>
+              <p className="editorial-script-sub" style={{ color: '#E3EF26' }}>
                 Visit a Neighborhood Bar
               </p>
             </div>
@@ -995,7 +995,7 @@ export default function App() {
 
           <div className="footer-bottom">
             <span>Demo coffee storefront built with React &amp; TypeScript.</span>
-            <span>Palette: #051F20 · #0B2B26 · #163832 · #235347 · #8EB69B · #DAF1DE</span>
+            <span>Palette: #06231D · #0C342C · #076653 · #E3EF26 · #E2FBCE · #FFFDEE</span>
           </div>
         </div>
       </footer>
@@ -1073,7 +1073,7 @@ export default function App() {
                       />
                       <div>
                         <p style={{ fontWeight: 700 }}>{entry.name}</p>
-                        <p style={{ fontSize: '0.82rem', color: '#8EB69B' }}>
+                        <p style={{ fontSize: '0.82rem', color: '#E2FBCE' }}>
                           {entry.subtitle} · ${entry.price.toFixed(2)}
                         </p>
                         <div className="cart-qty-row">
@@ -1185,7 +1185,7 @@ export default function App() {
                   <label
                     htmlFor="member-email"
                     className="form-label"
-                    style={{ color: '#DAF1DE' }}
+                    style={{ color: '#FFFDEE' }}
                   >
                     Email address
                   </label>

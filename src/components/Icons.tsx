@@ -3,21 +3,21 @@ import type { SVGProps } from 'react'
 export function BrandEmblem(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
-      <circle cx="24" cy="24" r="22" fill="#235347" stroke="#DAF1DE" strokeWidth="2" />
-      <circle cx="24" cy="24" r="16.5" stroke="#8EB69B" strokeWidth="1.2" strokeDasharray="2 2.5" />
+      <circle cx="24" cy="24" r="22" fill="#076653" stroke="#FFFDEE" strokeWidth="2" />
+      <circle cx="24" cy="24" r="16.5" stroke="#E3EF26" strokeWidth="1.2" strokeDasharray="2 2.5" />
       <path
         d="M24 10L26.2 15.8L32 16.3L27.6 20.1L29 26L24 22.8L19 26L20.4 20.1L16 16.3L21.8 15.8L24 10Z"
-        fill="#DAF1DE"
+        fill="#FFFDEE"
       />
       <path
         d="M15.5 28.5C18 32 20.8 33.5 24 33.5C27.2 33.5 30 32 32.5 28.5"
-        stroke="#DAF1DE"
+        stroke="#E3EF26"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
       <path
         d="M19 31.5C20.5 34.2 22.1 35.8 24 35.8C25.9 35.8 27.5 34.2 29 31.5"
-        stroke="#8EB69B"
+        stroke="#E2FBCE"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -77,11 +77,11 @@ export function CloseIcon(props: SVGProps<SVGSVGElement>) {
 export function MapThumbnailSvg(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 120 96" fill="none" aria-hidden="true" {...props}>
-      <rect width="120" height="96" rx="10" fill="#DAF1DE" />
-      <path d="M0 24H120M0 60H120M34 0V96M82 0V96" stroke="#8EB69B" strokeWidth="2.5" opacity="0.65" />
-      <path d="M12 88L54 44L108 18" stroke="#235347" strokeWidth="3.5" strokeLinecap="round" />
-      <circle cx="58" cy="42" r="10" fill="#235347" />
-      <circle cx="58" cy="42" r="4" fill="#DAF1DE" />
+      <rect width="120" height="96" rx="10" fill="#E2FBCE" />
+      <path d="M0 24H120M0 60H120M34 0V96M82 0V96" stroke="#076653" strokeWidth="2" opacity="0.35" />
+      <path d="M12 88L54 44L108 18" stroke="#076653" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="58" cy="42" r="10" fill="#06231D" />
+      <circle cx="58" cy="42" r="4" fill="#E3EF26" />
     </svg>
   )
 }

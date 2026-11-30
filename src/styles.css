@@ -1,11 +1,16 @@
 :root {
-  --forest-950: #051F20;
-  --forest-900: #0B2B26;
-  --forest-800: #163832;
-  --forest-700: #235347;
-  --sage-400: #8EB69B;
-  --mint-100: #DAF1DE;
+  --forest-950: #06231D;
+  --forest-900: #0C342C;
+  --forest-800: #09483B;
+  --forest-700: #076653;
+  --sage-400: #E3EF26;
+  --mint-soft: #E2FBCE;
+  --mint-100: #FFFDEE;
   --white: #FFFFFF;
+
+  --grad-hero: linear-gradient(180deg, #076653 0%, #0C342C 48%, #06231D 100%);
+  --grad-passes: linear-gradient(160deg, #076653 0%, #0C342C 52%, #06231D 100%);
+  --grad-paper-accent: linear-gradient(180deg, #FFFDEE 0%, #E2FBCE 100%);
 
   --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
   --font-script: 'Caveat', cursive;
@@ -16,8 +21,8 @@
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 14px 28px rgba(5, 31, 32, 0.14);
-  --shadow-elevated: 0 22px 44px rgba(5, 31, 32, 0.36);
+  --shadow-card: 0 14px 28px rgba(6, 35, 29, 0.14);
+  --shadow-elevated: 0 22px 44px rgba(6, 35, 29, 0.38);
 
   --container-max: 1120px;
   --transition-fast: 170ms ease;
@@ -366,7 +371,7 @@ textarea {
 /* SECTION 1: FULL-BLEED EDITORIAL POSTER HERO */
 .hero-band {
   position: relative;
-  background-color: var(--forest-950);
+  background: var(--grad-hero);
   padding: 36px 0 48px;
   overflow: hidden;
 }
@@ -773,7 +778,7 @@ textarea {
 .card-spec-chip {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background-color: var(--mint-100);
+  background-color: var(--mint-soft);
   color: var(--forest-950);
   font-size: 0.76rem;
   font-weight: 700;
@@ -929,7 +934,7 @@ textarea {
 /* SECTION 4: PERFORATED TICKET CAFE PASSES (2 COLUMNS, NOT 3) */
 .passes-section {
   padding: 80px 0;
-  background-color: var(--forest-900);
+  background: var(--grad-passes);
 }
 
 .tickets-grid {
