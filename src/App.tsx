@@ -118,6 +118,7 @@ export default function App() {
   const [customMilkId, setCustomMilkId] = useState<string>('oat')
   const [customSweetness, setCustomSweetness] = useState<string>('Half Sweet')
   const [customToppingId, setCustomToppingId] = useState<string>('whip')
+  const [customViewMode, setCustomViewMode] = useState<'2d' | '3d'>('2d')
 
   const customBase =
     heroDrinks.find((d) => d.id === customBaseId) ?? heroDrinks[0]
@@ -935,18 +936,59 @@ export default function App() {
 
             <div className="craft-grid">
               <div className="customizer-panel" aria-label="Live cup customizer">
-                <h3 className="customizer-title">CUSTOMIZE YOUR BLEND</h3>
+                <div className="customizer-head-row">
+                  <h3 className="customizer-title">CUSTOMIZE YOUR BLEND</h3>
+                  <div className="view-mode-switch" role="group" aria-label="Cup preview mode">
+                    <button
+                      type="button"
+                      className={`view-mode-btn${customViewMode === '2d' ? ' is-active' : ''}`}
+                      aria-pressed={customViewMode === '2d'}
+                      onClick={() => setCustomViewMode('2d')}
+                    >
+                      2D
+                    </button>
+                    <button
+                      type="button"
+                      className={`view-mode-btn${customViewMode === '3d' ? ' is-active' : ''}`}
+                      aria-pressed={customViewMode === '3d'}
+                      onClick={() => setCustomViewMode('3d')}
+                    >
+                      3D
+                    </button>
+                  </div>
+                </div>
 
                 <div className="customizer-body-grid">
-                  <CustomCupPreview
-                    baseId={customBase.id}
-                    baseName={customBase.shortName}
-                    milkId={customMilk.id}
-                    milkLabel={customMilk.label.split(' (')[0]}
-                    sweetness={customSweetness}
-                    toppingId={customTopping.id}
-                    toppingLabel={customTopping.label.split(' (')[0]}
-                  />
+                  {customViewMode === '3d' ? (
+                    <div className="cup-preview-box cup-preview-box-3d">
+                      <Suspense fallback={<span className="cup-preview-specs">Loading 3D...</span>}>
+                        <HeroCup3D
+                          drinkId={customBase.id}
+                          drinkName={customBase.shortName}
+                          fallbackImage={customBase.image}
+                          theme={theme}
+                          toppingId={customTopping.id}
+                          compact
+                        />
+                      </Suspense>
+                      <div className="cup-preview-caption">
+                        <p className="cup-preview-name">{customBase.shortName}</p>
+                        <p className="cup-preview-specs">
+                          Drag 3D · {customMilk.label.split(' (')[0]} · {customTopping.label.split(' (')[0]}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <CustomCupPreview
+                      baseId={customBase.id}
+                      baseName={customBase.shortName}
+                      milkId={customMilk.id}
+                      milkLabel={customMilk.label.split(' (')[0]}
+                      sweetness={customSweetness}
+                      toppingId={customTopping.id}
+                      toppingLabel={customTopping.label.split(' (')[0]}
+                    />
+                  )}
 
                   <div className="customizer-controls-col">
                     <div>

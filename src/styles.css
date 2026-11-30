@@ -1322,6 +1322,65 @@ textarea {
   align-items: stretch;
 }
 
+.customizer-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.view-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--forest-900);
+  border: 1.5px solid rgba(226, 251, 206, 0.35);
+}
+
+.view-mode-btn {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--cream-100);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  transition: background-color 170ms ease, color 170ms ease;
+}
+
+.view-mode-btn.is-active {
+  background-color: var(--lime-400);
+  color: var(--forest-950);
+}
+
+[data-theme='light'] .view-mode-switch {
+  background-color: var(--lm-canvas);
+  border-color: rgba(34, 79, 16, 0.32);
+}
+
+[data-theme='light'] .view-mode-btn {
+  color: var(--lm-ink);
+}
+
+[data-theme='light'] .view-mode-btn.is-active {
+  background-color: var(--lm-forest);
+  color: var(--lm-lime);
+}
+
+.hero-3d-stage.is-compact {
+  width: 168px;
+  height: 205px;
+}
+
+.hero-3d-stage.is-compact .hero-3d-canvas {
+  height: 205px;
+}
+
 .customizer-body-grid {
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);

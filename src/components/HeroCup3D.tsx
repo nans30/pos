@@ -7,6 +7,8 @@ interface HeroCup3DProps {
   drinkName: string
   fallbackImage: string
   theme: 'dark' | 'light'
+  toppingId?: string
+  compact?: boolean
 }
 
 interface FlavorPalette {
@@ -196,17 +198,31 @@ export default function HeroCup3D({
   drinkName,
   fallbackImage,
   theme,
+  toppingId = 'whip',
+  compact = false,
 }: HeroCup3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null)
   const liquidMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
   const drizzleMatRef = useRef<THREE.MeshPhysicalMaterial | null>(null)
   const plasticMatRef = useRef<THREE.MeshPhysicalMaterial | null>(null)
   const whipMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
+  const whipGroupRef = useRef<THREE.Group | null>(null)
+  const foamMeshRef = useRef<THREE.Mesh | null>(null)
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
   const textureCacheRef = useRef<Map<string, THREE.CanvasTexture>>(new Map())
 
   const [webglFailed, setWebglFailed] = useState<boolean>(false)
   const [isDragging, setIsDragging] = useState<boolean>(false)
+
+  // Live topping visibility toggle (Whipped Cream / Cold Foam / No Topping)
+  useEffect(() => {
+    if (whipGroupRef.current) {
+      whipGroupRef.current.visible = toppingId === 'whip'
+    }
+    if (foamMeshRef.current) {
+      foamMeshRef.current.visible = toppingId === 'foam'
+    }
+  }, [toppingId])
 
   // Instant cached flavor swap
   useEffect(() => {
@@ -396,7 +412,11 @@ export default function HeroCup3D({
     }
     cupGroup.add(droplets)
 
-    // 5. Sculpted Whipped Cream (optimized segment counts)
+    // 5. Sculpted Whipped Cream + Drizzle Group (toggled by toppingId === 'whip')
+    const whipGroup = new THREE.Group()
+    whipGroup.visible = toppingId === 'whip'
+    whipGroupRef.current = whipGroup
+
     const whipMat = new THREE.MeshStandardMaterial({
       color: theme === 'light' ? '#F6ECDA' : '#FFFBF2',
       roughness: 0.52,
@@ -408,7 +428,7 @@ export default function HeroCup3D({
     cushionGeo.scale(1, 0.52, 1)
     const cushion = new THREE.Mesh(cushionGeo, whipMat)
     cushion.position.y = 0.82
-    cupGroup.add(cushion)
+    whipGroup.add(cushion)
 
     const whipPoints: THREE.Vector3[] = []
     for (let i = 0; i <= 48; i++) {
@@ -419,7 +439,7 @@ export default function HeroCup3D({
       whipPoints.push(new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r))
     }
     const whipGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(whipPoints), 64, 0.145, 10, false)
-    cupGroup.add(new THREE.Mesh(whipGeo, whipMat))
+    whipGroup.add(new THREE.Mesh(whipGeo, whipMat))
 
     // 6. Glossy Drizzle Sauce
     const drizzleMat = new THREE.MeshPhysicalMaterial({
@@ -444,8 +464,22 @@ export default function HeroCup3D({
       }
       const dGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 44, 0.028, 7, false)
       drizzleGeos.push(dGeo)
-      cupGroup.add(new THREE.Mesh(dGeo, drizzleMat))
+      whipGroup.add(new THREE.Mesh(dGeo, drizzleMat))
     }
+    cupGroup.add(whipGroup)
+
+    // 6b. Cold Foam Cap (toggled by toppingId === 'foam')
+    const foamGeo = new THREE.CylinderGeometry(0.83, 0.81, 0.24, 32)
+    const foamMat = new THREE.MeshStandardMaterial({
+      color: '#FAF3E6',
+      roughness: 0.62,
+      metalness: 0.01,
+    })
+    const foamMesh = new THREE.Mesh(foamGeo, foamMat)
+    foamMesh.position.y = 0.82
+    foamMesh.visible = toppingId === 'foam'
+    foamMeshRef.current = foamMesh
+    cupGroup.add(foamMesh)
 
     // 7. Dome Lid (optimized 32x16)
     const domeGeo = new THREE.SphereGeometry(
@@ -630,6 +664,8 @@ export default function HeroCup3D({
       whipMat.dispose()
       drizzleGeos.forEach((g) => g.dispose())
       drizzleMat.dispose()
+      foamGeo.dispose()
+      foamMat.dispose()
       domeGeo.dispose()
       strawGeo.dispose()
       strawMat.dispose()
@@ -658,13 +694,15 @@ export default function HeroCup3D({
 
   return (
     <div
-      className={`hero-3d-stage${isDragging ? ' is-dragging' : ''}`}
+      className={`hero-3d-stage${isDragging ? ' is-dragging' : ''}${compact ? ' is-compact' : ''}`}
       aria-label={`Interactive 3D ${drinkName} cup. Drag to rotate 360 degrees.`}
     >
-      <div className="hero-3d-backdrop-disc" aria-hidden="true" />
+      {!compact && <div className="hero-3d-backdrop-disc" aria-hidden="true" />}
       <div ref={mountRef} className="hero-3d-canvas" />
-      <div className="hero-3d-shadow" aria-hidden="true" />
-      <span className="hero-3d-hint">Drag to spin 3D · {drinkName}</span>
+      {!compact && <div className="hero-3d-shadow" aria-hidden="true" />}
+      {!compact && (
+        <span className="hero-3d-hint">Drag to spin 3D · {drinkName}</span>
+      )}
     </div>
   )
 }
