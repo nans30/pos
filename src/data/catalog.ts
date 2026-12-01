@@ -226,8 +226,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 4.95,
     size: 'Single Pastry',
     calories: '410 cal',
-    image: '/images/menu/almond-croissant.svg',
-    imageAlt: 'Illustration of a toasted almond croissant dusted with powdered sugar',
+    image: '/images/menu/almond-croissant.jpg',
+    imageAlt: 'Warm golden flaky croissant on a white studio background',
     specs: [
       { label: 'Served', value: 'Warmed' },
       { label: 'Filling', value: 'Almond Cream' },
@@ -275,16 +275,16 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'forest-tumbler',
     category: 'merchandise',
-    name: 'Deep Forest Cold Cup',
+    name: 'Deep Forest Insulated Tumbler',
     shortName: 'FOREST TUMBLER',
-    subtitle: 'INSULATED 24 OZ CUP',
+    subtitle: 'INSULATED 16 OZ TUMBLER',
     description:
-      'Double-wall stainless steel cold cup in matte pine green with a reusable straw, keeping iced drinks cold for hours.',
+      'Double-wall stainless steel travel tumbler with a matte emerald grip sleeve and leak-resistant chrome lid.',
     price: 24.95,
-    size: '24 fl oz',
+    size: '16 fl oz',
     calories: 'Reusable',
-    image: '/images/menu/forest-tumbler.svg',
-    imageAlt: 'Illustration of a matte deep forest green insulated cold cup with a lid and a lime straw',
+    image: '/images/menu/forest-tumbler.jpg',
+    imageAlt: 'Matte emerald green insulated stainless steel travel tumbler on a white background',
     specs: [
       { label: 'Material', value: '18/8 Steel' },
       { label: 'Finish', value: 'Matte Pine' },
