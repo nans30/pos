@@ -279,7 +279,7 @@ export default function HeroCup3D({
     const height = container.clientHeight || 420
     // Cap DPR at 1.5 for smooth, lightweight rendering
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
-    renderer.setSize(width, height)
+    renderer.setSize(width, height, false)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = theme === 'light' ? 0.92 : 1.08
     container.innerHTML = ''
@@ -573,12 +573,22 @@ export default function HeroCup3D({
     dom.addEventListener('pointerup', onPointerUp)
     dom.addEventListener('pointercancel', onPointerUp)
 
-    const resizeObserver = new ResizeObserver(() => {
-      const w = container.clientWidth || 360
-      const h = container.clientHeight || 420
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
-      renderer.setSize(w, h)
+    let lastW = width
+    let lastH = height
+    let resizeRaf = 0
+    const resizeObserver = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect
+      const w = Math.round(rect?.width || container.clientWidth || 360)
+      const h = Math.round(rect?.height || container.clientHeight || 420)
+      if (w === lastW && h === lastH) return
+      lastW = w
+      lastH = h
+      window.cancelAnimationFrame(resizeRaf)
+      resizeRaf = window.requestAnimationFrame(() => {
+        camera.aspect = w / h
+        camera.updateProjectionMatrix()
+        renderer.setSize(w, h, false)
+      })
     })
     resizeObserver.observe(container)
 
@@ -639,6 +649,7 @@ export default function HeroCup3D({
 
     return () => {
       window.cancelAnimationFrame(rafId)
+      window.cancelAnimationFrame(resizeRaf)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
       document.removeEventListener('visibilitychange', onVisibilityChange)
