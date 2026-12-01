@@ -67,7 +67,7 @@ const TOPPING_OPTIONS = [
 
 export default function App() {
   const heroDrinks = useMemo(
-    () => MENU_ITEMS.filter((item) => item.category === 'drinks'),
+    () => MENU_ITEMS.filter((item) => item.category === 'drinks' && !item.menuOnly),
     []
   )
 

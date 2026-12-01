@@ -17,6 +17,8 @@ export interface MenuItem {
   calories: string
   image: string
   imageAlt: string
+  /** Menu-only items appear in the Signature Menu but not in the hero switcher or cup builder. */
+  menuOnly?: boolean
   specs: IngredientSpec[]
 }
 
@@ -68,8 +70,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.45,
     size: 'Grande (16 fl oz)',
     calories: '370 cal',
-    image: '/images/mocha-frapp.jpg',
-    imageAlt: 'Iced Mocha Frappuccino topped with whipped cream, dark chocolate drizzle, and a green straw',
+    image: '/images/menu/frappe-chocolate.jpg',
+    imageAlt: 'Mocha Frappuccino with dark chocolate drizzle down the cup, whipped cream, and chocolate shavings',
     specs: [
       { label: 'Milk', value: 'Whole or Oat' },
       { label: 'Cream', value: 'Whipped' },
@@ -83,35 +85,35 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'CARAMEL LATTE',
     subtitle: 'SIGNATURE CARAMEL SWIRL',
     description:
-      'Buttery dark caramel sauce swirled through velvety espresso and ice, topped with whipped cream and golden caramel.',
+      'Golden caramel layered with dark chocolate sauce and ice, topped with whipped cream and fine chocolate shavings.',
     price: 6.25,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
-    image: '/images/caramel-latte.jpg',
-    imageAlt: 'Iced Caramel Latte Frappuccino with golden caramel swirls and whipped cream',
+    image: '/images/menu/frappe-caramel-choc.jpg',
+    imageAlt: 'Caramel Frappuccino layered with chocolate, topped with whipped cream and chocolate shavings',
     specs: [
       { label: 'Milk', value: '2% Milk' },
       { label: 'Syrup', value: 'Dark Caramel' },
-      { label: 'Finish', value: 'Caramel Swirl' },
+      { label: 'Finish', value: 'Choc Shavings' },
     ],
   },
   {
     id: 'vanilla-bean',
     category: 'drinks',
-    name: 'Vanilla Bean Creme',
+    name: 'Vanilla Bean Crumble',
     shortName: 'VANILLA BEAN',
     subtitle: 'CAFFEINE-FREE CLASSIC',
     description:
-      'Smooth milk and real Madagascar vanilla bean blended with ice for a crisp caffeine-free classic topped with whipped cream.',
+      'Smooth milk and real Madagascar vanilla bean blended with ice, finished with whipped cream and a golden sugar crumble.',
     price: 5.75,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
-    image: '/images/vanilla-bean.jpg',
-    imageAlt: 'Iced Vanilla Bean Frappuccino topped with whipped cream and green straw',
+    image: '/images/menu/frappe-crumble.jpg',
+    imageAlt: 'Vanilla Bean Frappuccino topped with whipped cream, golden sugar crumble, and a green straw',
     specs: [
       { label: 'Base', value: 'Creme Blend' },
       { label: 'Flavor', value: 'Vanilla Bean' },
-      { label: 'Caffeine', value: 'Caffeine Free' },
+      { label: 'Finish', value: 'Sugar Crumble' },
     ],
   },
   {
@@ -125,12 +127,92 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.15,
     size: 'Grande (16 fl oz)',
     calories: '290 cal',
-    image: '/images/hazelnut-brew.jpg',
+    image: '/images/menu/hazelnut-cold-brew.jpg',
     imageAlt: 'Iced Hazelnut Cold Brew layered with cream and roasted nut crumble',
     specs: [
       { label: 'Roast', value: 'Cold Brew' },
       { label: 'Syrup', value: 'Hazelnut' },
       { label: 'Finish', value: 'Nut Crumble' },
+    ],
+  },
+  {
+    id: 'matcha-cream',
+    category: 'drinks',
+    menuOnly: true,
+    name: 'Matcha Cream Frappuccino',
+    shortName: 'MATCHA CREAM',
+    subtitle: 'CEREMONIAL GREEN TEA',
+    description:
+      'Stone-ground matcha folded through milk and ice, ribboned with matcha sauce and topped with whipped cream.',
+    price: 6.55,
+    size: 'Grande (16 fl oz)',
+    calories: '340 cal',
+    image: '/images/menu/frappe-matcha.jpg',
+    imageAlt: 'Matcha Cream Frappuccino with green matcha ribbons and whipped cream',
+    specs: [
+      { label: 'Base', value: 'Matcha + Milk' },
+      { label: 'Sauce', value: 'Matcha Drizzle' },
+      { label: 'Finish', value: 'Whipped Cream' },
+    ],
+  },
+  {
+    id: 'strawberry-cheesecake',
+    category: 'drinks',
+    menuOnly: true,
+    name: 'Strawberry Cheesecake Frappuccino',
+    shortName: 'STRAWBERRY CHEESECAKE',
+    subtitle: 'BERRY & BISCUIT CRUMB',
+    description:
+      'Strawberry puree swirled into a creamy blend, layered with cookie crumble and finished with berry sauce and whipped cream.',
+    price: 6.85,
+    size: 'Grande (16 fl oz)',
+    calories: '420 cal',
+    image: '/images/menu/frappe-strawberry-crumble.jpg',
+    imageAlt: 'Pink Strawberry Frappuccino with biscuit crumble, strawberry drizzle, and a green straw',
+    specs: [
+      { label: 'Base', value: 'Strawberry Cream' },
+      { label: 'Layer', value: 'Biscuit Crumble' },
+      { label: 'Finish', value: 'Berry Sauce' },
+    ],
+  },
+  {
+    id: 'strawberry-swirl',
+    category: 'drinks',
+    menuOnly: true,
+    name: 'Strawberry Cream Swirl',
+    shortName: 'STRAWBERRY SWIRL',
+    subtitle: 'FRUIT & CREAM BLEND',
+    description:
+      'Fresh strawberry blended with vanilla cream and ice, swirled with berry compote and drizzled with strawberry sauce.',
+    price: 6.35,
+    size: 'Grande (16 fl oz)',
+    calories: '390 cal',
+    image: '/images/menu/frappe-strawberry-swirl.jpg',
+    imageAlt: 'Strawberry Cream Frappuccino with red and white swirls, whipped cream, and a green straw',
+    specs: [
+      { label: 'Base', value: 'Vanilla Cream' },
+      { label: 'Fruit', value: 'Strawberry' },
+      { label: 'Finish', value: 'Berry Drizzle' },
+    ],
+  },
+  {
+    id: 'matcha-brownie',
+    category: 'drinks',
+    menuOnly: true,
+    name: 'Matcha Brownie Frappuccino',
+    shortName: 'MATCHA BROWNIE',
+    subtitle: 'GREEN TEA & COCOA SLAB',
+    description:
+      'Roasted grain cream blended with ice, a ribbon of matcha, whipped cream dusted with matcha, and a cocoa brownie slab on top.',
+    price: 6.95,
+    size: 'Grande (16 fl oz)',
+    calories: '450 cal',
+    image: '/images/menu/frappe-matcha-brownie.jpg',
+    imageAlt: 'Matcha Brownie Frappuccino with whipped cream, matcha dust, and a chocolate brownie slab',
+    specs: [
+      { label: 'Base', value: 'Roasted Grain' },
+      { label: 'Layer', value: 'Matcha Ribbon' },
+      { label: 'Topper', value: 'Cocoa Brownie' },
     ],
   },
   {
@@ -144,8 +226,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 4.95,
     size: 'Single Pastry',
     calories: '410 cal',
-    image: '/images/caramel-latte.jpg',
-    imageAlt: 'Caramel coffee paired with bakery notes',
+    image: '/images/menu/almond-croissant.svg',
+    imageAlt: 'Illustration of a toasted almond croissant dusted with powdered sugar',
     specs: [
       { label: 'Served', value: 'Warmed' },
       { label: 'Filling', value: 'Almond Cream' },
@@ -163,8 +245,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 4.25,
     size: 'Single Square',
     calories: '480 cal',
-    image: '/images/mocha-frapp.jpg',
-    imageAlt: 'Dark chocolate mocha pairing visual',
+    image: '/images/menu/choco-brownie.jpg',
+    imageAlt: 'Double chocolate brownie with a fudgy cracked top',
     specs: [
       { label: 'Cocoa', value: '70% Dark' },
       { label: 'Served', value: 'Room or Warm' },
@@ -182,8 +264,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 14.95,
     size: '12 oz Bag',
     calories: '0 cal',
-    image: '/images/hazelnut-brew.jpg',
-    imageAlt: 'Roasted dark coffee blend representation',
+    image: '/images/menu/whole-bean-bag.jpg',
+    imageAlt: 'Kraft bag of roasted whole coffee beans with beans spilled in front',
     specs: [
       { label: 'Roast', value: 'Medium' },
       { label: 'Notes', value: 'Cocoa, Prune' },
@@ -201,8 +283,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 24.95,
     size: '24 fl oz',
     calories: 'Reusable',
-    image: '/images/mocha-frapp.jpg',
-    imageAlt: 'Deep forest green cold drink cup representation',
+    image: '/images/menu/forest-tumbler.svg',
+    imageAlt: 'Illustration of a matte deep forest green insulated cold cup with a lid and a lime straw',
     specs: [
       { label: 'Material', value: '18/8 Steel' },
       { label: 'Finish', value: 'Matte Pine' },

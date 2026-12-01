@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05302A" />
+      <stop offset="0.38" stop-color="#0B6B55" />
+      <stop offset="0.7" stop-color="#076653" />
+      <stop offset="1" stop-color="#04261F" />
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F4A3C" />
+      <stop offset="1" stop-color="#06231D" />
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="360" rx="104" ry="14" fill="#06231D" opacity="0.18" />
+
+  <!-- Straw -->
+  <rect x="214" y="30" width="14" height="100" rx="7" transform="rotate(7 221 80)" fill="#E3EF26" />
+  <rect x="219" y="34" width="4" height="92" rx="2" transform="rotate(7 221 80)" fill="#FFFFFF" opacity="0.38" />
+
+  <!-- Lid -->
+  <rect x="106" y="108" width="188" height="30" rx="14" fill="url(#lid)" />
+  <rect x="124" y="94" width="152" height="22" rx="11" fill="#0C342C" />
+
+  <!-- Cup body -->
+  <path d="M118 138H282L264 336C263 346 255 354 245 354H155C145 354 137 346 136 336L118 138Z" fill="url(#body)" />
+
+  <!-- Grip rings -->
+  <g stroke="#E2FBCE" stroke-width="2.5" opacity="0.28" stroke-linecap="round">
+    <path d="M124 188C170 196 230 196 276 188" />
+    <path d="M128 216C172 224 228 224 272 216" />
+  </g>
+
+  <!-- Highlight stripe -->
+  <path d="M148 150L156 336" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.2" />
+
+  <!-- Simple star mark -->
+  <path d="M200 244L206.4 261L224 262.4L210.4 273.6L214.8 291L200 281.6L185.2 291L189.6 273.6L176 262.4L193.6 261Z" fill="#E3EF26" opacity="0.92" />
+</svg>
