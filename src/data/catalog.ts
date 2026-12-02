@@ -227,7 +227,7 @@ export const MENU_ITEMS: MenuItem[] = [
     size: 'Single Pastry',
     calories: '410 cal',
     image: '/images/menu/almond-croissant.jpg',
-    imageAlt: 'Warm golden flaky croissant on a white studio background',
+    imageAlt: 'Toasted almond croissant topped with sliced almonds and powdered sugar on a white studio background',
     specs: [
       { label: 'Served', value: 'Warmed' },
       { label: 'Filling', value: 'Almond Cream' },
@@ -275,20 +275,20 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'forest-tumbler',
     category: 'merchandise',
-    name: 'Deep Forest Insulated Tumbler',
+    name: 'Deep Forest Cold Cup Tumbler',
     shortName: 'FOREST TUMBLER',
-    subtitle: 'INSULATED 16 OZ TUMBLER',
+    subtitle: 'INSULATED 24 OZ TUMBLER',
     description:
-      'Double-wall stainless steel travel tumbler with a matte emerald grip sleeve and leak-resistant chrome lid.',
+      'Double-wall stainless steel cold cup in matte deep forest green with a matching press-in lid and reusable straw.',
     price: 24.95,
-    size: '16 fl oz',
+    size: '24 fl oz',
     calories: 'Reusable',
     image: '/images/menu/forest-tumbler.jpg',
-    imageAlt: 'Matte emerald green insulated stainless steel travel tumbler on a white background',
+    imageAlt: 'Matte deep forest green stainless steel cold cup tumbler with matching lid and straw',
     specs: [
       { label: 'Material', value: '18/8 Steel' },
       { label: 'Finish', value: 'Matte Pine' },
-      { label: 'Care', value: 'Hand Wash' },
+      { label: 'Includes', value: 'Reusable Straw' },
     ],
   },
 ]
