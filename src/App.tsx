@@ -714,15 +714,16 @@ export default function App() {
                 }
               >
                 <div className="hero-cup-25d-inner">
+                  <div className="hero-cup-backdrop-glow" aria-hidden="true" />
                   <div className="hero-cup-shadow" aria-hidden="true" />
                   <img
                     key={activeHeroDrink.id}
-                    src={activeHeroDrink.image}
+                    src={`/images/hero/${activeHeroDrink.id}.png`}
                     alt={activeHeroDrink.imageAlt}
                     width={340}
-                    height={425}
+                    height={440}
                     fetchPriority="high"
-                    className="hero-cup-img hero-cup-swap"
+                    className="hero-cup-img hero-cup-popout hero-cup-swap"
                   />
                 </div>
               </div>

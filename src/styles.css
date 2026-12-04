@@ -5286,3 +5286,85 @@ textarea {
     transform: none !important;
   }
 }
+
+/* ==================== 2.5D POP-OUT BREAKOUT HERO CARD (VALORANT-STYLE) ==================== */
+.hero-cup-stage {
+  position: relative;
+  width: min(100%, 350px);
+  height: 336px;
+  aspect-ratio: auto;
+  margin-top: 84px;
+  padding: 0 20px 22px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, #6D0808 0%, #440406 60%, #2D0000 100%);
+  border: 1.5px solid rgba(117, 125, 111, 0.45);
+  box-shadow: 0 24px 48px rgba(18, 0, 0, 0.42);
+  overflow: visible !important;
+  perspective: 950px;
+}
+
+[data-theme='light'] .hero-cup-stage {
+  background: linear-gradient(155deg, #8F131D 0%, #790D16 58%, #54070D 100%);
+  border: 1.5px solid rgba(42, 11, 13, 0.18);
+  box-shadow: 0 24px 44px rgba(121, 13, 22, 0.24);
+}
+
+.hero-cup-backdrop-glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 42%, rgba(238, 234, 215, 0.16) 0%, rgba(238, 234, 215, 0) 68%);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.hero-cup-25d-inner {
+  overflow: visible;
+  align-items: flex-end;
+}
+
+.hero-cup-25d-inner .hero-cup-popout {
+  position: relative;
+  z-index: 3;
+  width: auto;
+  max-width: 96%;
+  height: 416px;
+  margin-top: -102px;
+  object-fit: contain;
+  background-color: transparent !important;
+  mix-blend-mode: normal !important;
+  transform: translateZ(46px);
+  filter: drop-shadow(0 24px 26px rgba(18, 2, 4, 0.44));
+}
+
+.hero-cup-shadow {
+  bottom: 12px;
+  width: 62%;
+  height: 26px;
+  background: radial-gradient(ellipse at center, rgba(16, 0, 0, 0.52) 0%, rgba(16, 0, 0, 0) 74%);
+  z-index: 2;
+}
+
+.quick-order-circle {
+  right: -38px;
+  bottom: 20px;
+  z-index: 6;
+}
+
+@media (max-width: 768px) {
+  .hero-cup-stage {
+    width: min(100%, 300px);
+    height: 285px;
+    margin-top: 72px;
+  }
+
+  .hero-cup-25d-inner .hero-cup-popout {
+    height: 356px;
+    margin-top: -88px;
+  }
+
+  .quick-order-circle {
+    right: -6px;
+    bottom: 12px;
+  }
+}
