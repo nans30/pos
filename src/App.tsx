@@ -6,6 +6,7 @@ import {
   useState,
   type CSSProperties,
   type FormEvent,
+  type PointerEvent,
 } from 'react'
 import {
   BRANCHES,
@@ -142,8 +143,28 @@ export default function App() {
 
   // Hero state
   const [heroDrinkId, setHeroDrinkId] = useState<string>(heroDrinks[0].id)
+  const [heroTilt, setHeroTilt] = useState<{ rx: number; ry: number; sx: number }>({
+    rx: 0,
+    ry: 0,
+    sx: 0,
+  })
   const activeHeroDrink =
     heroDrinks.find((d) => d.id === heroDrinkId) ?? heroDrinks[0]
+
+  function handleHeroCupMove(event: PointerEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const nx = (event.clientX - rect.left) / rect.width - 0.5
+    const ny = (event.clientY - rect.top) / rect.height - 0.5
+    setHeroTilt({
+      rx: Number((-ny * 14).toFixed(2)),
+      ry: Number((nx * 18).toFixed(2)),
+      sx: Number((-nx * 22).toFixed(1)),
+    })
+  }
+
+  function handleHeroCupLeave() {
+    setHeroTilt({ rx: 0, ry: 0, sx: 0 })
+  }
 
   // Menu filter state (includes loading & empty states for R-27)
   const [activeCategory, setActiveCategory] = useState<MenuCategory>('all')
@@ -681,16 +702,30 @@ export default function App() {
             </div>
 
             <div className="hero-center-stage">
-              <div className="hero-cup-card hero-cup-stage">
-                <img
-                  key={activeHeroDrink.id}
-                  src={activeHeroDrink.image}
-                  alt={activeHeroDrink.imageAlt}
-                  width={340}
-                  height={425}
-                  fetchPriority="high"
-                  className="hero-cup-img hero-cup-swap"
-                />
+              <div
+                className="hero-cup-card hero-cup-stage hero-cup-25d"
+                onPointerMove={handleHeroCupMove}
+                onPointerLeave={handleHeroCupLeave}
+                style={
+                  {
+                    '--rx': `${heroTilt.rx}deg`,
+                    '--ry': `${heroTilt.ry}deg`,
+                    '--sx': `${heroTilt.sx}px`,
+                  } as CSSProperties
+                }
+              >
+                <div className="hero-cup-25d-inner">
+                  <div className="hero-cup-shadow" aria-hidden="true" />
+                  <img
+                    key={activeHeroDrink.id}
+                    src={activeHeroDrink.image}
+                    alt={activeHeroDrink.imageAlt}
+                    width={340}
+                    height={425}
+                    fetchPriority="high"
+                    className="hero-cup-img hero-cup-swap"
+                  />
+                </div>
               </div>
 
               <button
