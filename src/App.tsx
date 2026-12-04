@@ -30,7 +30,6 @@ import {
   UserIcon,
 } from './components/Icons'
 import { BranchOsmMap } from './components/BranchOsmMap'
-import { CoffeeRibbon } from './components/CoffeeRibbon'
 import {
   createOrder,
   fetchBranches,
@@ -738,15 +737,6 @@ export default function App() {
             </div>
 
             <div className="hero-right-col">
-              <div className="pixel-corner-motif" aria-hidden="true">
-                <span className="pixel-sq" />
-                <span className="pixel-sq is-empty" />
-                <span className="pixel-sq" />
-                <span className="pixel-sq is-empty" />
-                <span className="pixel-sq" />
-                <span className="pixel-sq is-empty" />
-              </div>
-
               <p className="hero-side-blurb">{activeHeroDrink.description}</p>
 
               <div className="hero-tag-row">
@@ -757,9 +747,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* ANIMATED COFFEE INGREDIENTS RIBBON */}
-        <CoffeeRibbon />
 
         {/* SECTION 2: STARBUCKS CRAFT MANIFESTO BAND */}
         <section
