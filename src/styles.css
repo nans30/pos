@@ -4179,36 +4179,53 @@ textarea {
 
 .manifesto-thumb {
   border-color: rgba(226, 251, 206, 0.45);
-  background-color: #f3efe2;
+  background-color: #ffffff;
+  padding: 6px;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manifesto-thumb img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .manifesto-thumb:hover {
   transform: translateY(-4px) scale(1.04);
 }
 
-.poster-flat-inset {
-  background-color: #f4efe3;
+.poster-real-inset {
+  background-color: #ffffff;
   border-radius: 14px;
   overflow: hidden;
-  padding: 0;
+  padding: 12px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.flat-poster-svg {
+.poster-real-inset img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-.flat-roast-svg {
-  width: 196px;
-  height: 196px;
-  display: block;
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes roastSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.poster-card-roast:hover .flat-roast-svg {
-  transform: rotate(-4deg) scale(1.04);
+.poster-roast-spin {
+  animation: roastSlowSpin 28s linear infinite;
+}
+
+.poster-card-roast:hover .poster-roast-spin {
+  animation-play-state: paused;
 }
 
 /* 6. Upgraded 3D-Only Build Your Own Customizer */

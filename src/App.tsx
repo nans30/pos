@@ -6,7 +6,6 @@ import {
   useState,
   type CSSProperties,
   type FormEvent,
-  type MouseEvent,
 } from 'react'
 import {
   BRANCHES,
@@ -31,12 +30,6 @@ import {
 } from './components/Icons'
 import { BranchOsmMap } from './components/BranchOsmMap'
 import { CoffeeRibbon } from './components/CoffeeRibbon'
-import { CraftInteractiveBg } from './components/CraftInteractiveBg'
-import {
-  FlatCoffeeBadgeSvg,
-  FlatColdBrewRoastSvg,
-  FlatIcedMochaSvg,
-} from './components/FlatIllustrations'
 import {
   createOrder,
   fetchBranches,
@@ -242,20 +235,6 @@ export default function App() {
   // Newsletter state
   const [subEmail, setSubEmail] = useState<string>('')
   const [subMessage, setSubMessage] = useState<string>('')
-
-  // Manifesto pointer parallax state
-  const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
-
-  function handleManifestoMove(event: MouseEvent<HTMLElement>) {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const nx = (event.clientX - rect.left) / rect.width - 0.5
-    const ny = (event.clientY - rect.top) / rect.height - 0.5
-    setParallax({ x: Number((nx * 24).toFixed(1)), y: Number((ny * 18).toFixed(1)) })
-  }
-
-  function handleManifestoLeave() {
-    setParallax({ x: 0, y: 0 })
-  }
 
   // Escape closes dialogs & drawers (R-26, R-32)
   useEffect(() => {
@@ -747,21 +726,12 @@ export default function App() {
         {/* ANIMATED COFFEE INGREDIENTS RIBBON */}
         <CoffeeRibbon />
 
-        {/* SECTION 2: INTERACTIVE STARBUCKS CRAFT MANIFESTO BAND */}
+        {/* SECTION 2: STARBUCKS CRAFT MANIFESTO BAND */}
         <section
           id="about"
           className="manifesto-band"
           aria-labelledby="manifesto-heading"
-          onMouseMove={handleManifestoMove}
-          onMouseLeave={handleManifestoLeave}
-          style={
-            {
-              '--mx': `${parallax.x}px`,
-              '--my': `${parallax.y}px`,
-            } as CSSProperties
-          }
         >
-          <CraftInteractiveBg theme={theme} />
           <div className="container manifesto-inner reveal" data-reveal>
             <button
               type="button"
@@ -772,7 +742,12 @@ export default function App() {
                 window.location.hash = '#home'
               }}
             >
-              <FlatCoffeeBadgeSvg variant="left" />
+              <img
+                src="/images/menu/frappe-caramel-choc.jpg"
+                alt="Caramel Ribbon Latte studio photo"
+                width={84}
+                height={84}
+              />
             </button>
 
             <div className="manifesto-copy-wrap">
@@ -811,12 +786,17 @@ export default function App() {
                 window.location.hash = '#home'
               }}
             >
-              <FlatCoffeeBadgeSvg variant="right" />
+              <img
+                src="/images/menu/hazelnut-cold-brew.jpg"
+                alt="Hazelnut Cold Brew studio photo"
+                width={84}
+                height={84}
+              />
             </button>
           </div>
         </section>
 
-        {/* SECTION 3: 3-POSTER EDITORIAL TRIO (FLAT 2D + CLIPPED RECEIPT) */}
+        {/* SECTION 3: 3-POSTER EDITORIAL TRIO (WITH CLIPPED RECEIPT) */}
         <section id="posters" className="poster-trio-section" aria-labelledby="posters-heading">
           <div className="container">
             <h2 id="posters-heading" className="sr-only">
@@ -847,8 +827,13 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="poster-photo-inset poster-flat-inset">
-                    <FlatIcedMochaSvg />
+                  <div className="poster-photo-inset poster-real-inset">
+                    <img
+                      src="/images/menu/frappe-chocolate.jpg"
+                      alt="Mocha Frappuccino Delight real product photo"
+                      width={320}
+                      height={220}
+                    />
                   </div>
                 </div>
               </article>
@@ -864,7 +849,14 @@ export default function App() {
                 </div>
 
                 <div className="poster-roast-visual">
-                  <FlatColdBrewRoastSvg />
+                  <div className="poster-roast-ring" aria-hidden="true" />
+                  <img
+                    src="/images/menu/roasted-coffee-beans.jpg"
+                    alt="Freshly roasted dark Arabica coffee beans"
+                    width={196}
+                    height={196}
+                    className="poster-roast-img poster-roast-spin"
+                  />
                 </div>
 
                 <a href="#craft" className="btn btn-dark">
