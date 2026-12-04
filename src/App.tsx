@@ -22,20 +22,37 @@ import {
   BagIcon,
   BrandEmblem,
   CloseIcon,
-  MapThumbnailSvg,
   MenuIcon,
   MoonIcon,
   SearchIcon,
   SunIcon,
   UserIcon,
 } from './components/Icons'
-import { BrewLoader } from './components/BrewLoader'
-import { CustomCupPreview } from './components/CustomCupPreview'
+import { BranchOsmMap } from './components/BranchOsmMap'
+import { CoffeeRibbon } from './components/CoffeeRibbon'
+import { CraftInteractiveBg } from './components/CraftInteractiveBg'
+import {
+  FlatCoffeeBadgeSvg,
+  FlatColdBrewRoastSvg,
+  FlatIcedMochaSvg,
+} from './components/FlatIllustrations'
+import {
+  createOrder,
+  fetchBranches,
+  fetchMenu,
+  fetchOrders,
+  updateOrderStatus,
+  type LiveMenuItem,
+  type OrderStatus,
+  type PaymentMethod,
+  type PosOrder,
+} from './lib/api'
 
 const HeroCup3D = lazy(() => import('./components/HeroCup3D'))
 
 interface CartEntry {
   id: string
+  menuItemId?: string
   name: string
   subtitle: string
   price: number
@@ -66,14 +83,54 @@ const TOPPING_OPTIONS = [
 ]
 
 export default function App() {
+  const [catalogItems, setCatalogItems] = useState<LiveMenuItem[]>(MENU_ITEMS)
+  const [liveBranches, setLiveBranches] = useState<BranchLocation[]>(BRANCHES)
+  const [posConnected, setPosConnected] = useState<boolean>(false)
+  const [posOrders, setPosOrders] = useState<PosOrder[]>([])
+  const [posSummary, setPosSummary] = useState<{
+    totalOrders: number
+    totalRevenue: number
+  }>({ totalOrders: 0, totalRevenue: 0 })
+  const [drawerTab, setDrawerTab] = useState<'bag' | 'orders'>('bag')
+  const [customerName, setCustomerName] = useState<string>('')
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash')
+  const [pickupBranchId, setPickupBranchId] = useState<string>(BRANCHES[0].id)
+  const [checkoutError, setCheckoutError] = useState<string>('')
+  const [updatingOrderId, setUpdatingOrderId] = useState<number | null>(null)
+
   const heroDrinks = useMemo(
-    () => MENU_ITEMS.filter((item) => item.category === 'drinks' && !item.menuOnly),
-    []
+    () => catalogItems.filter((item) => item.category === 'drinks' && !item.menuOnly),
+    [catalogItems]
   )
+
+  useEffect(() => {
+    let active = true
+    async function loadPosData() {
+      try {
+        const [items, branchRows, orderData] = await Promise.all([
+          fetchMenu(),
+          fetchBranches(),
+          fetchOrders(),
+        ])
+        if (!active) return
+        if (items.length > 0) setCatalogItems(items)
+        if (branchRows.length > 0) setLiveBranches(branchRows)
+        setPosOrders(orderData.orders)
+        setPosSummary(orderData.summary)
+        setPosConnected(true)
+      } catch {
+        if (!active) return
+        setPosConnected(false)
+      }
+    }
+    void loadPosData()
+    return () => {
+      active = false
+    }
+  }, [])
 
   const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
-  const [showLoader, setShowLoader] = useState<boolean>(true)
   const [scrolled, setScrolled] = useState<boolean>(false)
   const [scrollProgress, setScrollProgress] = useState<number>(0)
   const [phoneCopied, setPhoneCopied] = useState<boolean>(false)
@@ -102,7 +159,7 @@ export default function App() {
 
   const filteredItems = useMemo(() => {
     const query = menuQuery.trim().toLowerCase()
-    return MENU_ITEMS.filter((item) => {
+    return catalogItems.filter((item) => {
       if (activeCategory !== 'all' && item.category !== activeCategory) return false
       if (!query) return true
       return (
@@ -111,14 +168,20 @@ export default function App() {
         item.description.toLowerCase().includes(query)
       )
     })
-  }, [activeCategory, menuQuery])
+  }, [activeCategory, catalogItems, menuQuery])
 
-  // Live Cup Customizer state
+  // Live 3D Cup Customizer state
   const [customBaseId, setCustomBaseId] = useState<string>(heroDrinks[0].id)
   const [customMilkId, setCustomMilkId] = useState<string>('oat')
   const [customSweetness, setCustomSweetness] = useState<string>('Half Sweet')
   const [customToppingId, setCustomToppingId] = useState<string>('whip')
-  const [customViewMode, setCustomViewMode] = useState<'2d' | '3d'>('2d')
+  const [customPulse, setCustomPulse] = useState<number>(0)
+  const [customToast, setCustomToast] = useState<string>('')
+
+  function triggerCustomFeedback(label: string) {
+    setCustomPulse((prev) => prev + 1)
+    setCustomToast(label)
+  }
 
   const customBase =
     heroDrinks.find((d) => d.id === customBaseId) ?? heroDrinks[0]
@@ -128,11 +191,32 @@ export default function App() {
     TOPPING_OPTIONS.find((t) => t.id === customToppingId) ?? TOPPING_OPTIONS[0]
   const customPrice = customBase.price + customMilk.extra + customTopping.extra
 
+  const flavorMeters = useMemo(() => {
+    const body =
+      customBase.id === 'hazelnut-brew'
+        ? 90
+        : customBase.id === 'mocha-frapp'
+          ? 82
+          : customBase.id === 'caramel-latte'
+            ? 70
+            : 45
+    const sweet =
+      customSweetness === 'Standard Syrup'
+        ? 88
+        : customSweetness === 'Half Sweet'
+          ? 56
+          : 22
+    const creamy =
+      (customMilk.id === 'whole' ? 56 : customMilk.id === 'oat' ? 48 : 38) +
+      (customTopping.id === 'whip' ? 38 : customTopping.id === 'foam' ? 32 : 8)
+    return { body, sweet, creamy: Math.min(100, creamy) }
+  }, [customBase.id, customMilk.id, customSweetness, customTopping.id])
+
   // Branches state
   const [showAllBranches, setShowAllBranches] = useState<boolean>(false)
   const [selectedBranch, setSelectedBranch] = useState<BranchLocation | null>(null)
   const [copiedBranchId, setCopiedBranchId] = useState<string | null>(null)
-  const visibleBranches = showAllBranches ? BRANCHES : BRANCHES.slice(0, 4)
+  const visibleBranches = showAllBranches ? liveBranches : liveBranches.slice(0, 4)
 
   // Cart drawer state
   const [cart, setCart] = useState<CartEntry[]>([])
@@ -235,7 +319,7 @@ export default function App() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     )
 
     nodes.forEach((node) => observer.observe(node))
@@ -247,11 +331,13 @@ export default function App() {
     (sum, entry) => sum + entry.price * entry.quantity,
     0
   )
-  const cartTax = cartSubtotal * 0.08
+  const cartTax = cartSubtotal * 0.08875
   const cartTotal = cartSubtotal + cartTax
 
   function addEntryToCart(entry: Omit<CartEntry, 'quantity'>) {
     setCheckoutState('idle')
+    setCheckoutError('')
+    setDrawerTab('bag')
     setCart((prev) => {
       const existing = prev.find((item) => item.id === entry.id)
       if (existing) {
@@ -271,6 +357,7 @@ export default function App() {
   function addMenuItem(item: MenuItem) {
     addEntryToCart({
       id: item.id,
+      menuItemId: item.id,
       name: item.name,
       subtitle: item.size,
       price: item.price,
@@ -283,6 +370,7 @@ export default function App() {
     const customId = `custom-${customBase.id}-${customMilk.id}-${customSweetness}-${customTopping.id}`
     addEntryToCart({
       id: customId,
+      menuItemId: customBase.id,
       name: `Custom ${customBase.shortName}`,
       subtitle: `${customMilk.label.split(' (')[0]} · ${customSweetness} · ${customTopping.label.split(' (')[0]}`,
       price: customPrice,
@@ -314,15 +402,65 @@ export default function App() {
     )
   }
 
-  function handleCheckout() {
+  async function refreshPosState() {
+    try {
+      const [items, orderData] = await Promise.all([fetchMenu(), fetchOrders()])
+      if (items.length > 0) setCatalogItems(items)
+      setPosOrders(orderData.orders)
+      setPosSummary(orderData.summary)
+      setPosConnected(true)
+    } catch {
+      setPosConnected(false)
+    }
+  }
+
+  async function handleCheckout() {
     if (cart.length === 0) return
     setCheckoutState('submitting')
-    window.setTimeout(() => {
-      const code = `SBX-${Math.floor(1000 + Math.random() * 9000)}`
-      setLastOrderRef(code)
+    setCheckoutError('')
+
+    try {
+      const order = await createOrder({
+        customerName: customerName.trim() || signedInEmail || 'Walk-in Guest',
+        branchId: pickupBranchId,
+        paymentMethod,
+        items: cart.map((entry) => ({
+          menuItemId: entry.menuItemId,
+          name: entry.name,
+          unitPrice: entry.price,
+          quantity: entry.quantity,
+          customization: entry.subtitle,
+        })),
+      })
+      setLastOrderRef(order.orderCode)
       setCart([])
       setCheckoutState('done')
-    }, 320)
+      await refreshPosState()
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : 'Unable to reach Hono POS API.'
+      setCheckoutError(message)
+      setCheckoutState('idle')
+    }
+  }
+
+  async function handleAdvanceStatus(order: PosOrder) {
+    const nextMap: Record<OrderStatus, OrderStatus | null> = {
+      pending: 'preparing',
+      preparing: 'ready',
+      ready: 'completed',
+      completed: null,
+      cancelled: null,
+    }
+    const next = nextMap[order.status]
+    if (!next) return
+    setUpdatingOrderId(order.id)
+    try {
+      await updateOrderStatus(order.id, next)
+      await refreshPosState()
+    } finally {
+      setUpdatingOrderId(null)
+    }
   }
 
   function handleCategoryChange(category: MenuCategory) {
@@ -402,14 +540,6 @@ export default function App() {
 
   return (
     <>
-      {showLoader && (
-        <BrewLoader
-          selectedDrinkId={heroDrinkId}
-          onSelectDrink={setHeroDrinkId}
-          onComplete={() => setShowLoader(false)}
-        />
-      )}
-
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -581,27 +711,17 @@ export default function App() {
             </div>
 
             <div className="hero-center-stage">
-              <Suspense
-                fallback={
-                  <div className="hero-cup-card">
-                    <img
-                      src={activeHeroDrink.image}
-                      alt={activeHeroDrink.imageAlt}
-                      width={340}
-                      height={453}
-                      fetchPriority="high"
-                      className="hero-cup-img"
-                    />
-                  </div>
-                }
-              >
-                <HeroCup3D
-                  drinkId={activeHeroDrink.id}
-                  drinkName={activeHeroDrink.shortName}
-                  fallbackImage={activeHeroDrink.image}
-                  theme={theme}
+              <div className="hero-cup-card hero-cup-stage">
+                <img
+                  key={activeHeroDrink.id}
+                  src={activeHeroDrink.image}
+                  alt={activeHeroDrink.imageAlt}
+                  width={340}
+                  height={425}
+                  fetchPriority="high"
+                  className="hero-cup-img hero-cup-swap"
                 />
-              </Suspense>
+              </div>
 
               <button
                 type="button"
@@ -633,10 +753,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHECKERED CAFE DIVIDER */}
-        <div className="checker-strip checker-live" aria-hidden="true" />
+        {/* ANIMATED COFFEE INGREDIENTS RIBBON */}
+        <CoffeeRibbon />
 
-        {/* SECTION 2: KINETIC MANIFESTO BAND */}
+        {/* SECTION 2: INTERACTIVE STARBUCKS CRAFT MANIFESTO BAND */}
         <section
           id="about"
           className="manifesto-band"
@@ -650,6 +770,7 @@ export default function App() {
             } as CSSProperties
           }
         >
+          <CraftInteractiveBg theme={theme} />
           <div className="container manifesto-inner reveal" data-reveal>
             <button
               type="button"
@@ -660,12 +781,7 @@ export default function App() {
                 window.location.hash = '#home'
               }}
             >
-              <img
-                src="/images/caramel-latte.jpg"
-                alt="Caramel Latte Frappuccino thumbnail"
-                width={92}
-                height={92}
-              />
+              <FlatCoffeeBadgeSvg variant="left" />
             </button>
 
             <div className="manifesto-copy-wrap">
@@ -704,17 +820,12 @@ export default function App() {
                 window.location.hash = '#home'
               }}
             >
-              <img
-                src="/images/hazelnut-brew.jpg"
-                alt="Hazelnut Cold Brew thumbnail"
-                width={92}
-                height={92}
-              />
+              <FlatCoffeeBadgeSvg variant="right" />
             </button>
           </div>
         </section>
 
-        {/* SECTION 3: 3-POSTER EDITORIAL TRIO (WITH CLIPPED RECEIPT) */}
+        {/* SECTION 3: 3-POSTER EDITORIAL TRIO (FLAT 2D + CLIPPED RECEIPT) */}
         <section id="posters" className="poster-trio-section" aria-labelledby="posters-heading">
           <div className="container">
             <h2 id="posters-heading" className="sr-only">
@@ -745,15 +856,9 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="poster-photo-inset">
-                    <img
-                      src="/images/mocha-frapp.jpg"
-                      alt="Mocha Frappuccino poster preview"
-                      width={320}
-                      height={240}
-                    />
+                  <div className="poster-photo-inset poster-flat-inset">
+                    <FlatIcedMochaSvg />
                   </div>
-                  <div className="poster-mini-checker" aria-hidden="true" />
                 </div>
               </article>
 
@@ -768,14 +873,7 @@ export default function App() {
                 </div>
 
                 <div className="poster-roast-visual">
-                  <div className="poster-roast-ring" aria-hidden="true" />
-                  <img
-                    src="/images/hazelnut-brew.jpg"
-                    alt="Hazelnut Cold Brew circular feature"
-                    width={196}
-                    height={196}
-                    className="poster-roast-img"
-                  />
+                  <FlatColdBrewRoastSvg />
                 </div>
 
                 <a href="#craft" className="btn btn-dark">
@@ -935,60 +1033,42 @@ export default function App() {
             </div>
 
             <div className="craft-grid">
-              <div className="customizer-panel" aria-label="Live cup customizer">
+              <div className="customizer-panel" aria-label="Interactive 3D cup customizer">
                 <div className="customizer-head-row">
                   <h3 className="customizer-title">CUSTOMIZE YOUR BLEND</h3>
-                  <div className="view-mode-switch" role="group" aria-label="Cup preview mode">
-                    <button
-                      type="button"
-                      className={`view-mode-btn${customViewMode === '2d' ? ' is-active' : ''}`}
-                      aria-pressed={customViewMode === '2d'}
-                      onClick={() => setCustomViewMode('2d')}
-                    >
-                      2D
-                    </button>
-                    <button
-                      type="button"
-                      className={`view-mode-btn${customViewMode === '3d' ? ' is-active' : ''}`}
-                      aria-pressed={customViewMode === '3d'}
-                      onClick={() => setCustomViewMode('3d')}
-                    >
-                      3D
-                    </button>
-                  </div>
+                  <span className="customizer-3d-badge">Interactive 3D</span>
                 </div>
 
                 <div className="customizer-body-grid">
-                  {customViewMode === '3d' ? (
-                    <div className="cup-preview-box cup-preview-box-3d">
-                      <Suspense fallback={<span className="cup-preview-specs">Loading 3D...</span>}>
-                        <HeroCup3D
-                          drinkId={customBase.id}
-                          drinkName={customBase.shortName}
-                          fallbackImage={customBase.image}
-                          theme={theme}
-                          toppingId={customTopping.id}
-                          compact
-                        />
-                      </Suspense>
-                      <div className="cup-preview-caption">
-                        <p className="cup-preview-name">{customBase.shortName}</p>
-                        <p className="cup-preview-specs">
-                          Drag 3D · {customMilk.label.split(' (')[0]} · {customTopping.label.split(' (')[0]}
-                        </p>
-                      </div>
+                  <div className="cup-preview-box cup-preview-box-3d">
+                    {customToast && (
+                      <span
+                        key={customPulse}
+                        className="cup-feedback-toast"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        {customToast}
+                      </span>
+                    )}
+                    <Suspense fallback={<span className="cup-preview-specs">Loading 3D...</span>}>
+                      <HeroCup3D
+                        drinkId={customBase.id}
+                        drinkName={customBase.shortName}
+                        fallbackImage={customBase.image}
+                        theme={theme}
+                        toppingId={customTopping.id}
+                        pulseKey={customPulse}
+                        compact
+                      />
+                    </Suspense>
+                    <div className="cup-preview-caption">
+                      <p className="cup-preview-name">{customBase.shortName}</p>
+                      <p className="cup-preview-specs">
+                        Drag to spin · {customMilk.label.split(' (')[0]} · {customSweetness}
+                      </p>
                     </div>
-                  ) : (
-                    <CustomCupPreview
-                      baseId={customBase.id}
-                      baseName={customBase.shortName}
-                      milkId={customMilk.id}
-                      milkLabel={customMilk.label.split(' (')[0]}
-                      sweetness={customSweetness}
-                      toppingId={customTopping.id}
-                      toppingLabel={customTopping.label.split(' (')[0]}
-                    />
-                  )}
+                  </div>
 
                   <div className="customizer-controls-col">
                     <div>
@@ -1000,7 +1080,10 @@ export default function App() {
                             type="button"
                             className={`option-chip${customBaseId === drink.id ? ' is-active' : ''}`}
                             aria-pressed={customBaseId === drink.id}
-                            onClick={() => setCustomBaseId(drink.id)}
+                            onClick={() => {
+                              setCustomBaseId(drink.id)
+                              triggerCustomFeedback(`Base: ${drink.shortName}`)
+                            }}
                           >
                             {drink.shortName}
                           </button>
@@ -1017,7 +1100,10 @@ export default function App() {
                             type="button"
                             className={`option-chip${customMilkId === milk.id ? ' is-active' : ''}`}
                             aria-pressed={customMilkId === milk.id}
-                            onClick={() => setCustomMilkId(milk.id)}
+                            onClick={() => {
+                              setCustomMilkId(milk.id)
+                              triggerCustomFeedback(`+ ${milk.label.split(' (')[0]}`)
+                            }}
                           >
                             {milk.label}
                           </button>
@@ -1034,7 +1120,10 @@ export default function App() {
                             type="button"
                             className={`option-chip${customSweetness === level ? ' is-active' : ''}`}
                             aria-pressed={customSweetness === level}
-                            onClick={() => setCustomSweetness(level)}
+                            onClick={() => {
+                              setCustomSweetness(level)
+                              triggerCustomFeedback(level)
+                            }}
                           >
                             {level}
                           </button>
@@ -1047,18 +1136,42 @@ export default function App() {
                             type="button"
                             className={`option-chip${customToppingId === top.id ? ' is-active' : ''}`}
                             aria-pressed={customToppingId === top.id}
-                            onClick={() => setCustomToppingId(top.id)}
+                            onClick={() => {
+                              setCustomToppingId(top.id)
+                              triggerCustomFeedback(`+ ${top.label.split(' (')[0]}`)
+                            }}
                           >
                             {top.label}
                           </button>
                         ))}
                       </div>
                     </div>
+
+                    <div className="flavor-meters" aria-label="Live taste profile">
+                      <div className="flavor-meter-row">
+                        <span>Roast Body</span>
+                        <div className="flavor-meter-track">
+                          <div className="flavor-meter-fill" style={{ width: `${flavorMeters.body}%` }} />
+                        </div>
+                      </div>
+                      <div className="flavor-meter-row">
+                        <span>Sweetness</span>
+                        <div className="flavor-meter-track">
+                          <div className="flavor-meter-fill" style={{ width: `${flavorMeters.sweet}%` }} />
+                        </div>
+                      </div>
+                      <div className="flavor-meter-row">
+                        <span>Creaminess</span>
+                        <div className="flavor-meter-track">
+                          <div className="flavor-meter-fill" style={{ width: `${flavorMeters.creamy}%` }} />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 <div className="customizer-summary">
-                  <span className="customizer-summary-price">
+                  <span key={customPrice} className="customizer-summary-price price-pop">
                     ${customPrice.toFixed(2)}
                   </span>
                   <button
@@ -1119,14 +1232,17 @@ export default function App() {
             </div>
 
             <div className="branches-grid">
-              {visibleBranches.map((branch, idx) => {
-                const cityCode = branch.city.slice(0, 3).toUpperCase()
+              {visibleBranches.map((branch) => {
+                const coords = BRANCHES.find((b) => b.id === branch.id)
+                const lat = branch.lat ?? coords?.lat ?? 40.7233
+                const lng = branch.lng ?? coords?.lng ?? -73.9985
                 return (
                   <article key={branch.id} className="branch-card">
                     <div className="branch-map-frame">
-                      <MapThumbnailSvg
-                        variant={idx}
-                        cityCode={cityCode}
+                      <BranchOsmMap
+                        lat={lat}
+                        lng={lng}
+                        label={`${branch.city} ${branch.district}`}
                         className="branch-map"
                       />
                     </div>
@@ -1140,7 +1256,7 @@ export default function App() {
                         type="button"
                         className="btn btn-outline-light"
                         style={{ minHeight: 38, padding: '6px 14px', fontSize: '0.8rem' }}
-                        onClick={() => setSelectedBranch(branch)}
+                        onClick={() => setSelectedBranch({ ...branch, lat, lng })}
                       >
                         Branch Details
                       </button>
@@ -1308,21 +1424,11 @@ export default function App() {
 
           <div className="footer-bottom">
             <span>Demo coffee storefront built with React &amp; TypeScript.</span>
-            <button
-              type="button"
-              className="replay-intro-btn"
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-                setShowLoader(true)
-              }}
-            >
-              Replay Brew Intro
-            </button>
           </div>
         </div>
       </footer>
 
-      {/* SHOPPING BAG DRAWER */}
+      {/* SHOPPING BAG & POS DRAWER */}
       {cartOpen && (
         <div
           className="overlay-backdrop"
@@ -1335,42 +1441,163 @@ export default function App() {
         >
           <div className="drawer-panel">
             <div className="dialog-head">
-              <h2 id="bag-dialog-title" className="dialog-title">
-                Your Bag ({cartCount})
-              </h2>
+              <div>
+                <h2 id="bag-dialog-title" className="dialog-title">
+                  POS Register
+                </h2>
+                <p className="pos-db-status">
+                  <span
+                    className={`pos-dot ${posConnected ? 'pos-dot-live' : ''}`}
+                    aria-hidden="true"
+                  />
+                  {posConnected
+                    ? 'Hono + PostgreSQL Live'
+                    : 'Offline Preview Mode'}
+                </p>
+              </div>
               <button
                 type="button"
                 className="icon-btn"
-                aria-label="Close shopping bag"
+                aria-label="Close POS register drawer"
                 onClick={() => setCartOpen(false)}
               >
                 <CloseIcon width={18} height={18} />
               </button>
             </div>
 
-            {checkoutState === 'done' ? (
+            <div className="pos-tab-row" role="tablist" aria-label="POS drawer views">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={drawerTab === 'bag'}
+                className={`pos-tab-btn ${drawerTab === 'bag' ? 'is-active' : ''}`}
+                onClick={() => setDrawerTab('bag')}
+              >
+                Bag ({cartCount})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={drawerTab === 'orders'}
+                className={`pos-tab-btn ${drawerTab === 'orders' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setDrawerTab('orders')
+                  void refreshPosState()
+                }}
+              >
+                Orders ({posOrders.length})
+              </button>
+            </div>
+
+            {drawerTab === 'orders' ? (
+              <div className="pos-orders-wrap">
+                <div className="pos-summary-strip">
+                  <div>
+                    <span className="pos-summary-label">Orders Saved</span>
+                    <strong className="pos-summary-value">
+                      {posSummary.totalOrders}
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="pos-summary-label">POS Revenue</span>
+                    <strong className="pos-summary-value">
+                      ${posSummary.totalRevenue.toFixed(2)}
+                    </strong>
+                  </div>
+                </div>
+
+                {posOrders.length === 0 ? (
+                  <div className="state-panel">
+                    <h3>No orders in PostgreSQL yet</h3>
+                    <p>
+                      Add drinks to your bag and submit an order to see it
+                      recorded live here.
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn-lime"
+                      onClick={() => setDrawerTab('bag')}
+                    >
+                      Back to Bag
+                    </button>
+                  </div>
+                ) : (
+                  <ul className="pos-order-list">
+                    {posOrders.map((order) => (
+                      <li key={order.id} className="pos-order-card">
+                        <div className="pos-order-top">
+                          <strong>{order.orderCode}</strong>
+                          <span className={`pos-status-pill pos-status-${order.status}`}>
+                            {order.status}
+                          </span>
+                        </div>
+                        <p className="pos-order-meta">
+                          {order.customerName} · {order.paymentMethod.toUpperCase()} · $
+                          {order.total.toFixed(2)}
+                        </p>
+                        <ul className="pos-order-items">
+                          {order.items.map((it) => (
+                            <li key={it.id}>
+                              {it.quantity}x {it.name}
+                            </li>
+                          ))}
+                        </ul>
+                        {order.status !== 'completed' && order.status !== 'cancelled' && (
+                          <button
+                            type="button"
+                            className="btn btn-outline-light pos-advance-btn"
+                            disabled={updatingOrderId === order.id}
+                            onClick={() => handleAdvanceStatus(order)}
+                          >
+                            {updatingOrderId === order.id
+                              ? 'Updating...'
+                              : order.status === 'pending'
+                                ? 'Mark Preparing'
+                                : order.status === 'preparing'
+                                  ? 'Mark Ready'
+                                  : 'Complete Order'}
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ) : checkoutState === 'done' ? (
               <div className="state-panel" role="status">
-                <h3>Demo Order Confirmed</h3>
+                <h3>POS Order Saved</h3>
                 <p>
-                  Reference <strong>{lastOrderRef}</strong> has been queued for
-                  pickup. No real charge was made.
+                  Order <strong>{lastOrderRef}</strong> has been stored in
+                  PostgreSQL and queued for pickup.
                 </p>
-                <button
-                  type="button"
-                  className="btn btn-lime"
-                  onClick={() => {
-                    setCheckoutState('idle')
-                    setCartOpen(false)
-                  }}
-                >
-                  Continue Browsing
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+                  <button
+                    type="button"
+                    className="btn btn-lime"
+                    onClick={() => {
+                      setCheckoutState('idle')
+                      setDrawerTab('orders')
+                    }}
+                  >
+                    View POS Queue
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline-light"
+                    onClick={() => {
+                      setCheckoutState('idle')
+                      setCartOpen(false)
+                    }}
+                  >
+                    Continue
+                  </button>
+                </div>
               </div>
             ) : cart.length === 0 ? (
               <div className="state-panel">
                 <h3>Your bag is empty</h3>
                 <p>
-                  Add a Frappuccino, custom cup, or cafe pass to start a demo
+                  Add a Frappuccino, custom cup, or cafe pass to start a POS
                   order.
                 </p>
                 <a
@@ -1422,13 +1649,67 @@ export default function App() {
                   ))}
                 </ul>
 
+                <div className="pos-checkout-fields">
+                  <div className="pos-field">
+                    <label htmlFor="pos-customer" className="pos-label">
+                      Customer Name
+                    </label>
+                    <input
+                      id="pos-customer"
+                      type="text"
+                      className="pos-input"
+                      placeholder="Walk-in Guest"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                    />
+                  </div>
+                  <div className="pos-field">
+                    <label htmlFor="pos-branch" className="pos-label">
+                      Pickup Branch
+                    </label>
+                    <select
+                      id="pos-branch"
+                      className="pos-input"
+                      value={pickupBranchId}
+                      onChange={(e) => setPickupBranchId(e.target.value)}
+                    >
+                      {liveBranches.map((branch) => (
+                        <option key={branch.id} value={branch.id}>
+                          {branch.city} · {branch.district}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="pos-field">
+                    <span className="pos-label">Payment Method</span>
+                    <div className="pos-pay-row">
+                      {(['cash', 'qris', 'card'] as const).map((method) => (
+                        <button
+                          key={method}
+                          type="button"
+                          className={`pos-pay-btn ${paymentMethod === method ? 'is-active' : ''}`}
+                          onClick={() => setPaymentMethod(method)}
+                        >
+                          {method.toUpperCase()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {checkoutError && (
+                  <p className="form-error" role="alert">
+                    {checkoutError}
+                  </p>
+                )}
+
                 <div className="cart-summary">
                   <div className="summary-row">
                     <span>Subtotal</span>
                     <span>${cartSubtotal.toFixed(2)}</span>
                   </div>
                   <div className="summary-row">
-                    <span>Estimated Tax (8%)</span>
+                    <span>Sales Tax (8.875%)</span>
                     <span>${cartTax.toFixed(2)}</span>
                   </div>
                   <div className="summary-row summary-total">
@@ -1442,8 +1723,8 @@ export default function App() {
                     onClick={handleCheckout}
                   >
                     {checkoutState === 'submitting'
-                      ? 'Placing Order...'
-                      : 'Place Demo Order'}
+                      ? 'Saving to PostgreSQL...'
+                      : 'Submit POS Order'}
                   </button>
                 </div>
               </>
@@ -1557,10 +1838,11 @@ export default function App() {
 
             <div style={{ marginTop: 18 }}>
               <div className="branch-modal-map">
-                <MapThumbnailSvg
-                  variant={BRANCHES.findIndex((b) => b.id === selectedBranch.id)}
-                  cityCode={selectedBranch.city.slice(0, 3).toUpperCase()}
-                  style={{ width: '100%', height: '100%' }}
+                <BranchOsmMap
+                  lat={selectedBranch.lat}
+                  lng={selectedBranch.lng}
+                  label={`${selectedBranch.city} ${selectedBranch.district}`}
+                  zoomDelta={0.0045}
                 />
               </div>
               <p className="branch-address">{selectedBranch.address}</p>
@@ -1586,12 +1868,12 @@ export default function App() {
                     : 'Copy Street Address'}
                 </button>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.address)}`}
+                  href={`https://www.openstreetmap.org/?mlat=${selectedBranch.lat}&mlon=${selectedBranch.lng}#map=17/${selectedBranch.lat}/${selectedBranch.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline-light"
                 >
-                  Open in Google Maps
+                  Open in OpenStreetMap
                 </a>
               </div>
             </div>

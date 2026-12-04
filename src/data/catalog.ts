@@ -48,6 +48,8 @@ export interface BranchLocation {
   hours: string
   phone: string
   features: string[]
+  lat: number
+  lng: number
 }
 
 export const CATEGORIES: { id: MenuCategory; label: string }[] = [
@@ -362,6 +364,8 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Daily, 06:00 - 21:00',
     phone: '(212) 555-0148',
     features: ['Reserve Bar', 'Mobile Order', 'Outdoor Patio'],
+    lat: 40.7233,
+    lng: -73.9985,
   },
   {
     id: 'ny-bryant',
@@ -371,6 +375,8 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Mon - Sat, 06:30 - 20:30',
     phone: '(212) 555-0192',
     features: ['Nitro Cold Brew', 'Mobile Order', 'Wi-Fi Lounge'],
+    lat: 40.754,
+    lng: -73.984,
   },
   {
     id: 'seattle-pike',
@@ -380,6 +386,8 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Daily, 06:00 - 20:00',
     phone: '(206) 555-0114',
     features: ['Heritage Roasts', 'Merchandise Wall', 'Express Pickup'],
+    lat: 47.6097,
+    lng: -122.3422,
   },
   {
     id: 'chicago-magmile',
@@ -389,6 +397,8 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Daily, 07:00 - 21:00',
     phone: '(312) 555-0165',
     features: ['Small-Lot Roasts', 'Artisan Bakery', 'Mobile Order'],
+    lat: 41.8936,
+    lng: -87.6242,
   },
   {
     id: 'sf-ferry',
@@ -398,6 +408,8 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Daily, 06:30 - 19:30',
     phone: '(415) 555-0137',
     features: ['Waterfront Seating', 'Mobile Order', 'Cold Foam Bar'],
+    lat: 37.7955,
+    lng: -122.3937,
   },
   {
     id: 'austin-domain',
@@ -407,5 +419,7 @@ export const BRANCHES: BranchLocation[] = [
     hours: 'Daily, 06:00 - 20:30',
     phone: '(512) 555-0180',
     features: ['Drive-Thru', 'Cold Brew Tap', 'Study Tables'],
+    lat: 30.2682,
+    lng: -97.7429,
   },
 ]

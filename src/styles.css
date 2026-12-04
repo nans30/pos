@@ -11,8 +11,8 @@
   --grad-hero: linear-gradient(180deg, #076653 0%, #0C342C 58%, #06231D 100%);
   --grad-passes: linear-gradient(160deg, #076653 0%, #0C342C 52%, #06231D 100%);
 
-  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
-  --font-script: 'Caveat', cursive;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-script: 'Fraunces', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --radius-sm: 10px;
@@ -3712,5 +3712,689 @@ textarea {
 @media (max-width: 820px) {
   .checker-live {
     animation-name: checker-glide-sm;
+  }
+}
+
+/* ==================== POS REGISTER & ORDERS DRAWER ==================== */
+.pos-db-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mint-soft);
+}
+
+.pos-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+}
+
+.pos-dot-live {
+  background-color: var(--lime-400);
+  box-shadow: 0 0 0 3px rgba(227, 239, 38, 0.24);
+}
+
+.pos-tab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--forest-950);
+  border: 1px solid rgba(226, 251, 206, 0.22);
+}
+
+.pos-tab-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mint-soft);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.pos-tab-btn.is-active {
+  background-color: var(--lime-400);
+  color: var(--forest-950);
+}
+
+.pos-checkout-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--forest-950);
+  border: 1px solid rgba(226, 251, 206, 0.18);
+}
+
+.pos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pos-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mint-soft);
+}
+
+.pos-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 251, 206, 0.28);
+  background-color: var(--forest-900);
+  color: var(--cream-100);
+  font-size: 0.92rem;
+}
+
+.pos-pay-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pos-pay-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 251, 206, 0.28);
+  background-color: var(--forest-900);
+  color: var(--cream-100);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pos-pay-btn.is-active {
+  background-color: var(--lime-400);
+  border-color: var(--lime-400);
+  color: var(--forest-950);
+}
+
+.pos-orders-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.pos-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--forest-950);
+  border: 1px solid rgba(226, 251, 206, 0.2);
+}
+
+.pos-summary-label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mint-soft);
+}
+
+.pos-summary-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--lime-400);
+}
+
+.pos-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pos-order-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--forest-800);
+  border: 1px solid rgba(226, 251, 206, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pos-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pos-status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pos-status-pending {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.pos-status-preparing {
+  background-color: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.pos-status-ready {
+  background-color: rgba(227, 239, 38, 0.25);
+  color: var(--lime-400);
+}
+
+.pos-status-completed {
+  background-color: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+}
+
+.pos-status-cancelled {
+  background-color: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+
+.pos-order-meta {
+  font-size: 0.82rem;
+  color: var(--mint-soft);
+}
+
+.pos-order-items {
+  font-size: 0.84rem;
+  color: var(--cream-100);
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.pos-advance-btn {
+  margin-top: 4px;
+  min-height: 44px;
+  font-size: 0.84rem;
+}
+
+/* Light theme overrides for POS drawer */
+[data-theme='light'] .pos-db-status,
+[data-theme='light'] .pos-label,
+[data-theme='light'] .pos-summary-label,
+[data-theme='light'] .pos-order-meta {
+  color: #224f10;
+}
+
+[data-theme='light'] .pos-tab-row,
+[data-theme='light'] .pos-checkout-fields,
+[data-theme='light'] .pos-summary-strip {
+  background-color: #f4f3f8;
+  border-color: rgba(34, 79, 16, 0.18);
+}
+
+[data-theme='light'] .pos-tab-btn {
+  color: #224f10;
+}
+
+[data-theme='light'] .pos-tab-btn.is-active,
+[data-theme='light'] .pos-pay-btn.is-active {
+  background-color: #224f10;
+  border-color: #224f10;
+  color: #ffffff;
+}
+
+[data-theme='light'] .pos-input,
+[data-theme='light'] .pos-pay-btn,
+[data-theme='light'] .pos-order-card {
+  background-color: #ffffff;
+  border-color: rgba(34, 79, 16, 0.22);
+  color: #0d0d0d;
+}
+
+[data-theme='light'] .pos-summary-value {
+  color: #224f10;
+}
+
+[data-theme='light'] .pos-order-items {
+  color: #0d0d0d;
+}
+
+[data-theme='light'] .pos-status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+[data-theme='light'] .pos-status-preparing {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+[data-theme='light'] .pos-status-ready {
+  background-color: #eaffd0;
+  color: #224f10;
+}
+
+[data-theme='light'] .pos-status-completed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* =========================================================
+   SURVEY UPGRADE: NO NEON GLOW, PNG HERO, COFFEE RIBBON,
+   INTERACTIVE CRAFT BG, 3D-ONLY SATISFYING CUSTOMIZER,
+   OPENSTREETMAP & TIGHT MOBILE RECEIPT/CUSTOMIZER GAP
+   ========================================================= */
+
+/* 1. Tone down harsh neon glow shadows cleanly */
+.btn-lime,
+.btn-lime:hover,
+.hero-pill-btn.is-active,
+.filter-pill.is-active,
+.option-chip.is-active,
+.quick-order-circle,
+.icon-btn-accent,
+.pos-dot-live {
+  box-shadow: 0 6px 16px rgba(6, 35, 29, 0.24) !important;
+  text-shadow: none !important;
+}
+
+.header-scroll-fill {
+  box-shadow: none !important;
+}
+
+/* 2. Refined Fraunces italic script accent */
+.manifesto-script,
+.editorial-script-sub,
+.poster-script-top {
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* 3. Fast PNG Hero Stage with smooth cubic-bezier swap transition */
+.hero-cup-stage {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  border-radius: 28px;
+  background-color: #ffffff;
+  border: 2px solid rgba(6, 35, 29, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(6, 35, 29, 0.24);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cup-stage:hover {
+  transform: translateY(-4px);
+}
+
+.hero-cup-stage .hero-cup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.04) contrast(1.03);
+}
+
+@keyframes heroCupSwap {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92) rotate(-2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.hero-cup-swap {
+  animation: heroCupSwap 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Animated Flat-2D Coffee Ingredients Ribbon (replaces green-white checker) */
+.coffee-ribbon {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--cream-100);
+  border-top: 2px solid rgba(6, 35, 29, 0.14);
+  border-bottom: 2px solid rgba(6, 35, 29, 0.14);
+  padding: 12px 0;
+}
+
+.coffee-ribbon-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: coffeeRibbonScroll 28s linear infinite;
+}
+
+.coffee-ribbon:hover .coffee-ribbon-track {
+  animation-play-state: paused;
+}
+
+@keyframes coffeeRibbonScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.coffee-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #f2ede0;
+  border: 1px solid rgba(6, 35, 29, 0.12);
+  color: #16372c;
+  white-space: nowrap;
+}
+
+.coffee-ribbon-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.coffee-ribbon-label {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+[data-theme='light'] .coffee-ribbon {
+  background-color: #f4f3f8;
+  border-color: rgba(34, 79, 16, 0.14);
+}
+
+[data-theme='light'] .coffee-ribbon-item {
+  background-color: #ffffff;
+  border-color: rgba(34, 79, 16, 0.16);
+  color: #1c3f11;
+}
+
+/* 5. Interactive Starbucks Craft Canvas Background + Flat 2D SVGs */
+.manifesto-band {
+  overflow: hidden;
+}
+
+.craft-interactive-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.manifesto-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.manifesto-thumb {
+  border-color: rgba(226, 251, 206, 0.45);
+  background-color: #f3efe2;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manifesto-thumb:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.poster-flat-inset {
+  background-color: #f4efe3;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.flat-poster-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flat-roast-svg {
+  width: 196px;
+  height: 196px;
+  display: block;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-card-roast:hover .flat-roast-svg {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+/* 6. Upgraded 3D-Only Build Your Own Customizer */
+.customizer-3d-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: rgba(226, 251, 206, 0.14);
+  color: var(--mint-soft);
+  border: 1px solid rgba(226, 251, 206, 0.28);
+}
+
+[data-theme='light'] .customizer-3d-badge {
+  background-color: #eaffd0;
+  color: #224f10;
+  border-color: rgba(34, 79, 16, 0.2);
+}
+
+.cup-preview-box-3d {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes toastRisePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.03);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+}
+
+.cup-feedback-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--forest-950);
+  color: var(--cream-100);
+  border: 1px solid rgba(226, 251, 206, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toastRisePop 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+[data-theme='light'] .cup-feedback-toast {
+  background-color: #224f10;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.option-chip {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.option-chip:active {
+  transform: scale(0.95);
+}
+
+.flavor-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(6, 35, 29, 0.42);
+  border: 1px solid rgba(226, 251, 206, 0.16);
+}
+
+[data-theme='light'] .flavor-meters {
+  background-color: #f4f3f8;
+  border-color: rgba(34, 79, 16, 0.14);
+}
+
+.flavor-meter-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--mint-soft);
+}
+
+[data-theme='light'] .flavor-meter-row {
+  color: #224f10;
+}
+
+.flavor-meter-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 253, 238, 0.14);
+  overflow: hidden;
+}
+
+[data-theme='light'] .flavor-meter-track {
+  background-color: rgba(34, 79, 16, 0.14);
+}
+
+.flavor-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--lime-400);
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] .flavor-meter-fill {
+  background-color: #224f10;
+}
+
+@keyframes pricePop {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.price-pop {
+  display: inline-block;
+  animation: pricePop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 7. Real OpenStreetMap Embeds */
+.osm-map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 152px;
+  border: 0;
+  display: block;
+  border-radius: 10px;
+}
+
+.branch-modal-map .osm-map-frame {
+  min-height: 220px;
+}
+
+/* 8. Fix mobile vertical gaps (Receipt -> Menu / Build Your Own) */
+@media (max-width: 768px) {
+  .manifesto-band {
+    padding: 40px 0;
+  }
+
+  .poster-trio-section {
+    padding: 32px 0 36px;
+  }
+
+  .poster-trio-grid {
+    gap: 16px;
+  }
+
+  .poster-card-receipt {
+    padding: 20px 16px 22px;
+  }
+
+  .menu-section,
+  .craft-section,
+  .branches-section,
+  .contact-section {
+    padding: 36px 0;
+  }
+
+  .editorial-header {
+    margin-bottom: 22px;
+  }
+
+  .hero-cup-stage {
+    width: min(100%, 300px);
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-ribbon-track,
+  .hero-cup-swap,
+  .cup-feedback-toast,
+  .price-pop {
+    animation: none !important;
   }
 }

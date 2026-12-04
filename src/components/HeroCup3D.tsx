@@ -9,6 +9,7 @@ interface HeroCup3DProps {
   theme: 'dark' | 'light'
   toppingId?: string
   compact?: boolean
+  pulseKey?: number
 }
 
 interface FlavorPalette {
@@ -200,6 +201,7 @@ export default function HeroCup3D({
   theme,
   toppingId = 'whip',
   compact = false,
+  pulseKey = 0,
 }: HeroCup3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null)
   const liquidMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
@@ -210,9 +212,19 @@ export default function HeroCup3D({
   const foamMeshRef = useRef<THREE.Mesh | null>(null)
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
   const textureCacheRef = useRef<Map<string, THREE.CanvasTexture>>(new Map())
+  const bounceEnergyRef = useRef<number>(0)
+  const spinBoostRef = useRef<number>(0)
 
   const [webglFailed, setWebglFailed] = useState<boolean>(false)
   const [isDragging, setIsDragging] = useState<boolean>(false)
+
+  // Trigger a satisfying spring-bounce + smooth swirl impulse whenever an ingredient changes
+  useEffect(() => {
+    if (pulseKey > 0) {
+      bounceEnergyRef.current = 1
+      spinBoostRef.current = 0.24
+    }
+  }, [pulseKey])
 
   // Live topping visibility toggle (Whipped Cream / Cold Foam / No Topping)
   useEffect(() => {
@@ -627,10 +639,19 @@ export default function HeroCup3D({
 
       if (!dragging) {
         if (!reducedMotion) {
-          targetRotY += 0.004 + velY
+          targetRotY += 0.004 + velY + spinBoostRef.current
           velY *= 0.94
-          cupGroup.position.y = Math.sin(elapsed * 1.8) * 0.11
-          cupGroup.rotation.z = -0.11 + Math.sin(elapsed * 1.05) * 0.032
+          spinBoostRef.current *= 0.88
+          const bounce = bounceEnergyRef.current
+          bounceEnergyRef.current *= 0.89
+          const scaleBump = 1 + Math.sin(bounce * Math.PI) * 0.085
+          cupGroup.scale.set(
+            scaleBump,
+            1 + Math.sin(bounce * Math.PI) * 0.11,
+            scaleBump,
+          )
+          cupGroup.position.y = Math.sin(elapsed * 1.8) * 0.11 + bounce * 0.22
+          cupGroup.rotation.z = -0.11 + Math.sin(elapsed * 1.05) * 0.032 + bounce * 0.08
         } else {
           targetRotY += velY
           velY *= 0.9
