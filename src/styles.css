@@ -12,7 +12,7 @@
   --grad-passes: linear-gradient(160deg, #076653 0%, #0C342C 52%, #06231D 100%);
 
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-script: 'Fraunces', Georgia, serif;
+  --font-script: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --radius-sm: 10px;
@@ -3999,6 +3999,7 @@ textarea {
    ========================================================= */
 
 /* 1. Tone down harsh neon glow shadows cleanly */
+.nav-link.is-active,
 .btn-lime,
 .btn-lime:hover,
 .hero-pill-btn.is-active,
@@ -4007,7 +4008,7 @@ textarea {
 .quick-order-circle,
 .icon-btn-accent,
 .pos-dot-live {
-  box-shadow: 0 6px 16px rgba(6, 35, 29, 0.24) !important;
+  box-shadow: none !important;
   text-shadow: none !important;
 }
 
@@ -4015,12 +4016,18 @@ textarea {
   box-shadow: none !important;
 }
 
-/* 2. Refined Fraunces italic script accent */
+/* 2. Clean modern editorial eyebrow (replaces curly italic script) */
 .manifesto-script,
 .editorial-script-sub,
 .poster-script-top {
-  font-style: italic;
-  letter-spacing: -0.01em;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  margin-bottom: 10px;
 }
 
 /* 3. Fast PNG Hero Stage with smooth cubic-bezier swap transition */
@@ -4112,12 +4119,25 @@ textarea {
   white-space: nowrap;
 }
 
-.coffee-ribbon-icon {
+.coffee-ribbon-thumb {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(6, 35, 29, 0.14);
+  overflow: hidden;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.coffee-ribbon-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .coffee-ribbon-label {

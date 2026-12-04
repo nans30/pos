@@ -22,6 +22,7 @@ import {
   BagIcon,
   BrandEmblem,
   CloseIcon,
+  MapThumbnailSvg,
   MenuIcon,
   MoonIcon,
   SearchIcon,
@@ -132,7 +133,6 @@ export default function App() {
   const [activeNav, setActiveNav] = useState<string>('about')
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
   const [scrolled, setScrolled] = useState<boolean>(false)
-  const [scrollProgress, setScrollProgress] = useState<number>(0)
   const [phoneCopied, setPhoneCopied] = useState<boolean>(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
@@ -271,14 +271,11 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Topbar scroll-spy & live reading progress bar
+  // Topbar scroll-spy
   useEffect(() => {
     function handleScroll() {
       const y = window.scrollY
       setScrolled(y > 36)
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight
-      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0)
 
       const sectionIds = ['about', 'posters', 'menu', 'craft', 'branches']
       let current = 'about'
@@ -658,12 +655,6 @@ export default function App() {
             </div>
           </nav>
         )}
-        <div className="header-scroll-bar" aria-hidden="true">
-          <div
-            className="header-scroll-fill"
-            style={{ width: `${scrollProgress}%` }}
-          />
-        </div>
       </header>
 
       <main id="main-content">
@@ -1232,17 +1223,17 @@ export default function App() {
             </div>
 
             <div className="branches-grid">
-              {visibleBranches.map((branch) => {
+              {visibleBranches.map((branch, idx) => {
                 const coords = BRANCHES.find((b) => b.id === branch.id)
                 const lat = branch.lat ?? coords?.lat ?? 40.7233
                 const lng = branch.lng ?? coords?.lng ?? -73.9985
+                const cityCode = branch.city.slice(0, 3).toUpperCase()
                 return (
                   <article key={branch.id} className="branch-card">
                     <div className="branch-map-frame">
-                      <BranchOsmMap
-                        lat={lat}
-                        lng={lng}
-                        label={`${branch.city} ${branch.district}`}
+                      <MapThumbnailSvg
+                        variant={idx}
+                        cityCode={cityCode}
                         className="branch-map"
                       />
                     </div>
