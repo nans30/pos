@@ -1,15 +1,15 @@
 :root {
-  --forest-950: #06231D;
-  --forest-900: #0C342C;
-  --forest-800: #09483B;
-  --forest-700: #076653;
-  --lime-400: #E3EF26;
-  --mint-soft: #E2FBCE;
-  --cream-100: #FFFDEE;
+  --forest-950: #2D0000;
+  --forest-900: #3B0608;
+  --forest-800: #4F0B0D;
+  --forest-700: #6D0808;
+  --lime-400: #757D6F;
+  --mint-soft: #C6CBBF;
+  --cream-100: #EEEAD7;
   --white: #FFFFFF;
 
-  --grad-hero: linear-gradient(180deg, #076653 0%, #0C342C 58%, #06231D 100%);
-  --grad-passes: linear-gradient(160deg, #076653 0%, #0C342C 52%, #06231D 100%);
+  --grad-hero: linear-gradient(180deg, #6D0808 0%, #3E0507 56%, #2D0000 100%);
+  --grad-passes: linear-gradient(160deg, #6D0808 0%, #3E0507 52%, #2D0000 100%);
 
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-script: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -2981,12 +2981,12 @@ textarea {
    #B0E454 (Lime Green accent) | #0D0D0D (Jet Black ink)
    ========================================================= */
 [data-theme='light'] {
-  --lm-canvas: #F4F3F8;
-  --lm-ivory: #EAFFD0;
-  --lm-forest: #224F10;
-  --lm-lime: #B0E454;
-  --lm-ink: #0D0D0D;
-  --lm-white: #FFFFFF;
+  --lm-canvas: #F5EFE1;
+  --lm-ivory: #E5D3AF;
+  --lm-forest: #790D16;
+  --lm-lime: #AEC4D4;
+  --lm-ink: #2A0B0D;
+  --lm-white: #FFFDF8;
 }
 
 [data-theme='light'],
@@ -4433,5 +4433,766 @@ textarea {
   .cup-feedback-toast,
   .price-pop {
     animation: none !important;
+  }
+}
+
+/* =========================================================
+   NEW DUAL PALETTE SYSTEM
+   Dark Mode:  #6D0808 | #2D0000 | #757D6F | #EEEAD7 (text only)
+   Light Mode: #790D16 | #E5D3AF | #F5EFE1 | #AEC4D4 | ink #2A0B0D
+   ========================================================= */
+
+/* --- DARK MODE: Zero cream backgrounds, #EEEAD7 reserved for text --- */
+:root .site-header {
+  background-color: rgba(45, 0, 0, 0.92);
+  border-bottom-color: rgba(117, 125, 111, 0.28);
+}
+
+:root .site-header.is-scrolled {
+  background-color: rgba(45, 0, 0, 0.97);
+  border-bottom-color: rgba(117, 125, 111, 0.42);
+}
+
+:root .desktop-nav {
+  background-color: rgba(59, 6, 8, 0.92);
+  border-color: rgba(117, 125, 111, 0.32);
+}
+
+:root .nav-link.is-active,
+:root .btn-lime,
+:root .hero-pill-btn.is-active,
+:root .filter-pill.is-active,
+:root .option-chip.is-active,
+:root .quick-order-circle,
+:root .icon-btn-accent,
+:root .pos-tab-btn.is-active,
+:root .pos-pay-btn.is-active {
+  background-color: #6D0808;
+  border-color: #757D6F;
+  color: #EEEAD7;
+}
+
+:root .btn-lime:hover,
+:root .quick-order-circle:hover,
+:root .icon-btn-accent:hover {
+  background-color: #757D6F;
+  border-color: #EEEAD7;
+  color: #2D0000;
+}
+
+:root .cart-badge {
+  background-color: #EEEAD7;
+  color: #2D0000;
+  border-color: #2D0000;
+}
+
+:root .hero-stacked-accent {
+  background-color: #2D0000;
+  color: #EEEAD7;
+  border: 1.5px solid #757D6F;
+}
+
+:root .hero-price-num,
+:root .manifesto-script,
+:root .m-accent,
+:root .editorial-script-sub,
+:root .poster-script-top,
+:root .customizer-summary-price,
+:root .pos-summary-value {
+  color: #EEEAD7;
+}
+
+:root .hero-tag-chip {
+  background-color: rgba(45, 0, 0, 0.65);
+  border-color: rgba(117, 125, 111, 0.55);
+  color: #EEEAD7;
+}
+
+/* Dark Coffee Ribbon: Oxblood strip + Sage/Burgundy pills + Cream text (NO cream bg!) */
+:root .coffee-ribbon {
+  background-color: #240000;
+  border-top-color: rgba(117, 125, 111, 0.35);
+  border-bottom-color: rgba(117, 125, 111, 0.35);
+}
+
+:root .coffee-ribbon-item {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.45);
+  color: #EEEAD7;
+}
+
+/* Dark Posters & Receipt: Deep Oxblood & Sage (NO cream card bg in dark mode!) */
+:root .poster-card-pour {
+  background: linear-gradient(180deg, #6D0808 0%, #3B0608 100%);
+  border: 1.5px solid rgba(117, 125, 111, 0.32);
+}
+
+:root .poster-card-roast {
+  background: linear-gradient(180deg, #4B5347 0%, #2D0000 100%);
+  border: 1.5px solid rgba(117, 125, 111, 0.45);
+}
+
+:root .poster-card-roast .btn-dark {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .poster-card-receipt {
+  background-color: #3B0608;
+  border: 1.5px solid rgba(117, 125, 111, 0.38);
+}
+
+:root .receipt-clip {
+  background-color: #2D0000;
+  border-color: #757D6F;
+}
+
+:root .receipt-card {
+  background-color: #2D0000;
+  color: #EEEAD7;
+  border: 1px solid rgba(117, 125, 111, 0.42);
+}
+
+:root .receipt-card::after {
+  background:
+    linear-gradient(-45deg, transparent 7px, #2D0000 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(45deg, transparent 7px, #2D0000 0) 0 0 / 14px 10px repeat-x;
+}
+
+:root .receipt-title,
+:root .receipt-desc,
+:root .receipt-total-label,
+:root .receipt-total-price {
+  color: #EEEAD7;
+}
+
+:root .receipt-card .btn-dark {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+/* Dark Menu & Contact Bands: Deep Oxblood instead of Cream Paper! */
+:root .paper-band {
+  background-color: #2D0000;
+  color: #EEEAD7;
+}
+
+:root .paper-band .editorial-title,
+:root .contact-heading,
+:root .form-label {
+  color: #EEEAD7;
+}
+
+:root .filter-pill {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.45);
+  color: #EEEAD7;
+}
+
+:root .filter-pill:hover {
+  border-color: #EEEAD7;
+}
+
+:root .menu-search-label,
+:root .menu-search-icon {
+  color: #EEEAD7;
+}
+
+:root .menu-search-input,
+:root .form-input {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.5);
+  color: #EEEAD7;
+}
+
+:root .menu-search-input::placeholder,
+:root .form-input::placeholder {
+  color: rgba(238, 234, 215, 0.55);
+}
+
+:root .editorial-card {
+  background-color: #3B0608;
+  color: #EEEAD7;
+  border-color: rgba(117, 125, 111, 0.34);
+}
+
+:root .editorial-card:hover {
+  border-color: #757D6F;
+}
+
+:root .card-title {
+  color: #EEEAD7;
+}
+
+:root .card-desc {
+  color: #C6CBBF;
+}
+
+:root .card-price-tag {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid rgba(238, 234, 215, 0.25);
+}
+
+:root .card-spec-chip {
+  background-color: rgba(117, 125, 111, 0.24);
+  color: #EEEAD7;
+}
+
+:root .editorial-card .btn-dark,
+:root .contact-card .btn-dark {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .editorial-card .btn-dark:hover,
+:root .contact-card .btn-dark:hover {
+  background-color: #757D6F;
+  color: #2D0000;
+}
+
+:root .contact-card,
+:root .state-panel {
+  background-color: #3B0608;
+  color: #EEEAD7;
+  border-color: rgba(117, 125, 111, 0.38);
+}
+
+/* Dark Customizer & Passes: Oxblood + Crimson + Sage (zero cream bg!) */
+:root .customizer-panel {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.38);
+}
+
+:root .customizer-3d-badge {
+  background-color: rgba(117, 125, 111, 0.25);
+  color: #EEEAD7;
+  border-color: rgba(117, 125, 111, 0.5);
+}
+
+:root .flavor-meters {
+  background-color: #2D0000;
+  border-color: rgba(117, 125, 111, 0.32);
+}
+
+:root .flavor-meter-fill {
+  background-color: #757D6F;
+}
+
+:root .ticket-light {
+  background-color: #3B0608;
+  color: #EEEAD7;
+  border: 1.5px solid #757D6F;
+}
+
+:root .ticket-light .btn-dark {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .ticket-dark {
+  background-color: #2D0000;
+  color: #EEEAD7;
+  border: 1.5px solid #6D0808;
+}
+
+:root .branches-section,
+:root .site-footer {
+  background-color: #240000;
+  color: #EEEAD7;
+}
+
+:root .branch-card {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.34);
+}
+
+:root .overlay-backdrop {
+  background-color: rgba(20, 0, 0, 0.84);
+}
+
+:root .drawer-panel,
+:root .modal-panel {
+  background-color: #2D0000;
+  color: #EEEAD7;
+  border-color: rgba(117, 125, 111, 0.42);
+}
+
+:root .cart-item,
+:root .pos-order-card {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.32);
+}
+
+:root .pos-tab-row,
+:root .pos-checkout-fields,
+:root .pos-summary-strip {
+  background-color: #240000;
+  border-color: rgba(117, 125, 111, 0.34);
+}
+
+:root .pos-input,
+:root .pos-pay-btn {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.45);
+  color: #EEEAD7;
+}
+
+/* --- LIGHT MODE OVERRIDES (#790D16 | #E5D3AF | #F5EFE1 | #AEC4D4) --- */
+[data-theme='light'] .site-header {
+  background-color: rgba(245, 239, 225, 0.94);
+  border-bottom-color: rgba(121, 13, 22, 0.16);
+}
+
+[data-theme='light'] .site-header.is-scrolled {
+  background-color: rgba(255, 253, 248, 0.97);
+  border-bottom-color: rgba(121, 13, 22, 0.24);
+}
+
+[data-theme='light'] .desktop-nav {
+  background-color: #FFFDF8;
+  border-color: rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .nav-link.is-active {
+  background-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .nav-link:hover:not(.is-active) {
+  background-color: #E5D3AF;
+  color: #790D16;
+}
+
+[data-theme='light'] .icon-btn-accent {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .icon-btn-accent:hover {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .cart-badge {
+  background-color: #AEC4D4;
+  color: #2A0B0D;
+  border-color: #FFFDF8;
+}
+
+[data-theme='light'] .poster-hero {
+  background: linear-gradient(180deg, #F5EFE1 0%, #E5D3AF 100%);
+}
+
+[data-theme='light'] .hero-stacked-accent {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
+}
+
+[data-theme='light'] .hero-price-num {
+  color: #790D16;
+}
+
+[data-theme='light'] .hero-pill-btn {
+  background-color: #FFFDF8;
+  border-color: rgba(121, 13, 22, 0.28);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .hero-pill-btn.is-active {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .quick-order-circle {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #E5D3AF;
+}
+
+[data-theme='light'] .quick-order-circle:hover {
+  background-color: #AEC4D4;
+  color: #2A0B0D;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .hero-tag-chip {
+  background-color: #AEC4D4;
+  border-color: #AEC4D4;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .coffee-ribbon {
+  background-color: #E5D3AF;
+  border-top-color: rgba(121, 13, 22, 0.16);
+  border-bottom-color: rgba(121, 13, 22, 0.16);
+}
+
+[data-theme='light'] .coffee-ribbon-item {
+  background-color: #FFFDF8;
+  border-color: rgba(121, 13, 22, 0.18);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .manifesto-band {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-bottom-color: rgba(229, 211, 175, 0.35);
+}
+
+[data-theme='light'] .manifesto-script,
+[data-theme='light'] .manifesto-band .m-accent {
+  color: #E5D3AF;
+}
+
+[data-theme='light'] .manifesto-band .btn-lime {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+  border-color: #E5D3AF;
+}
+
+[data-theme='light'] .manifesto-band .btn-lime:hover {
+  background-color: #AEC4D4;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .poster-trio-section {
+  background-color: #F5EFE1;
+}
+
+[data-theme='light'] .poster-card-pour {
+  background: #FFFDF8;
+  border: 1.5px solid rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .poster-card-pour .poster-script-top {
+  color: #790D16;
+}
+
+[data-theme='light'] .poster-card-pour .btn-lime {
+  background-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .poster-card-roast {
+  background: #790D16;
+  border-color: #790D16;
+}
+
+[data-theme='light'] .poster-card-roast .poster-script-top {
+  color: #E5D3AF;
+}
+
+[data-theme='light'] .poster-card-roast .btn-dark {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .poster-card-receipt {
+  background-color: #AEC4D4;
+  border: 1.5px solid rgba(42, 11, 13, 0.14);
+}
+
+[data-theme='light'] .receipt-clip {
+  background-color: #790D16;
+  border-color: #E5D3AF;
+}
+
+[data-theme='light'] .receipt-card {
+  background-color: #FFFDF8;
+  color: #2A0B0D;
+  border: none;
+}
+
+[data-theme='light'] .receipt-card::after {
+  background:
+    linear-gradient(-45deg, transparent 7px, #FFFDF8 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(45deg, transparent 7px, #FFFDF8 0) 0 0 / 14px 10px repeat-x;
+}
+
+[data-theme='light'] .receipt-title,
+[data-theme='light'] .receipt-desc,
+[data-theme='light'] .receipt-total-label,
+[data-theme='light'] .receipt-total-price {
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .paper-band {
+  background-color: #FFFDF8;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .paper-band .editorial-title,
+[data-theme='light'] .contact-heading,
+[data-theme='light'] .form-label {
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .paper-band .editorial-script-sub,
+[data-theme='light'] .forest-band .editorial-script-sub,
+[data-theme='light'] .branches-script {
+  color: #790D16;
+}
+
+[data-theme='light'] .filter-pill {
+  background-color: #F5EFE1;
+  border-color: rgba(121, 13, 22, 0.24);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .filter-pill.is-active {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .menu-search-input,
+[data-theme='light'] .form-input {
+  background-color: #FFFDF8;
+  border-color: rgba(121, 13, 22, 0.28);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .editorial-card {
+  background-color: #F5EFE1;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.16);
+}
+
+[data-theme='light'] .card-title {
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .card-desc {
+  color: #5A2A2D;
+}
+
+[data-theme='light'] .card-price-tag {
+  background-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .card-spec-chip {
+  background-color: #AEC4D4;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .editorial-card .btn-dark,
+[data-theme='light'] .contact-card .btn-dark,
+[data-theme='light'] .receipt-card .btn-dark {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .editorial-card .btn-dark:hover,
+[data-theme='light'] .contact-card .btn-dark:hover {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .forest-band {
+  background: #F5EFE1;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .customizer-panel,
+[data-theme='light'] .contact-card,
+[data-theme='light'] .state-panel {
+  background-color: #FFFDF8;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.2);
+}
+
+[data-theme='light'] .customizer-3d-badge {
+  background-color: #AEC4D4;
+  color: #2A0B0D;
+  border-color: transparent;
+}
+
+[data-theme='light'] .customizer-summary-price {
+  color: #790D16;
+}
+
+[data-theme='light'] .option-chip {
+  background-color: #F5EFE1;
+  border-color: rgba(121, 13, 22, 0.26);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .option-chip.is-active {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .flavor-meters {
+  background-color: #F5EFE1;
+  border-color: rgba(121, 13, 22, 0.16);
+}
+
+[data-theme='light'] .flavor-meter-row {
+  color: #790D16;
+}
+
+[data-theme='light'] .flavor-meter-track {
+  background-color: rgba(121, 13, 22, 0.14);
+}
+
+[data-theme='light'] .flavor-meter-fill {
+  background-color: #790D16;
+}
+
+[data-theme='light'] .cup-feedback-toast {
+  background-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .ticket-light {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.22);
+}
+
+[data-theme='light'] .ticket-dark {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
+}
+
+[data-theme='light'] .ticket-dark .btn-lime {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .branches-section {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .branches-title {
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .branch-card {
+  background-color: #FFFDF8;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .branch-city {
+  color: #790D16;
+}
+
+[data-theme='light'] .branch-address,
+[data-theme='light'] .branch-hours {
+  color: #4A2427;
+}
+
+[data-theme='light'] .branch-card .btn-outline-light {
+  color: #790D16;
+  border-color: #790D16;
+}
+
+[data-theme='light'] .branch-card .btn-outline-light:hover {
+  background-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .site-footer {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .drawer-panel,
+[data-theme='light'] .modal-panel {
+  background-color: #FFFDF8;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.24);
+}
+
+[data-theme='light'] .pos-db-status,
+[data-theme='light'] .pos-label,
+[data-theme='light'] .pos-summary-label,
+[data-theme='light'] .pos-order-meta,
+[data-theme='light'] .pos-summary-value {
+  color: #790D16;
+}
+
+[data-theme='light'] .pos-tab-row,
+[data-theme='light'] .pos-checkout-fields,
+[data-theme='light'] .pos-summary-strip {
+  background-color: #F5EFE1;
+  border-color: rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .pos-tab-btn {
+  color: #790D16;
+}
+
+[data-theme='light'] .pos-tab-btn.is-active,
+[data-theme='light'] .pos-pay-btn.is-active {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .pos-input,
+[data-theme='light'] .pos-pay-btn,
+[data-theme='light'] .pos-order-card,
+[data-theme='light'] .cart-item {
+  background-color: #FFFDF8;
+  border-color: rgba(121, 13, 22, 0.22);
+  color: #2A0B0D;
+}
+
+/* Final contrast & spacing polish from live verification */
+:root .receipt-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    #EEEAD7 0 2px,
+    transparent 2px 5px,
+    #EEEAD7 5px 8px,
+    transparent 8px 10px,
+    #EEEAD7 10px 11px,
+    transparent 11px 15px
+  );
+  opacity: 0.85;
+}
+
+[data-theme='light'] .receipt-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    #2A0B0D 0 2px,
+    transparent 2px 5px,
+    #2A0B0D 5px 8px,
+    transparent 8px 10px,
+    #2A0B0D 10px 11px,
+    transparent 11px 15px
+  );
+  opacity: 0.9;
+}
+
+[data-theme='light'] .menu-search-label,
+[data-theme='light'] .menu-search-icon {
+  color: #790D16;
+}
+
+[data-theme='light'] .menu-search-input::placeholder,
+[data-theme='light'] .form-input::placeholder {
+  color: rgba(42, 11, 13, 0.58);
+}
+
+@media (min-width: 1024px) {
+  .hero-stacked-h1 {
+    font-size: clamp(2.8rem, 4.4vw, 4.2rem);
   }
 }
