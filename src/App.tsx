@@ -768,8 +768,8 @@ export default function App() {
               <img
                 src="/images/menu/frappe-caramel-choc.png"
                 alt="Caramel Ribbon Latte studio photo"
-                width={84}
-                height={84}
+                width={152}
+                height={188}
               />
             </button>
 
@@ -777,19 +777,10 @@ export default function App() {
               <p className="manifesto-script manifesto-script-live">Starbucks Craft</p>
               <h2 id="manifesto-heading" className="manifesto-text manifesto-lines">
                 <span className="m-line" style={{ '--d': '0ms' } as CSSProperties}>
-                  WAS CREATED FROM A SIMPLE IDEA: TO MAKE
+                  CRAFTED IN <span className="m-accent">SMALL BATCHES,</span>
                 </span>
-                <span className="m-line" style={{ '--d': '90ms' } as CSSProperties}>
-                  <span className="m-accent">SMALL-BATCH</span> ICED COFFEE ACCESSIBLE TO
-                </span>
-                <span className="m-line" style={{ '--d': '180ms' } as CSSProperties}>
-                  EVERYONE. WHAT STARTED AS A PASSION FOR
-                </span>
-                <span className="m-line" style={{ '--d': '270ms' } as CSSProperties}>
-                  <span className="m-accent">FRESH ROASTING</span> AND BALANCED BLENDS HAS
-                </span>
-                <span className="m-line" style={{ '--d': '360ms' } as CSSProperties}>
-                  GROWN INTO YOUR <span className="m-accent">DAILY POUR.</span>
+                <span className="m-line" style={{ '--d': '120ms' } as CSSProperties}>
+                  POURED FOR YOUR <span className="m-accent">EVERY DAY.</span>
                 </span>
               </h2>
 
@@ -812,8 +803,8 @@ export default function App() {
               <img
                 src="/images/menu/hazelnut-cold-brew.png"
                 alt="Hazelnut Cold Brew studio photo"
-                width={84}
-                height={84}
+                width={152}
+                height={188}
               />
             </button>
           </div>
