@@ -381,7 +381,7 @@ export default function App() {
       name: `${pass.name} Pass`,
       subtitle: pass.cadence,
       price: pass.price,
-      image: '/images/mocha-frapp.jpg',
+      image: '/images/menu/frappe-chocolate.jpg',
       imageAlt: 'Starbucks Cafe Pass visual',
     })
   }
