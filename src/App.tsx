@@ -749,76 +749,70 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 2: STARBUCKS CRAFT MANIFESTO BAND */}
+        {/* SECTION 2: EDITORIAL STATEMENT BAND (BAKE TODAY STYLE) */}
         <section
           id="about"
-          className="manifesto-band"
+          className="manifesto-band manifesto-editorial-band"
           aria-labelledby="manifesto-heading"
         >
-          <img
-            src="/images/manifesto-vector-left.svg"
-            alt=""
-            aria-hidden="true"
-            className="manifesto-vector-art manifesto-vector-art-left"
-          />
-          <img
-            src="/images/manifesto-vector-right.svg"
-            alt=""
-            aria-hidden="true"
-            className="manifesto-vector-art manifesto-vector-art-right"
-          />
-          <div className="container manifesto-inner reveal" data-reveal>
-            <button
-              type="button"
-              className="manifesto-thumb manifesto-thumb-left"
-              aria-label="Preview Caramel Latte in hero"
-              onClick={() => {
-                setHeroDrinkId('caramel-latte')
-                window.location.hash = '#home'
-              }}
-            >
-              <img
-                src="/images/menu/frappe-caramel-choc.png"
-                alt="Caramel Ribbon Latte studio photo"
-                width={152}
-                height={188}
-              />
-            </button>
+          <div className="container manifesto-editorial-stage reveal" data-reveal>
+            <div className="manifesto-editorial-frame">
+              <span className="manifesto-sticker sticker-1" aria-hidden="true">
+                SMALL BATCH
+              </span>
+              <span className="manifesto-sticker sticker-2" aria-hidden="true">
+                FRESH ROAST
+              </span>
+              <span className="manifesto-sticker sticker-3" aria-hidden="true">
+                COLD BREW
+              </span>
+              <span className="manifesto-sticker sticker-4" aria-hidden="true">
+                100% ARABICA
+              </span>
+              <span className="manifesto-sticker sticker-5" aria-hidden="true">
+                DAILY POUR
+              </span>
 
-            <div className="manifesto-copy-wrap">
-              <p className="manifesto-script manifesto-script-live">Starbucks Craft</p>
-              <h2 id="manifesto-heading" className="manifesto-text manifesto-lines">
+              <h2 id="manifesto-heading" className="manifesto-editorial-heading manifesto-lines">
                 <span className="m-line" style={{ '--d': '0ms' } as CSSProperties}>
-                  CRAFTED IN <span className="m-accent">SMALL BATCHES,</span>
+                  CRAFTED IN SMALL BATCHES,
                 </span>
-                <span className="m-line" style={{ '--d': '120ms' } as CSSProperties}>
-                  POURED FOR YOUR <span className="m-accent">EVERY DAY.</span>
+                <span className="m-line" style={{ '--d': '75ms' } as CSSProperties}>
+                  ROASTED FRESH EVERY MORNING,
+                </span>
+                <span className="m-line" style={{ '--d': '150ms' } as CSSProperties}>
+                  AND POURED COLD FOR YOUR
+                </span>
+                <span className="m-line" style={{ '--d': '225ms' } as CSSProperties}>
+                  EVERYDAY RITUAL.
                 </span>
               </h2>
-
-              <div className="manifesto-actions">
-                <a href="#menu" className="btn btn-lime manifesto-cta">
-                  <span>Explore Full Menu</span>
-                </a>
-              </div>
             </div>
+          </div>
 
-            <button
-              type="button"
-              className="manifesto-thumb manifesto-thumb-right"
-              aria-label="Preview Hazelnut Cold Brew in hero"
-              onClick={() => {
-                setHeroDrinkId('hazelnut-brew')
-                window.location.hash = '#home'
-              }}
-            >
-              <img
-                src="/images/menu/hazelnut-cold-brew.png"
-                alt="Hazelnut Cold Brew studio photo"
-                width={152}
-                height={188}
-              />
-            </button>
+          <div className="manifesto-ticker" aria-hidden="true">
+            <div className="manifesto-ticker-track">
+              <span>SMALL BATCH</span>
+              <span>•</span>
+              <span>FRESHLY ROASTED</span>
+              <span>•</span>
+              <span>COLD BREWED DAILY</span>
+              <span>•</span>
+              <span>ZERO SHORTCUTS</span>
+              <span>•</span>
+              <span>100% ARABICA</span>
+              <span>•</span>
+              <span>SMALL BATCH</span>
+              <span>•</span>
+              <span>FRESHLY ROASTED</span>
+              <span>•</span>
+              <span>COLD BREWED DAILY</span>
+              <span>•</span>
+              <span>ZERO SHORTCUTS</span>
+              <span>•</span>
+              <span>100% ARABICA</span>
+              <span>•</span>
+            </div>
           </div>
         </section>
 
