@@ -757,34 +757,34 @@ export default function App() {
         >
           <div className="container manifesto-editorial-stage reveal" data-reveal>
             <div className="manifesto-editorial-frame">
-              <span className="manifesto-sticker sticker-1" aria-hidden="true">
-                SMALL BATCH
-              </span>
-              <span className="manifesto-sticker sticker-2" aria-hidden="true">
-                FRESH ROAST
-              </span>
-              <span className="manifesto-sticker sticker-3" aria-hidden="true">
+              <a href="#menu" className="manifesto-sticker sticker-1">
+                18-HR STEEP
+              </a>
+              <a href="#menu" className="manifesto-sticker sticker-2">
+                ROASTED 6AM
+              </a>
+              <a href="#menu" className="manifesto-sticker sticker-3">
                 COLD BREW
-              </span>
-              <span className="manifesto-sticker sticker-4" aria-hidden="true">
-                100% ARABICA
-              </span>
-              <span className="manifesto-sticker sticker-5" aria-hidden="true">
-                DAILY POUR
-              </span>
+              </a>
+              <a href="#menu" className="manifesto-sticker sticker-4">
+                SINGLE ORIGIN
+              </a>
+              <a href="#craft" className="manifesto-sticker sticker-5">
+                SMALL BATCH
+              </a>
 
               <h2 id="manifesto-heading" className="manifesto-editorial-heading manifesto-lines">
                 <span className="m-line" style={{ '--d': '0ms' } as CSSProperties}>
-                  CRAFTED IN SMALL BATCHES,
+                  GOOD COFFEE TAKES 18 HOURS
                 </span>
                 <span className="m-line" style={{ '--d': '75ms' } as CSSProperties}>
-                  ROASTED FRESH EVERY MORNING,
+                  TO STEEP SLOWLY. GETTING IT
                 </span>
                 <span className="m-line" style={{ '--d': '150ms' } as CSSProperties}>
-                  AND POURED COLD FOR YOUR
+                  TO YOUR DOOR SHOULDN'T TAKE
                 </span>
                 <span className="m-line" style={{ '--d': '225ms' } as CSSProperties}>
-                  EVERYDAY RITUAL.
+                  MORE THAN TEN MINUTES.
                 </span>
               </h2>
             </div>
@@ -792,25 +792,21 @@ export default function App() {
 
           <div className="manifesto-ticker" aria-hidden="true">
             <div className="manifesto-ticker-track">
-              <span>SMALL BATCH</span>
+              <span>OPEN DAILY 07:00 - 22:00</span>
               <span>•</span>
-              <span>FRESHLY ROASTED</span>
+              <span>FREE DELIVERY OVER $15</span>
               <span>•</span>
-              <span>COLD BREWED DAILY</span>
+              <span>FRESHLY GROUND TO ORDER</span>
               <span>•</span>
-              <span>ZERO SHORTCUTS</span>
+              <span>4 NYC ROASTERIES</span>
               <span>•</span>
-              <span>100% ARABICA</span>
+              <span>OPEN DAILY 07:00 - 22:00</span>
               <span>•</span>
-              <span>SMALL BATCH</span>
+              <span>FREE DELIVERY OVER $15</span>
               <span>•</span>
-              <span>FRESHLY ROASTED</span>
+              <span>FRESHLY GROUND TO ORDER</span>
               <span>•</span>
-              <span>COLD BREWED DAILY</span>
-              <span>•</span>
-              <span>ZERO SHORTCUTS</span>
-              <span>•</span>
-              <span>100% ARABICA</span>
+              <span>4 NYC ROASTERIES</span>
               <span>•</span>
             </div>
           </div>
