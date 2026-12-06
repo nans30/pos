@@ -1,4 +1,4 @@
-import {
+﻿import {
   lazy,
   Suspense,
   useEffect,
@@ -381,7 +381,7 @@ export default function App() {
       name: `${pass.name} Pass`,
       subtitle: pass.cadence,
       price: pass.price,
-      image: '/images/menu/frappe-chocolate.jpg',
+      image: '/images/menu/frappe-chocolate.png',
       imageAlt: 'Starbucks Cafe Pass visual',
     })
   }
@@ -766,7 +766,7 @@ export default function App() {
               }}
             >
               <img
-                src="/images/menu/frappe-caramel-choc.jpg"
+                src="/images/menu/frappe-caramel-choc.png"
                 alt="Caramel Ribbon Latte studio photo"
                 width={84}
                 height={84}
@@ -810,7 +810,7 @@ export default function App() {
               }}
             >
               <img
-                src="/images/menu/hazelnut-cold-brew.jpg"
+                src="/images/menu/hazelnut-cold-brew.png"
                 alt="Hazelnut Cold Brew studio photo"
                 width={84}
                 height={84}
@@ -852,7 +852,7 @@ export default function App() {
                 <div>
                   <div className="poster-photo-inset poster-real-inset">
                     <img
-                      src="/images/menu/frappe-chocolate.jpg"
+                      src="/images/menu/frappe-chocolate.png"
                       alt="Mocha Frappuccino Delight real product photo"
                       width={320}
                       height={220}
@@ -874,7 +874,7 @@ export default function App() {
                 <div className="poster-roast-visual">
                   <div className="poster-roast-ring" aria-hidden="true" />
                   <img
-                    src="/images/menu/roasted-coffee-beans.jpg"
+                    src="/images/menu/roasted-coffee-beans.png"
                     alt="Freshly roasted dark Arabica coffee beans"
                     width={196}
                     height={196}

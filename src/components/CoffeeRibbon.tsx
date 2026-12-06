@@ -1,12 +1,12 @@
-const COFFEE_ASSETS = [
-  { id: 'mocha', label: 'MOCHA FRAPP', image: '/images/menu/frappe-chocolate.jpg' },
-  { id: 'caramel', label: 'CARAMEL RIBBON', image: '/images/menu/frappe-caramel-choc.jpg' },
-  { id: 'beans', label: 'WHOLE ARABICA BEAN', image: '/images/menu/whole-bean-bag.jpg' },
-  { id: 'hazelnut', label: 'HAZELNUT COLD BREW', image: '/images/menu/hazelnut-cold-brew.jpg' },
-  { id: 'matcha', label: 'CEREMONIAL MATCHA', image: '/images/menu/frappe-matcha.jpg' },
-  { id: 'vanilla', label: 'VANILLA CRUMBLE', image: '/images/menu/frappe-crumble.jpg' },
-  { id: 'berry', label: 'STRAWBERRY SWIRL', image: '/images/menu/frappe-strawberry-swirl.jpg' },
-  { id: 'croissant', label: 'ALMOND PASTRY', image: '/images/menu/almond-croissant.jpg' },
+﻿const COFFEE_ASSETS = [
+  { id: 'mocha', label: 'MOCHA FRAPP', image: '/images/menu/frappe-chocolate.png' },
+  { id: 'caramel', label: 'CARAMEL RIBBON', image: '/images/menu/frappe-caramel-choc.png' },
+  { id: 'beans', label: 'WHOLE ARABICA BEAN', image: '/images/menu/whole-bean-bag.png' },
+  { id: 'hazelnut', label: 'HAZELNUT COLD BREW', image: '/images/menu/hazelnut-cold-brew.png' },
+  { id: 'matcha', label: 'CEREMONIAL MATCHA', image: '/images/menu/frappe-matcha.png' },
+  { id: 'vanilla', label: 'VANILLA CRUMBLE', image: '/images/menu/frappe-crumble.png' },
+  { id: 'berry', label: 'STRAWBERRY SWIRL', image: '/images/menu/frappe-strawberry-swirl.png' },
+  { id: 'croissant', label: 'ALMOND PASTRY', image: '/images/menu/almond-croissant.png' },
 ] as const
 
 export function CoffeeRibbon() {

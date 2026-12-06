@@ -1,4 +1,4 @@
-export type MenuCategory = 'all' | 'drinks' | 'food' | 'at-home' | 'merchandise'
+﻿export type MenuCategory = 'all' | 'drinks' | 'food' | 'at-home' | 'merchandise'
 
 export interface IngredientSpec {
   label: string
@@ -72,7 +72,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.45,
     size: 'Grande (16 fl oz)',
     calories: '370 cal',
-    image: '/images/menu/frappe-chocolate.jpg',
+    image: '/images/menu/frappe-chocolate.png',
     imageAlt: 'Mocha Frappuccino with dark chocolate drizzle down the cup, whipped cream, and chocolate shavings',
     specs: [
       { label: 'Milk', value: 'Whole or Oat' },
@@ -91,7 +91,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.25,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
-    image: '/images/menu/frappe-caramel-choc.jpg',
+    image: '/images/menu/frappe-caramel-choc.png',
     imageAlt: 'Caramel Frappuccino layered with chocolate, topped with whipped cream and chocolate shavings',
     specs: [
       { label: 'Milk', value: '2% Milk' },
@@ -110,7 +110,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 5.75,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
-    image: '/images/menu/frappe-crumble.jpg',
+    image: '/images/menu/frappe-crumble.png',
     imageAlt: 'Vanilla Bean Frappuccino topped with whipped cream, golden sugar crumble, and a green straw',
     specs: [
       { label: 'Base', value: 'Creme Blend' },
@@ -129,7 +129,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.15,
     size: 'Grande (16 fl oz)',
     calories: '290 cal',
-    image: '/images/menu/hazelnut-cold-brew.jpg',
+    image: '/images/menu/hazelnut-cold-brew.png',
     imageAlt: 'Iced Hazelnut Cold Brew layered with cream and roasted nut crumble',
     specs: [
       { label: 'Roast', value: 'Cold Brew' },
@@ -149,7 +149,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.55,
     size: 'Grande (16 fl oz)',
     calories: '340 cal',
-    image: '/images/menu/frappe-matcha.jpg',
+    image: '/images/menu/frappe-matcha.png',
     imageAlt: 'Matcha Cream Frappuccino with green matcha ribbons and whipped cream',
     specs: [
       { label: 'Base', value: 'Matcha + Milk' },
@@ -169,7 +169,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.85,
     size: 'Grande (16 fl oz)',
     calories: '420 cal',
-    image: '/images/menu/frappe-strawberry-crumble.jpg',
+    image: '/images/menu/frappe-strawberry-crumble.png',
     imageAlt: 'Pink Strawberry Frappuccino with biscuit crumble, strawberry drizzle, and a green straw',
     specs: [
       { label: 'Base', value: 'Strawberry Cream' },
@@ -189,7 +189,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.35,
     size: 'Grande (16 fl oz)',
     calories: '390 cal',
-    image: '/images/menu/frappe-strawberry-swirl.jpg',
+    image: '/images/menu/frappe-strawberry-swirl.png',
     imageAlt: 'Strawberry Cream Frappuccino with red and white swirls, whipped cream, and a green straw',
     specs: [
       { label: 'Base', value: 'Vanilla Cream' },
@@ -209,7 +209,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.95,
     size: 'Grande (16 fl oz)',
     calories: '450 cal',
-    image: '/images/menu/frappe-matcha-brownie.jpg',
+    image: '/images/menu/frappe-matcha-brownie.png',
     imageAlt: 'Matcha Brownie Frappuccino with whipped cream, matcha dust, and a chocolate brownie slab',
     specs: [
       { label: 'Base', value: 'Roasted Grain' },
@@ -228,7 +228,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 4.95,
     size: 'Single Pastry',
     calories: '410 cal',
-    image: '/images/menu/almond-croissant.jpg',
+    image: '/images/menu/almond-croissant.png',
     imageAlt: 'Toasted almond croissant topped with sliced almonds and powdered sugar on a white studio background',
     specs: [
       { label: 'Served', value: 'Warmed' },
@@ -247,7 +247,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 4.25,
     size: 'Single Square',
     calories: '480 cal',
-    image: '/images/menu/choco-brownie.jpg',
+    image: '/images/menu/choco-brownie.png',
     imageAlt: 'Double chocolate brownie with a fudgy cracked top',
     specs: [
       { label: 'Cocoa', value: '70% Dark' },
@@ -266,7 +266,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 14.95,
     size: '12 oz Bag',
     calories: '0 cal',
-    image: '/images/menu/whole-bean-bag.jpg',
+    image: '/images/menu/whole-bean-bag.png',
     imageAlt: 'Kraft bag of roasted whole coffee beans with beans spilled in front',
     specs: [
       { label: 'Roast', value: 'Medium' },
@@ -285,7 +285,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 24.95,
     size: '24 fl oz',
     calories: 'Reusable',
-    image: '/images/menu/forest-tumbler.jpg',
+    image: '/images/menu/forest-tumbler.png',
     imageAlt: 'Matte deep forest green stainless steel cold cup tumbler with matching lid and straw',
     specs: [
       { label: 'Material', value: '18/8 Steel' },
