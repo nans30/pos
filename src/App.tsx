@@ -755,114 +755,18 @@ export default function App() {
           className="manifesto-band"
           aria-labelledby="manifesto-heading"
         >
-          <svg
-            className="manifesto-vector-bg"
-            viewBox="0 0 1440 460"
-            fill="none"
-            preserveAspectRatio="xMidYMid slice"
+          <img
+            src="/images/manifesto-vector-left.svg"
+            alt=""
             aria-hidden="true"
-          >
-            {/* Organic sweeping wave ribbons (Mr. Brewster / Santai editorial style) */}
-            <path
-              d="M-40 96 C 64 52, 148 164, 244 102 C 318 54, 342 -12, 412 -20"
-              stroke="currentColor"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M-30 398 C 92 332, 168 448, 294 374 C 362 334, 396 420, 472 478"
-              stroke="currentColor"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M1480 84 C 1368 42, 1296 154, 1192 98 C 1118 58, 1084 -10, 1018 -24"
-              stroke="currentColor"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M1476 382 C 1358 318, 1272 444, 1146 376 C 1074 338, 1036 422, 962 480"
-              stroke="currentColor"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-
-            {/* Left editorial monoline illustration: gooseneck kettle pouring into cup */}
-            <g
-              transform="translate(76, 134)"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {/* Kettle body & spout */}
-              <path d="M18 32 C 18 14, 58 14, 62 34 L 70 64 C 72 72, 20 74, 18 64 Z" />
-              <path d="M22 28 C 2 28, -2 54, 18 58" />
-              <path d="M62 42 C 82 40, 96 30, 106 18" />
-              <path d="M32 16 C 36 8, 46 8, 50 16" />
-              {/* Wavy coffee pour stream */}
-              <path d="M108 24 C 122 46, 98 68, 112 92 C 122 108, 104 126, 108 142" />
-              {/* Cup & saucer */}
-              <path d="M74 146 L 140 146 L 132 192 C 130 202, 84 202, 82 192 Z" />
-              <path d="M138 156 C 158 156, 158 182, 134 182" />
-              <ellipse cx="107" cy="204" rx="48" ry="10" />
-            </g>
-
-            {/* Right editorial monoline illustration: steaming artisan mug + aroma swirls */}
-            <g
-              transform="translate(1206, 146)"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {/* Steam curls */}
-              <path d="M44 48 C 34 30, 58 20, 46 2" />
-              <path d="M72 44 C 62 24, 86 16, 74 -4" />
-              <path d="M100 50 C 90 32, 112 22, 102 6" />
-              {/* Tall cafe mug */}
-              <path d="M24 66 L 122 66 L 112 168 C 110 182, 36 182, 34 168 Z" />
-              <path d="M120 84 C 150 84, 150 132, 116 134" />
-              <path d="M38 106 C 60 94, 86 118, 108 104" />
-              {/* Saucer */}
-              <path d="M10 182 C 42 196, 104 196, 136 182" />
-            </g>
-
-            {/* Floating monoline coffee beans & organic swirl accents */}
-            <g
-              stroke="currentColor"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {/* Bean 1 (top-left inner) */}
-              <g transform="translate(306, 68) rotate(-24)">
-                <ellipse cx="0" cy="0" rx="15" ry="22" />
-                <path d="M-2 -18 C 6 -6, -6 6, 2 18" />
-              </g>
-              {/* Bean 2 (bottom-left inner) */}
-              <g transform="translate(364, 344) rotate(32)">
-                <ellipse cx="0" cy="0" rx="13" ry="19" />
-                <path d="M-2 -15 C 5 -5, -5 5, 2 15" />
-              </g>
-              {/* Bean 3 (top-right inner) */}
-              <g transform="translate(1118, 76) rotate(28)">
-                <ellipse cx="0" cy="0" rx="15" ry="22" />
-                <path d="M-2 -18 C 6 -6, -6 6, 2 18" />
-              </g>
-              {/* Bean 4 (bottom-right inner) */}
-              <g transform="translate(1078, 346) rotate(-36)">
-                <ellipse cx="0" cy="0" rx="13" ry="19" />
-                <path d="M-2 -15 C 5 -5, -5 5, 2 15" />
-              </g>
-              {/* Small playful spiral doodles */}
-              <path d="M442 122 C 454 114, 462 128, 450 134 C 440 138, 434 126, 444 120" />
-              <path d="M998 118 C 1010 110, 1018 124, 1006 130 C 996 134, 990 122, 1000 116" />
-              <path d="M242 268 C 254 260, 262 274, 250 280 C 240 284, 234 272, 244 266" />
-              <path d="M1174 282 C 1186 274, 1194 288, 1182 294 C 1172 298, 1166 286, 1176 280" />
-            </g>
-          </svg>
+            className="manifesto-vector-art manifesto-vector-art-left"
+          />
+          <img
+            src="/images/manifesto-vector-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="manifesto-vector-art manifesto-vector-art-right"
+          />
           <div className="container manifesto-inner reveal" data-reveal>
             <button
               type="button"
