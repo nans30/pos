@@ -4896,11 +4896,16 @@ textarea {
   background-color: #6D0808;
   color: #EEEAD7;
   border: 1px solid rgba(238, 234, 215, 0.25);
+  font-size: 1.24rem;
+  font-weight: 800;
+  padding: 7px 16px;
+  letter-spacing: -0.01em;
 }
 
 :root .card-spec-chip {
-  background-color: rgba(117, 125, 111, 0.24);
+  background-color: #6D0808;
   color: #EEEAD7;
+  border: 1px solid rgba(238, 234, 215, 0.25);
 }
 
 :root .editorial-card .btn-dark,
@@ -5239,11 +5244,15 @@ textarea {
 [data-theme='light'] .card-price-tag {
   background-color: #790D16;
   color: #F5EFE1;
+  font-size: 1.24rem;
+  font-weight: 800;
+  padding: 7px 16px;
+  letter-spacing: -0.01em;
 }
 
 [data-theme='light'] .card-spec-chip {
-  background-color: #AEC4D4;
-  color: #2A0B0D;
+  background-color: #790D16;
+  color: #F5EFE1;
 }
 
 [data-theme='light'] .editorial-card .btn-dark,

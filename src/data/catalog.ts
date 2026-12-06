@@ -68,7 +68,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'MOCHA FRAPP',
     subtitle: 'DARK COCOA & ROAST BLEND',
     description:
-      'Roast coffee, rich dark mocha sauce, and chilled milk blended with ice, finished with whipped cream and cocoa drizzle.',
+      'Dark roast coffee blended with rich mocha sauce and whipped cream.',
     price: 6.45,
     size: 'Grande (16 fl oz)',
     calories: '370 cal',
@@ -87,7 +87,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'CARAMEL LATTE',
     subtitle: 'SIGNATURE CARAMEL SWIRL',
     description:
-      'Golden caramel layered with dark chocolate sauce and ice, topped with whipped cream and fine chocolate shavings.',
+      'Iced espresso swirled with golden caramel and dark chocolate drizzle.',
     price: 6.25,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
@@ -106,7 +106,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'VANILLA BEAN',
     subtitle: 'CAFFEINE-FREE CLASSIC',
     description:
-      'Smooth milk and real Madagascar vanilla bean blended with ice, finished with whipped cream and a golden sugar crumble.',
+      'Creamy Madagascar vanilla bean blended over ice with golden crumble.',
     price: 5.75,
     size: 'Grande (16 fl oz)',
     calories: '380 cal',
@@ -125,7 +125,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'HAZELNUT BREW',
     subtitle: 'SLOW-STEEPED COLD BREW',
     description:
-      'Slow-steeped cold brew layered with toasted hazelnut syrup, sweet cream cold foam, and crunchy roasted nut crumble.',
+      'Slow-steeped cold brew layered with toasted hazelnut cream and nuts.',
     price: 6.15,
     size: 'Grande (16 fl oz)',
     calories: '290 cal',
@@ -145,7 +145,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'MATCHA CREAM',
     subtitle: 'CEREMONIAL GREEN TEA',
     description:
-      'Stone-ground matcha folded through milk and ice, ribboned with matcha sauce and topped with whipped cream.',
+      'Stone-ground ceremonial matcha blended with chilled milk and whipped cream.',
     price: 6.55,
     size: 'Grande (16 fl oz)',
     calories: '340 cal',
@@ -165,7 +165,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'STRAWBERRY CHEESECAKE',
     subtitle: 'BERRY & BISCUIT CRUMB',
     description:
-      'Strawberry puree swirled into a creamy blend, layered with cookie crumble and finished with berry sauce and whipped cream.',
+      'Creamy strawberry blend layered with buttery biscuit crumble and berry sauce.',
     price: 6.85,
     size: 'Grande (16 fl oz)',
     calories: '420 cal',
@@ -185,7 +185,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'STRAWBERRY SWIRL',
     subtitle: 'FRUIT & CREAM BLEND',
     description:
-      'Fresh strawberry blended with vanilla cream and ice, swirled with berry compote and drizzled with strawberry sauce.',
+      'Chilled vanilla cream swirled with ripe strawberry compote over ice.',
     price: 6.35,
     size: 'Grande (16 fl oz)',
     calories: '390 cal',
@@ -205,7 +205,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'MATCHA BROWNIE',
     subtitle: 'GREEN TEA & COCOA SLAB',
     description:
-      'Roasted grain cream blended with ice, a ribbon of matcha, whipped cream dusted with matcha, and a cocoa brownie slab on top.',
+      'Ceremonial matcha layered with dark fudge and rich cocoa brownie chunks.',
     price: 6.95,
     size: 'Grande (16 fl oz)',
     calories: '450 cal',
@@ -224,7 +224,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'ALMOND CROISSANT',
     subtitle: 'WARM BAKERY PAIRING',
     description:
-      'Flaky laminated butter pastry filled with sweet almond frangipane and crowned with toasted sliced almonds.',
+      'Flaky butter croissant filled with sweet almond cream and toasted slices.',
     price: 4.95,
     size: 'Single Pastry',
     calories: '410 cal',
@@ -243,7 +243,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'CHOCO BROWNIE',
     subtitle: 'RICH COCOA BITE',
     description:
-      'Dense dark-chocolate brownie baked with semi-sweet chunks to pair cleanly alongside cold brew or mocha blends.',
+      'Fudgy dark-chocolate brownie baked with semi-sweet cocoa chunks.',
     price: 4.25,
     size: 'Single Square',
     calories: '480 cal',
@@ -262,7 +262,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'PIKE PLACE BEAN',
     subtitle: 'MEDIUM ROAST BAG',
     description:
-      'Well-rounded Latin American blend with subtle cocoa and toasted nut notes, roasted for daily drip or pour-over brewing.',
+      'Smooth medium-roast Latin American beans with cocoa and toasted nut notes.',
     price: 14.95,
     size: '12 oz Bag',
     calories: '0 cal',
@@ -281,7 +281,7 @@ export const MENU_ITEMS: MenuItem[] = [
     shortName: 'FOREST TUMBLER',
     subtitle: 'INSULATED 24 OZ TUMBLER',
     description:
-      'Double-wall stainless steel cold cup in matte deep forest green with a matching press-in lid and reusable straw.',
+      'Insulated 24 oz stainless steel cold cup with lid and reusable straw.',
     price: 24.95,
     size: '24 fl oz',
     calories: 'Reusable',
