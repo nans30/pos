@@ -4202,6 +4202,48 @@ textarea {
   transform: translateY(-4px) scale(1.05);
 }
 
+.manifesto-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.manifesto-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.manifesto-beans-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: clamp(84px, 12vw, 178px);
+  object-fit: cover;
+  object-position: left center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  opacity: 0.92;
+  filter: drop-shadow(8px 0 18px rgba(18, 2, 4, 0.45));
+}
+
+.manifesto-beans-edge-left {
+  left: 0;
+}
+
+.manifesto-beans-edge-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .manifesto-beans-edge {
+    max-width: 68px;
+    opacity: 0.55;
+  }
+}
+
 .poster-real-inset {
   background-color: #ffffff;
   border-radius: 14px;

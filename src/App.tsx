@@ -755,6 +755,18 @@ export default function App() {
           className="manifesto-band"
           aria-labelledby="manifesto-heading"
         >
+          <img
+            src="/images/manifesto-beans-edge.png"
+            alt=""
+            aria-hidden="true"
+            className="manifesto-beans-edge manifesto-beans-edge-left"
+          />
+          <img
+            src="/images/manifesto-beans-edge.png"
+            alt=""
+            aria-hidden="true"
+            className="manifesto-beans-edge manifesto-beans-edge-right"
+          />
           <div className="container manifesto-inner reveal" data-reveal>
             <button
               type="button"
