@@ -155,17 +155,17 @@ function createEmblemTexture(): THREE.CanvasTexture {
   ctx.clearRect(0, 0, 256, 256)
   ctx.beginPath()
   ctx.arc(128, 128, 108, 0, Math.PI * 2)
-  ctx.fillStyle = '#076653'
+  ctx.fillStyle = '#790D16'
   ctx.fill()
   ctx.lineWidth = 7
-  ctx.strokeStyle = '#FFFDEE'
+  ctx.strokeStyle = '#F5EFE1'
   ctx.stroke()
 
   ctx.beginPath()
   ctx.arc(128, 128, 86, 0, Math.PI * 2)
   ctx.setLineDash([6, 6])
   ctx.lineWidth = 3
-  ctx.strokeStyle = '#E3EF26'
+  ctx.strokeStyle = '#E5D3AF'
   ctx.stroke()
   ctx.setLineDash([])
 
@@ -179,12 +179,12 @@ function createEmblemTexture(): THREE.CanvasTexture {
     else ctx.lineTo(x, y)
   }
   ctx.closePath()
-  ctx.fillStyle = '#FFFDEE'
+  ctx.fillStyle = '#F5EFE1'
   ctx.fill()
 
   ctx.beginPath()
   ctx.arc(128, 128, 56, 0.25 * Math.PI, 0.75 * Math.PI)
-  ctx.strokeStyle = '#E3EF26'
+  ctx.strokeStyle = '#E5D3AF'
   ctx.lineWidth = 7
   ctx.lineCap = 'round'
   ctx.stroke()
@@ -260,8 +260,8 @@ export default function HeroCup3D({
       rendererRef.current.toneMappingExposure = theme === 'light' ? 0.92 : 1.08
     }
     if (plasticMatRef.current) {
-      plasticMatRef.current.color.set(theme === 'light' ? '#C7DFC8' : '#FFFFFF')
-      plasticMatRef.current.opacity = theme === 'light' ? 0.32 : 0.24
+      plasticMatRef.current.color.set(theme === 'light' ? '#F5EFE1' : '#FFFFFF')
+      plasticMatRef.current.opacity = theme === 'light' ? 0.30 : 0.24
       plasticMatRef.current.needsUpdate = true
     }
     if (whipMatRef.current) {
@@ -364,9 +364,9 @@ export default function HeroCup3D({
     ]
     const cupGeo = new THREE.LatheGeometry(cupProfile, 36)
     const plasticMat = new THREE.MeshPhysicalMaterial({
-      color: theme === 'light' ? '#C7DFC8' : '#FFFFFF',
+      color: theme === 'light' ? '#F5EFE1' : '#FFFFFF',
       transparent: true,
-      opacity: theme === 'light' ? 0.32 : 0.24,
+      opacity: theme === 'light' ? 0.30 : 0.24,
       roughness: 0.08,
       metalness: 0.02,
       clearcoat: 1,
@@ -507,34 +507,51 @@ export default function HeroCup3D({
     domeMesh.position.y = 0.91
     cupGroup.add(domeMesh)
 
-    // 8. Green Straw
+    // 8. Glossy Amber-Gold Straw (matches specialty caramel/roastery aesthetic)
     const strawGeo = new THREE.CylinderGeometry(0.068, 0.068, 1.38, 18)
     const strawMat = new THREE.MeshPhysicalMaterial({
-      color: '#116B4F',
-      roughness: 0.24,
-      clearcoat: 0.8,
+      color: '#C8852B',
+      roughness: 0.18,
+      metalness: 0.12,
+      clearcoat: 0.9,
     })
     const strawMesh = new THREE.Mesh(strawGeo, strawMat)
     strawMesh.position.set(0.02, 1.88, 0)
     strawMesh.rotation.z = -0.04
     cupGroup.add(strawMesh)
 
-    // 9. Roasted Coffee Beans
+    // 9. Floating Roasted Coffee Beans & Glossy Caramel Cubes
     const beanGeo = new THREE.SphereGeometry(0.13, 12, 10)
     beanGeo.scale(1.3, 0.62, 0.88)
     const beanMat = new THREE.MeshStandardMaterial({
       color: '#34190B',
-      roughness: 0.36,
+      roughness: 0.34,
     })
     const bean1 = new THREE.Mesh(beanGeo, beanMat)
-    bean1.position.set(-1.18, -1.12, 0.45)
+    bean1.position.set(-1.18, -0.82, 0.48)
     bean1.rotation.set(0.45, 0.75, 0.25)
     cupGroup.add(bean1)
 
     const bean2 = new THREE.Mesh(beanGeo, beanMat)
-    bean2.position.set(-0.92, -1.24, 0.68)
-    bean2.rotation.set(-0.2, 1.3, 0.15)
+    bean2.position.set(1.16, 0.22, 0.42)
+    bean2.rotation.set(-0.2, 1.3, 0.35)
     cupGroup.add(bean2)
+
+    const cubeGeo = new THREE.BoxGeometry(0.22, 0.22, 0.22)
+    const cubeMat = new THREE.MeshPhysicalMaterial({
+      color: '#D48324',
+      roughness: 0.2,
+      clearcoat: 0.85,
+    })
+    const cube1 = new THREE.Mesh(cubeGeo, cubeMat)
+    cube1.position.set(-1.14, 0.42, 0.32)
+    cube1.rotation.set(0.5, 0.6, 0.3)
+    cupGroup.add(cube1)
+
+    const cube2 = new THREE.Mesh(cubeGeo, cubeMat)
+    cube2.position.set(1.06, -0.88, 0.46)
+    cube2.rotation.set(-0.4, 0.35, 0.6)
+    cupGroup.add(cube2)
 
     // Drag & Inertia State
     let dragging = false
@@ -703,6 +720,8 @@ export default function HeroCup3D({
       strawMat.dispose()
       beanGeo.dispose()
       beanMat.dispose()
+      cubeGeo.dispose()
+      cubeMat.dispose()
     }
   }, [])
 
