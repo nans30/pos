@@ -437,13 +437,13 @@ textarea {
   min-height: calc(100svh - 74px);
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 40px 0 56px;
   overflow: hidden;
 }
 
 .poster-hero-grid {
   position: relative;
-  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 0.65fr);
   gap: 24px;
