@@ -4475,8 +4475,8 @@ textarea {
 :root .btn-lime:hover,
 :root .quick-order-circle:hover,
 :root .icon-btn-accent:hover {
-  background-color: #757D6F;
-  border-color: #EEEAD7;
+  background-color: #EEEAD7;
+  border-color: #6D0808;
   color: #2D0000;
 }
 
@@ -4818,9 +4818,9 @@ textarea {
 }
 
 [data-theme='light'] .quick-order-circle:hover {
-  background-color: #AEC4D4;
-  color: #2A0B0D;
-  border-color: #2A0B0D;
+  background-color: #E5D3AF;
+  color: #790D16;
+  border-color: #790D16;
 }
 
 [data-theme='light'] .hero-tag-chip {
