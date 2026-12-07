@@ -679,7 +679,7 @@ export default function App() {
               </div>
 
               <div
-                className="hero-pill-switcher"
+                className="hero-pill-switcher hero-pill-grid-2x2"
                 role="group"
                 aria-label="Choose featured Frappuccino"
               >
@@ -693,7 +693,15 @@ export default function App() {
                       aria-pressed={isActive}
                       onClick={() => setHeroDrinkId(drink.id)}
                     >
-                      {drink.shortName}
+                      <img
+                        src={`/images/hero/${drink.id}.png`}
+                        alt=""
+                        aria-hidden="true"
+                        width={22}
+                        height={28}
+                        className="hero-pill-mini-cup"
+                      />
+                      <span>{drink.shortName}</span>
                     </button>
                   )
                 })}
@@ -714,7 +722,11 @@ export default function App() {
                 }
               >
                 <div className="hero-cup-25d-inner">
-                  <div className="hero-cup-backdrop-glow" aria-hidden="true" />
+                  <div className="hero-cup-backdrop-glow" aria-hidden="true">
+                    <span className="hero-card-index-mark">
+                      0{heroDrinks.findIndex((d) => d.id === activeHeroDrink.id) + 1}
+                    </span>
+                  </div>
                   <div className="hero-cup-shadow" aria-hidden="true" />
                   <img
                     key={activeHeroDrink.id}
@@ -737,14 +749,32 @@ export default function App() {
               </button>
             </div>
 
-            <div className="hero-right-col">
+            <div className="hero-right-col hero-tasting-panel">
+              <div className="hero-tasting-head">
+                <span className="hero-tasting-index">
+                  0{heroDrinks.findIndex((d) => d.id === activeHeroDrink.id) + 1} / 0{heroDrinks.length}
+                </span>
+                <span className="hero-tasting-subtitle">{activeHeroDrink.subtitle}</span>
+              </div>
+
               <p className="hero-side-blurb">{activeHeroDrink.description}</p>
 
-              <div className="hero-tag-row">
-                <span className="hero-tag-chip">Fresh</span>
-                <span className="hero-tag-chip">Roasted</span>
-                <span className="hero-tag-chip">Chilled</span>
-              </div>
+              <dl className="hero-spec-list">
+                {activeHeroDrink.specs.map((spec) => (
+                  <div key={spec.label} className="hero-spec-row">
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+                <div className="hero-spec-row">
+                  <dt>Energy</dt>
+                  <dd>{activeHeroDrink.calories}</dd>
+                </div>
+              </dl>
+
+              <a href="#craft" className="hero-customize-link">
+                Customize in 3D Studio
+              </a>
             </div>
           </div>
         </section>
