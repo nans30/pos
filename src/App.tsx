@@ -1420,8 +1420,8 @@ export default function App() {
                 <span>STARBUCKS</span>
               </a>
               <p className="footer-blurb">
-                Bold poster storefront pairing handcrafted Frappuccino blends and
-                whole-bean roasts with your citrus-emerald palette.
+                Small-batch cold brews, signature espresso blends, and
+                whole-bean roasts poured fresh daily.
               </p>
             </div>
 

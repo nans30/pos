@@ -4991,6 +4991,61 @@ textarea {
   color: #EEEAD7;
 }
 
+:root .thankyou-card {
+  background: linear-gradient(155deg, #6D0808 0%, #3B0608 100%);
+  color: #EEEAD7;
+  border: 1.5px solid rgba(117, 125, 111, 0.36);
+}
+
+:root .thankyou-card .poster-script-top {
+  color: #EEEAD7;
+  opacity: 0.82;
+}
+
+:root .thankyou-card .btn-lime {
+  background-color: #2D0000;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .thankyou-card .btn-lime:hover {
+  background-color: #EEEAD7;
+  color: #2D0000;
+  border-color: #EEEAD7;
+}
+
+:root .site-footer .brand-link {
+  color: #EEEAD7;
+}
+
+:root .footer-blurb,
+:root .footer-bottom {
+  color: rgba(238, 234, 215, 0.76);
+  border-top-color: rgba(238, 234, 215, 0.14);
+}
+
+:root .subscribe-input {
+  background-color: #3B0608;
+  border-color: rgba(117, 125, 111, 0.45);
+  color: #EEEAD7;
+}
+
+:root .site-footer .btn-lime {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .site-footer .btn-lime:hover {
+  background-color: #EEEAD7;
+  color: #2D0000;
+  border-color: #EEEAD7;
+}
+
+:root .subscribe-status {
+  color: #EEEAD7;
+}
+
 :root .branch-card {
   background-color: #3B0608;
   border-color: rgba(117, 125, 111, 0.34);
@@ -5506,9 +5561,76 @@ textarea {
   border-color: #790D16;
 }
 
+[data-theme='light'] .thankyou-card {
+  background: #790D16;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .thankyou-card .poster-script-top {
+  color: #E5D3AF;
+}
+
+[data-theme='light'] .thankyou-card .btn-lime {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+  border-color: #E5D3AF;
+}
+
+[data-theme='light'] .thankyou-card .btn-lime:hover {
+  background-color: #F5EFE1;
+  color: #790D16;
+  border-color: #F5EFE1;
+  box-shadow: 0 10px 20px rgba(18, 2, 4, 0.24);
+}
+
+[data-theme='light'] .contact-card .form-input:focus {
+  border-color: #790D16;
+  outline-color: #790D16;
+}
+
 [data-theme='light'] .site-footer {
   background-color: #2A0B0D;
   color: #F5EFE1;
+  border-top-color: rgba(245, 239, 225, 0.12);
+}
+
+[data-theme='light'] .site-footer .brand-link,
+[data-theme='light'] .site-footer .subscribe-heading {
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .footer-blurb,
+[data-theme='light'] .footer-bottom {
+  color: rgba(245, 239, 225, 0.78);
+  border-top-color: rgba(245, 239, 225, 0.14);
+}
+
+[data-theme='light'] .subscribe-input {
+  background-color: #FFFDF8;
+  border-color: rgba(229, 211, 175, 0.35);
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .subscribe-input:focus {
+  border-color: #E5D3AF;
+  outline-color: #E5D3AF;
+}
+
+[data-theme='light'] .site-footer .btn-lime {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: rgba(229, 211, 175, 0.32);
+}
+
+[data-theme='light'] .site-footer .btn-lime:hover {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+  border-color: #E5D3AF;
+  box-shadow: 0 10px 20px rgba(18, 2, 4, 0.28);
+}
+
+[data-theme='light'] .subscribe-status {
+  color: #E5D3AF;
 }
 
 [data-theme='light'] .drawer-panel,
