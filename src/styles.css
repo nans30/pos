@@ -4935,9 +4935,21 @@ textarea {
 }
 
 :root .customizer-3d-badge {
-  background-color: rgba(117, 125, 111, 0.25);
+  background-color: #6D0808;
   color: #EEEAD7;
-  border-color: rgba(117, 125, 111, 0.5);
+  border: 1px solid #757D6F;
+}
+
+:root .customizer-panel .btn-lime {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .customizer-panel .btn-lime:hover {
+  background-color: #757D6F;
+  border-color: #757D6F;
+  color: #2D0000;
 }
 
 :root .flavor-meters {
@@ -5284,13 +5296,26 @@ textarea {
 }
 
 [data-theme='light'] .customizer-3d-badge {
-  background-color: #AEC4D4;
+  background-color: #E5D3AF;
   color: #2A0B0D;
-  border-color: transparent;
+  border: 1px solid rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .customizer-panel .btn-lime {
+  background-color: #E5D3AF;
+  color: #2A0B0D;
+  border-color: rgba(121, 13, 22, 0.22);
+}
+
+[data-theme='light'] .customizer-panel .btn-lime:hover {
+  background-color: #790D16;
+  border-color: #790D16;
+  color: #F5EFE1;
+  box-shadow: 0 10px 20px rgba(121, 13, 22, 0.2);
 }
 
 [data-theme='light'] .customizer-summary-price {
-  color: #790D16;
+  color: #2A0B0D;
 }
 
 [data-theme='light'] .option-chip {
