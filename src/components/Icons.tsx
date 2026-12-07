@@ -91,100 +91,100 @@ export function MapThumbnailSvg({
 
   return (
     <svg viewBox="0 0 160 120" fill="none" aria-hidden="true" {...props}>
-      <rect width="160" height="120" rx="12" fill="#E6F4E8" />
+      <rect width="160" height="120" rx="12" fill="#F5EFE1" />
 
       {/* Park & Waterfront Zones (unique per branch) */}
       {v === 0 && (
         <>
-          <rect x="10" y="12" width="38" height="28" rx="6" fill="#C9E9C8" />
-          <rect x="112" y="74" width="38" height="34" rx="6" fill="#C9E9C8" />
+          <rect x="10" y="12" width="38" height="28" rx="6" fill="#DFC8A0" />
+          <rect x="112" y="74" width="38" height="34" rx="6" fill="#DFC8A0" />
         </>
       )}
       {v === 1 && (
         <>
-          <rect x="44" y="28" width="52" height="36" rx="6" fill="#B8E4B6" />
-          <rect x="108" y="80" width="42" height="28" rx="6" fill="#C9E9C8" />
+          <rect x="44" y="28" width="52" height="36" rx="6" fill="#D9BF93" />
+          <rect x="108" y="80" width="42" height="28" rx="6" fill="#DFC8A0" />
         </>
       )}
       {v === 2 && (
         <>
-          <path d="M0 0H42C36 42 46 82 28 120H0V0Z" fill="#B7DFD8" />
-          <rect x="110" y="16" width="38" height="32" rx="6" fill="#C9E9C8" />
+          <path d="M0 0H42C36 42 46 82 28 120H0V0Z" fill="#C7D9E6" />
+          <rect x="110" y="16" width="38" height="32" rx="6" fill="#DFC8A0" />
         </>
       )}
       {v === 3 && (
         <>
-          <path d="M0 78C48 72 96 92 160 70V88C96 108 48 88 0 96V78Z" fill="#B7DFD8" />
-          <rect x="16" y="14" width="42" height="30" rx="6" fill="#C9E9C8" />
+          <path d="M0 78C48 72 96 92 160 70V88C96 108 48 88 0 96V78Z" fill="#C7D9E6" />
+          <rect x="16" y="14" width="42" height="30" rx="6" fill="#DFC8A0" />
         </>
       )}
       {v === 4 && (
         <>
-          <path d="M114 0H160V120H126C116 84 128 42 114 0Z" fill="#B7DFD8" />
-          <rect x="14" y="66" width="40" height="38" rx="6" fill="#C9E9C8" />
+          <path d="M114 0H160V120H126C116 84 128 42 114 0Z" fill="#C7D9E6" />
+          <rect x="14" y="66" width="40" height="38" rx="6" fill="#DFC8A0" />
         </>
       )}
       {v === 5 && (
         <>
-          <rect x="18" y="16" width="34" height="34" rx="6" fill="#C9E9C8" />
-          <rect x="104" y="68" width="44" height="36" rx="6" fill="#C9E9C8" />
+          <rect x="18" y="16" width="34" height="34" rx="6" fill="#DFC8A0" />
+          <rect x="104" y="68" width="44" height="36" rx="6" fill="#DFC8A0" />
         </>
       )}
 
       {/* Subtle City Blocks */}
-      <rect x="56" y="12" width="24" height="16" rx="3" fill="#D4EAD7" />
-      <rect x="92" y="14" width="28" height="18" rx="3" fill="#D4EAD7" />
-      <rect x="14" y="48" width="26" height="20" rx="3" fill="#D4EAD7" />
-      <rect x="52" y="78" width="32" height="24" rx="3" fill="#D4EAD7" />
+      <rect x="56" y="12" width="24" height="16" rx="3" fill="#EADCC1" />
+      <rect x="92" y="14" width="28" height="18" rx="3" fill="#EADCC1" />
+      <rect x="14" y="48" width="26" height="20" rx="3" fill="#EADCC1" />
+      <rect x="52" y="78" width="32" height="24" rx="3" fill="#EADCC1" />
 
       {/* Minor Streets */}
       <path
         d="M0 36H160M0 72H160M44 0V120M102 0V120"
-        stroke="#FFFFFF"
+        stroke="#FFFDF8"
         strokeWidth="4.5"
-        opacity="0.92"
+        opacity="0.94"
       />
       <path
         d="M0 18H160M0 98H160M22 0V120M74 0V120M132 0V120"
-        stroke="#FFFFFF"
+        stroke="#FFFDF8"
         strokeWidth="2.5"
-        opacity="0.72"
+        opacity="0.78"
       />
 
       {/* Primary Avenue / Highlighted Route */}
       {v % 2 === 0 ? (
         <path
           d="M-6 108L66 56L166 18"
-          stroke="#224F10"
+          stroke="#790D16"
           strokeWidth="5"
           strokeLinecap="round"
         />
       ) : (
         <path
           d="M12 -6L64 46L148 124"
-          stroke="#224F10"
+          stroke="#790D16"
           strokeWidth="5"
           strokeLinecap="round"
         />
       )}
 
       {/* Pin Halo & Teardrop Marker */}
-      <circle cx={pinPos.x} cy={pinPos.y + 6} r="15" fill="#B0E454" opacity="0.45" />
+      <circle cx={pinPos.x} cy={pinPos.y + 6} r="15" fill="#790D16" opacity="0.2" />
       <path
         d={`M${pinPos.x} ${pinPos.y - 18}C${pinPos.x - 9} ${pinPos.y - 18} ${pinPos.x - 16} ${pinPos.y - 11} ${pinPos.x - 16} ${pinPos.y - 2}C${pinPos.x - 16} ${pinPos.y + 8} ${pinPos.x} ${pinPos.y + 18} ${pinPos.x} ${pinPos.y + 18}C${pinPos.x} ${pinPos.y + 18} ${pinPos.x + 16} ${pinPos.y + 8} ${pinPos.x + 16} ${pinPos.y - 2}C${pinPos.x + 16} ${pinPos.y - 11} ${pinPos.x + 9} ${pinPos.y - 18} ${pinPos.x} ${pinPos.y - 18}Z`}
-        fill="#06231D"
-        stroke="#FFFFFF"
+        fill="#790D16"
+        stroke="#FFFDF8"
         strokeWidth="2"
       />
-      <circle cx={pinPos.x} cy={pinPos.y - 2} r="5.5" fill="#B0E454" />
+      <circle cx={pinPos.x} cy={pinPos.y - 2} r="5.5" fill="#F5EFE1" />
 
       {/* Crisp City Code Chip */}
-      <rect x="8" y="92" width="38" height="20" rx="6" fill="#06231D" />
+      <rect x="8" y="92" width="38" height="20" rx="6" fill="#2A0B0D" />
       <text
         x="27"
         y="105.5"
         textAnchor="middle"
-        fill="#FFFDEE"
+        fill="#F5EFE1"
         fontSize="9"
         fontWeight="800"
         fontFamily="system-ui, sans-serif"

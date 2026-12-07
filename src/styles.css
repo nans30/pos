@@ -4996,6 +4996,41 @@ textarea {
   border-color: rgba(117, 125, 111, 0.34);
 }
 
+:root .branch-card .btn-outline-light {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border-color: #757D6F;
+}
+
+:root .branch-card .btn-outline-light:hover {
+  background-color: #757D6F;
+  color: #2D0000;
+  border-color: #757D6F;
+}
+
+:root .branches-section .btn-lime {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border: 1px solid #757D6F;
+}
+
+:root .branches-section .btn-lime:hover {
+  background-color: #EEEAD7;
+  color: #2D0000;
+  border-color: #EEEAD7;
+}
+
+:root .modal-panel .btn-outline-light {
+  color: #EEEAD7;
+  border-color: #757D6F;
+}
+
+:root .modal-panel .btn-outline-light:hover {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border-color: #6D0808;
+}
+
 :root .overlay-backdrop {
   background-color: rgba(20, 0, 0, 0.84);
 }
@@ -5421,13 +5456,54 @@ textarea {
 }
 
 [data-theme='light'] .branch-card .btn-outline-light {
+  background-color: #F5EFE1;
   color: #790D16;
-  border-color: #790D16;
+  border-color: rgba(121, 13, 22, 0.28);
 }
 
 [data-theme='light'] .branch-card .btn-outline-light:hover {
   background-color: #790D16;
   color: #F5EFE1;
+  border-color: #790D16;
+  box-shadow: 0 8px 18px rgba(121, 13, 22, 0.18);
+}
+
+[data-theme='light'] .branches-section .btn-lime {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .branches-section .btn-lime:hover {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
+  box-shadow: 0 10px 20px rgba(121, 13, 22, 0.22);
+}
+
+[data-theme='light'] .drawer-panel .btn-lime,
+[data-theme='light'] .modal-panel .btn-lime {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
+}
+
+[data-theme='light'] .drawer-panel .btn-lime:hover,
+[data-theme='light'] .modal-panel .btn-lime:hover {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .modal-panel .btn-outline-light {
+  color: #790D16;
+  border-color: rgba(121, 13, 22, 0.32);
+}
+
+[data-theme='light'] .modal-panel .btn-outline-light:hover {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
 }
 
 [data-theme='light'] .site-footer {
