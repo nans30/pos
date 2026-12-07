@@ -4973,6 +4973,12 @@ textarea {
   border: 1px solid #757D6F;
 }
 
+:root .ticket-light .btn-dark:hover {
+  background-color: #757D6F;
+  color: #2D0000;
+  border-color: #757D6F;
+}
+
 :root .ticket-dark {
   background-color: #2D0000;
   color: #EEEAD7;
@@ -5358,6 +5364,19 @@ textarea {
   border-color: rgba(121, 13, 22, 0.22);
 }
 
+[data-theme='light'] .ticket-light .btn-dark {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .ticket-light .btn-dark:hover {
+  background-color: #790D16;
+  color: #F5EFE1;
+  border-color: #790D16;
+  box-shadow: 0 10px 20px rgba(121, 13, 22, 0.2);
+}
+
 [data-theme='light'] .ticket-dark {
   background-color: #790D16;
   color: #F5EFE1;
@@ -5367,6 +5386,14 @@ textarea {
 [data-theme='light'] .ticket-dark .btn-lime {
   background-color: #E5D3AF;
   color: #2A0B0D;
+  border-color: #E5D3AF;
+}
+
+[data-theme='light'] .ticket-dark .btn-lime:hover {
+  background-color: #F5EFE1;
+  color: #790D16;
+  border-color: #F5EFE1;
+  box-shadow: 0 10px 20px rgba(18, 2, 4, 0.22);
 }
 
 [data-theme='light'] .branches-section {
