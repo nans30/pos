@@ -1,8 +1,10 @@
 ﻿import {
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type FormEvent,
@@ -61,6 +63,7 @@ const NAV_LINKS = [
   { id: 'menu', label: 'Menu', href: '#menu' },
   { id: 'craft', label: 'Craft', href: '#craft' },
   { id: 'branches', label: 'Location', href: '#branches' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
 const MILK_OPTIONS = [
@@ -124,15 +127,32 @@ export default function App() {
   }, [])
 
   const [activeNav, setActiveNav] = useState<string>('about')
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null)
+  const navRef = useRef<HTMLElement | null>(null)
+  const [activeGlider, setActiveGlider] = useState<{ x: number; w: number; ready: boolean }>({
+    x: 0,
+    w: 0,
+    ready: false,
+  })
+  const [hoverGlider, setHoverGlider] = useState<{ x: number; w: number; visible: boolean }>({
+    x: 0,
+    w: 0,
+    visible: false,
+  })
+  const [quickFindOpen, setQuickFindOpen] = useState<boolean>(false)
+  const [quickFindQuery, setQuickFindQuery] = useState<string>('')
+  const quickFindWrapRef = useRef<HTMLDivElement | null>(null)
+  const quickFindInputRef = useRef<HTMLInputElement | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
+  const mobileMenuBtnRef = useRef<HTMLButtonElement | null>(null)
+  const quickFindBtnRef = useRef<HTMLButtonElement | null>(null)
   const [scrolled, setScrolled] = useState<boolean>(false)
-  const [phoneCopied, setPhoneCopied] = useState<boolean>(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('starbuck-theme')
       if (saved === 'light' || saved === 'dark') return saved
     }
-    return 'dark'
+    return 'light'
   })
 
   useEffect(() => {
@@ -256,19 +276,98 @@ export default function App() {
   const [subEmail, setSubEmail] = useState<string>('')
   const [subMessage, setSubMessage] = useState<string>('')
 
-  // Escape closes dialogs & drawers (R-26, R-32)
+  // Escape closes dialogs & drawers; '/' opens Quick Find (R-26, R-32)
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setCartOpen(false)
         setAccountOpen(false)
         setSelectedBranch(null)
-        setMobileMenuOpen(false)
+        setMobileMenuOpen((wasOpen) => {
+          if (wasOpen) window.setTimeout(() => mobileMenuBtnRef.current?.focus(), 0)
+          return false
+        })
+        setQuickFindOpen((wasOpen) => {
+          if (wasOpen) window.setTimeout(() => quickFindBtnRef.current?.focus(), 0)
+          return false
+        })
+        return
+      }
+      const target = event.target as HTMLElement | null
+      const isEditable =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      if (event.key === '/' && !isEditable) {
+        event.preventDefault()
+        setQuickFindOpen(true)
+        window.setTimeout(() => quickFindInputRef.current?.focus(), 20)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
+
+  // Close Quick Find on outside pointer down
+  useEffect(() => {
+    if (!quickFindOpen) return
+    function handleOutside(event: MouseEvent) {
+      if (
+        quickFindWrapRef.current &&
+        !quickFindWrapRef.current.contains(event.target as Node)
+      ) {
+        setQuickFindOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutside)
+    return () => document.removeEventListener('mousedown', handleOutside)
+  }, [quickFindOpen])
+
+  const syncNavGliders = useCallback(() => {
+    const navEl = navRef.current
+    if (!navEl) return
+    const activeEl = navEl.querySelector<HTMLElement>(`[data-nav-id="${activeNav}"]`)
+    if (activeEl) {
+      setActiveGlider({
+        x: activeEl.offsetLeft,
+        w: activeEl.offsetWidth,
+        ready: true,
+      })
+    }
+    if (hoveredNav && hoveredNav !== activeNav) {
+      const hoverEl = navEl.querySelector<HTMLElement>(`[data-nav-id="${hoveredNav}"]`)
+      if (hoverEl) {
+        setHoverGlider({
+          x: hoverEl.offsetLeft,
+          w: hoverEl.offsetWidth,
+          visible: true,
+        })
+      }
+    } else {
+      setHoverGlider((prev) => (prev.visible ? { ...prev, visible: false } : prev))
+    }
+  }, [activeNav, hoveredNav])
+
+  useEffect(() => {
+    syncNavGliders()
+    window.addEventListener('resize', syncNavGliders)
+    return () => window.removeEventListener('resize', syncNavGliders)
+  }, [syncNavGliders])
+
+  const quickFindResults = useMemo(() => {
+    const q = quickFindQuery.trim().toLowerCase()
+    if (!q) return catalogItems.slice(0, 4)
+    return catalogItems
+      .filter(
+        (item) =>
+          item.name.toLowerCase().includes(q) ||
+          item.shortName.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q)
+      )
+      .slice(0, 5)
+  }, [catalogItems, quickFindQuery])
 
   // Topbar scroll-spy
   useEffect(() => {
@@ -276,7 +375,7 @@ export default function App() {
       const y = window.scrollY
       setScrolled(y > 36)
 
-      const sectionIds = ['about', 'posters', 'menu', 'craft', 'branches']
+      const sectionIds = ['about', 'posters', 'menu', 'craft', 'branches', 'contact']
       let current = 'about'
       for (const id of sectionIds) {
         const el = document.getElementById(id)
@@ -524,16 +623,6 @@ export default function App() {
     window.setTimeout(() => setCopiedBranchId(null), 1800)
   }
 
-  async function copyHotline() {
-    try {
-      await navigator.clipboard.writeText('(212) 555-0148')
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts
-    }
-    setPhoneCopied(true)
-    window.setTimeout(() => setPhoneCopied(false), 1800)
-  }
-
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -552,13 +641,42 @@ export default function App() {
               <span>STARBUCKS</span>
             </a>
 
-            <nav className="desktop-nav" aria-label="Primary">
+            <nav
+              ref={navRef}
+              className="desktop-nav"
+              aria-label="Primary"
+              onMouseLeave={() => setHoveredNav(null)}
+            >
+              {hoverGlider.visible && (
+                <span
+                  className="nav-glider-hover"
+                  aria-hidden="true"
+                  style={{
+                    transform: `translateX(${hoverGlider.x}px)`,
+                    width: `${hoverGlider.w}px`,
+                  }}
+                />
+              )}
+              {activeGlider.ready && (
+                <span
+                  className="nav-glider-active"
+                  aria-hidden="true"
+                  style={{
+                    transform: `translateX(${activeGlider.x}px)`,
+                    width: `${activeGlider.w}px`,
+                  }}
+                />
+              )}
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}
+                  data-nav-id={link.id}
                   href={link.href}
                   className={`nav-link${activeNav === link.id ? ' is-active' : ''}`}
                   aria-current={activeNav === link.id ? 'true' : undefined}
+                  onMouseEnter={() => setHoveredNav(link.id)}
+                  onFocus={() => setHoveredNav(link.id)}
+                  onBlur={() => setHoveredNav(null)}
                   onClick={() => setActiveNav(link.id)}
                 >
                   {link.label}
@@ -568,32 +686,92 @@ export default function App() {
           </div>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className={`header-phone-btn${phoneCopied ? ' is-copied' : ''}`}
-              aria-label="Copy cafe phone number"
-              onClick={copyHotline}
-            >
-              {phoneCopied ? 'Number Copied' : '(212) 555-0148'}
-            </button>
+            <div ref={quickFindWrapRef} className="quick-find-wrap">
+              <button
+                ref={quickFindBtnRef}
+                type="button"
+                className={`quick-find-trigger${quickFindOpen ? ' is-open' : ''}`}
+                aria-label="Quick search menu"
+                aria-expanded={quickFindOpen}
+                aria-controls="quick-find-popover"
+                onClick={() => {
+                  setQuickFindOpen((prev) => {
+                    const next = !prev
+                    if (next) window.setTimeout(() => quickFindInputRef.current?.focus(), 20)
+                    return next
+                  })
+                }}
+              >
+                <SearchIcon width={15} height={15} aria-hidden="true" />
+                <span className="quick-find-label">Search</span>
+                <kbd className="quick-find-kbd">/</kbd>
+              </button>
+
+              {quickFindOpen && (
+                <div
+                  id="quick-find-popover"
+                  className="quick-find-popover"
+                  role="region"
+                  aria-label="Quick menu search"
+                >
+                  <label htmlFor="quick-find-input" className="sr-only">
+                    Search drinks and pastries
+                  </label>
+                  <div className="quick-find-input-row">
+                    <SearchIcon width={16} height={16} aria-hidden="true" />
+                    <input
+                      id="quick-find-input"
+                      ref={quickFindInputRef}
+                      type="search"
+                      className="quick-find-input"
+                      placeholder="Search Frappuccino, matcha, pastry..."
+                      value={quickFindQuery}
+                      onChange={(e) => setQuickFindQuery(e.target.value)}
+                    />
+                  </div>
+                  <div className="quick-find-results">
+                    {quickFindResults.length > 0 ? (
+                      quickFindResults.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="quick-find-item"
+                          onClick={() => {
+                            setActiveCategory('all')
+                            setMenuQuery(item.name)
+                            setQuickFindOpen(false)
+                            setActiveNav('menu')
+                            document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })
+                          }}
+                        >
+                          <span className="quick-find-item-name">{item.name}</span>
+                          <span className="quick-find-item-price">${item.price.toFixed(2)}</span>
+                        </button>
+                      ))
+                    ) : (
+                      <p className="quick-find-empty">
+                        No menu items match &ldquo;{quickFindQuery}&rdquo;.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <span className="header-divider" aria-hidden="true" />
 
             <button
               type="button"
-              className="theme-toggle-btn"
+              className="icon-btn"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-pressed={theme === 'light'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             >
               {theme === 'dark' ? (
-                <>
-                  <SunIcon width={18} height={18} />
-                  <span className="theme-toggle-label">Light</span>
-                </>
+                <SunIcon width={18} height={18} aria-hidden="true" />
               ) : (
-                <>
-                  <MoonIcon width={18} height={18} />
-                  <span className="theme-toggle-label">Dark</span>
-                </>
+                <MoonIcon width={18} height={18} aria-hidden="true" />
               )}
             </button>
 
@@ -603,7 +781,7 @@ export default function App() {
               aria-label="Open member account"
               onClick={() => setAccountOpen(true)}
             >
-              <UserIcon width={20} height={20} />
+              <UserIcon width={19} height={19} aria-hidden="true" />
             </button>
 
             <button
@@ -612,11 +790,12 @@ export default function App() {
               aria-label={`Open shopping bag with ${cartCount} items`}
               onClick={() => setCartOpen(true)}
             >
-              <BagIcon width={20} height={20} />
+              <BagIcon width={19} height={19} aria-hidden="true" />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </button>
 
             <button
+              ref={mobileMenuBtnRef}
               type="button"
               className="icon-btn mobile-menu-btn"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -624,9 +803,9 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
             >
               {mobileMenuOpen ? (
-                <CloseIcon width={20} height={20} />
+                <CloseIcon width={20} height={20} aria-hidden="true" />
               ) : (
-                <MenuIcon width={20} height={20} />
+                <MenuIcon width={20} height={20} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -640,7 +819,8 @@ export default function App() {
                   <li key={link.id}>
                     <a
                       href={link.href}
-                      className="mobile-nav-link"
+                      className={`mobile-nav-link${activeNav === link.id ? ' is-active' : ''}`}
+                      aria-current={activeNav === link.id ? 'true' : undefined}
                       onClick={() => {
                         setActiveNav(link.id)
                         setMobileMenuOpen(false)
