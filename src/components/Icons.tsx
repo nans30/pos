@@ -2,24 +2,39 @@ import type { SVGProps } from 'react'
 
 export function BrandEmblem(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
-      <circle cx="24" cy="24" r="22" fill="#076653" stroke="#FFFDEE" strokeWidth="2" />
-      <circle cx="24" cy="24" r="16.5" stroke="#E3EF26" strokeWidth="1.2" strokeDasharray="2 2.5" />
+    <svg viewBox="14 6 39 43" fill="none" aria-hidden="true" {...props}>
+      {/* Organic steam wisp */}
       <path
-        d="M24 10L26.2 15.8L32 16.3L27.6 20.1L29 26L24 22.8L19 26L20.4 20.1L16 16.3L21.8 15.8L24 10Z"
-        fill="#FFFDEE"
+        className="brand-mark-primary"
+        d="M32.5 19.5C28.5 17.5 27.5 13 30.8 10.2C32.4 8.8 34.4 9.5 34.8 11.1C35.2 12.6 33.8 13.7 32.7 13.2C32 14.5 32.8 16.4 35.2 17.5Z"
+      />
+
+      {/* Coffee bean left half */}
+      <path
+        className="brand-mark-primary"
+        d="M33.2 16.8C29.4 17.8 27.2 21.8 28.4 25.8C29.4 29.1 32.6 31.3 36.2 31.3C34.2 28.2 34.1 24.4 36.4 21.3C37.4 19.9 37.3 18.2 36.1 17C35.2 16.7 34.2 16.6 33.2 16.8Z"
+      />
+
+      {/* Coffee bean right half (accent) */}
+      <path
+        className="brand-mark-secondary"
+        d="M38.2 17.6C39.6 19.1 39.7 21.3 38.4 23C36.4 25.6 36.4 28.6 38.4 31.1C42.1 30.3 44.6 26.6 43.8 22.7C43.2 19.9 40.9 18 38.2 17.6Z"
+      />
+
+      {/* Bold organic Cairé 'C' */}
+      <path
+        className="brand-mark-primary"
+        d="M37.5 41.2C35.2 44.3 31.6 46 27.6 45.6C22.4 45.1 19 41.3 19.2 36.1C19.4 30.8 23.4 27 28.6 27C30.4 27 31.9 27.5 33.1 28.3C34.5 29.2 34.8 31.1 33.7 32.3C32.7 33.4 31 33.5 29.7 32.7C29 32.2 28.2 32 27.4 32.1C25.3 32.3 23.9 34 23.9 36.2C23.9 38.6 25.7 40.3 28.1 40.4C30.1 40.5 31.9 39.6 33.2 38C34.2 36.7 36.1 36.6 37.3 37.7C38.4 38.7 38.5 40 37.5 41.2Z"
+      />
+
+      {/* Splash droplets */}
+      <path
+        className="brand-mark-primary"
+        d="M41.2 37.8C43.1 36.1 45.4 35.1 47.4 35.3C46.4 37.1 44.3 38.4 41.8 38.9C41.1 39 40.7 38.3 41.2 37.8Z"
       />
       <path
-        d="M15.5 28.5C18 32 20.8 33.5 24 33.5C27.2 33.5 30 32 32.5 28.5"
-        stroke="#E3EF26"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19 31.5C20.5 34.2 22.1 35.8 24 35.8C25.9 35.8 27.5 34.2 29 31.5"
-        stroke="#E2FBCE"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+        className="brand-mark-primary"
+        d="M42.6 42.1C44.7 41.6 46.8 42.1 48.2 43.2C46.4 44.1 44.2 44.2 42.4 43.3C41.8 43 41.9 42.2 42.6 42.1Z"
       />
     </svg>
   )

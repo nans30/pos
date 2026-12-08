@@ -481,7 +481,7 @@ export default function App() {
       subtitle: pass.cadence,
       price: pass.price,
       image: '/images/menu/frappe-chocolate.png',
-      imageAlt: 'Starbucks Cafe Pass visual',
+      imageAlt: 'Cairé Cafe Pass visual',
     })
   }
 
@@ -638,7 +638,7 @@ export default function App() {
               onClick={() => setActiveNav('about')}
             >
               <BrandEmblem className="brand-emblem" />
-              <span>STARBUCKS</span>
+              <span className="brand-wordmark">Cairé</span>
             </a>
 
             <nav
@@ -1597,7 +1597,7 @@ export default function App() {
             <div>
               <a href="#home" className="brand-link">
                 <BrandEmblem className="brand-emblem" />
-                <span>STARBUCKS</span>
+                <span className="brand-wordmark">Cairé</span>
               </a>
               <p className="footer-blurb">
                 Small-batch cold brews, signature espresso blends, and
