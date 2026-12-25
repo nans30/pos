@@ -83,15 +83,44 @@ const TOPPING_OPTIONS = [
   { id: 'none', label: 'No Topping', extra: 0 },
 ]
 
+const DEMO_ORDERS_STORAGE_KEY = 'caire-demo-orders-v1'
+
+function loadStoredDemoOrders(): PosOrder[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(DEMO_ORDERS_STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as PosOrder[]
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+function saveStoredDemoOrders(orders: PosOrder[]) {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(DEMO_ORDERS_STORAGE_KEY, JSON.stringify(orders.slice(0, 30)))
+  } catch {
+    // Ignore storage quota errors in restricted browsing modes
+  }
+}
+
 export default function App() {
   const [catalogItems, setCatalogItems] = useState<LiveMenuItem[]>(MENU_ITEMS)
   const [liveBranches, setLiveBranches] = useState<BranchLocation[]>(BRANCHES)
   const [posConnected, setPosConnected] = useState<boolean>(false)
-  const [posOrders, setPosOrders] = useState<PosOrder[]>([])
+  const [posOrders, setPosOrders] = useState<PosOrder[]>(() => loadStoredDemoOrders())
   const [posSummary, setPosSummary] = useState<{
     totalOrders: number
     totalRevenue: number
-  }>({ totalOrders: 0, totalRevenue: 0 })
+  }>(() => {
+    const initial = loadStoredDemoOrders().filter((o) => o.status !== 'cancelled')
+    return {
+      totalOrders: initial.length,
+      totalRevenue: Number(initial.reduce((s, o) => s + o.total, 0).toFixed(2)),
+    }
+  })
   const [drawerTab, setDrawerTab] = useState<'bag' | 'orders'>('bag')
   const [customerName, setCustomerName] = useState<string>('')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qris')
@@ -514,6 +543,7 @@ export default function App() {
   }
 
   async function handlePaymentSubmit(details: PaymentSubmitDetails): Promise<PosOrder> {
+    const idempotencyKey = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     const order = await createOrder({
       customerName: details.customerName || signedInEmail || 'Walk-in Guest',
       branchId: details.branchId,
@@ -522,6 +552,7 @@ export default function App() {
       cashTendered: details.cashTendered,
       cashChange: details.cashChange,
       cardLast4: details.cardLast4,
+      idempotencyKey,
       items: cart.map((entry) => ({
         menuItemId: entry.menuItemId,
         name: entry.name,
@@ -544,18 +575,27 @@ export default function App() {
     const totalVal = Number((subtotalVal + taxVal).toFixed(2))
     const demoId = Date.now()
     const suffix = String(demoId).slice(-4)
+    const orderCode = `DEMO-${suffix}`
+    const nowIso = new Date().toISOString()
+    const isCash = details.paymentMethod === 'cash'
+    const grossAmountIdr = Math.max(1000, Math.round(totalVal * 16000))
+    const trxId = isCash ? `CASH-DEMO-${suffix}` : `SBX-DEMO-${suffix}`
+
     const demoOrder: PosOrder = {
       id: demoId,
-      orderCode: `DEMO-${suffix}`,
+      orderCode,
       customerName: details.customerName || signedInEmail || 'Walk-in Guest',
       branchId: details.branchId,
       paymentMethod: details.paymentMethod,
+      paymentStatus: isCash ? 'paid' : 'pending',
       status: 'pending',
       subtotal: subtotalVal,
       tax: taxVal,
       total: totalVal,
+      cashTendered: details.cashTendered ?? null,
+      cashChange: details.cashChange ?? null,
       notes: details.notes ?? null,
-      createdAt: new Date().toISOString(),
+      createdAt: nowIso,
       items: cart.map((entry, idx) => ({
         id: idx + 1,
         menuItemId: entry.menuItemId ?? null,
@@ -564,9 +604,33 @@ export default function App() {
         quantity: entry.quantity,
         customization: entry.subtitle,
       })),
+      payment: {
+        orderCode,
+        provider: isCash ? 'counter_cash' : 'sandbox_simulator',
+        gatewayTransactionId: trxId,
+        paymentMethod: details.paymentMethod,
+        status: isCash ? 'paid' : 'pending',
+        grossAmountCents: Math.round(totalVal * 100),
+        grossAmountIdr,
+        qrString:
+          details.paymentMethod === 'qris'
+            ? `00020101021226580016ID.CO.CAIRE.DEMO${trxId}540${grossAmountIdr}5802ID5915CAIRE COFFEE62140510${orderCode}`
+            : null,
+        qrUrl: null,
+        redirectUrl: null,
+        cardLast4: details.cardLast4 ?? null,
+        cashTendered: details.cashTendered ?? null,
+        cashChange: details.cashChange ?? null,
+        expiresAt: isCash ? null : new Date(demoId + 15 * 60 * 1000).toISOString(),
+        paidAt: isCash ? nowIso : null,
+      },
     }
 
-    setPosOrders((prev) => [demoOrder, ...prev])
+    setPosOrders((prev) => {
+      const next = [demoOrder, ...prev]
+      saveStoredDemoOrders(next)
+      return next
+    })
     setPosSummary((prev) => ({
       totalOrders: prev.totalOrders + 1,
       totalRevenue: Number((prev.totalRevenue + totalVal).toFixed(2)),
@@ -574,6 +638,41 @@ export default function App() {
     setCart([])
     setOrderNotes('')
     return demoOrder
+  }
+
+  function handleUpdateDemoPaymentStatus(
+    orderCode: string,
+    paymentStatus: 'paid' | 'cancelled',
+  ): PosOrder | null {
+    let updatedOrder: PosOrder | null = null
+    setPosOrders((prev) => {
+      const next = prev.map((row) => {
+        if (row.orderCode !== orderCode) return row
+        const nowIso = new Date().toISOString()
+        const patched: PosOrder = {
+          ...row,
+          paymentStatus,
+          status: paymentStatus === 'cancelled' ? 'cancelled' : row.status,
+          payment: row.payment
+            ? {
+                ...row.payment,
+                status: paymentStatus,
+                paidAt: paymentStatus === 'paid' ? nowIso : row.payment.paidAt,
+              }
+            : null,
+        }
+        updatedOrder = patched
+        return patched
+      })
+      saveStoredDemoOrders(next)
+      const active = next.filter((o) => o.status !== 'cancelled')
+      setPosSummary({
+        totalOrders: active.length,
+        totalRevenue: Number(active.reduce((s, o) => s + o.total, 0).toFixed(2)),
+      })
+      return next
+    })
+    return updatedOrder
   }
 
   async function handleAdvanceStatus(order: PosOrder) {
@@ -588,9 +687,13 @@ export default function App() {
     if (!next) return
 
     if (order.orderCode.startsWith('DEMO-')) {
-      setPosOrders((prev) =>
-        prev.map((row) => (row.id === order.id ? { ...row, status: next } : row)),
-      )
+      setPosOrders((prev) => {
+        const updated = prev.map((row) =>
+          row.id === order.id ? { ...row, status: next } : row,
+        )
+        saveStoredDemoOrders(updated)
+        return updated
+      })
       return
     }
 
@@ -1938,6 +2041,7 @@ export default function App() {
         }}
         onSubmitOrder={handlePaymentSubmit}
         onSaveDemoOrder={handleSaveDemoOrder}
+        onUpdateDemoPaymentStatus={handleUpdateDemoPaymentStatus}
         onViewQueue={() => {
           setDrawerTab('orders')
           setCartOpen(true)

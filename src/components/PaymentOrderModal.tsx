@@ -46,6 +46,10 @@ interface PaymentOrderModalProps {
   onBrowseMenu: () => void
   onSubmitOrder: (details: PaymentSubmitDetails) => Promise<PosOrder>
   onSaveDemoOrder: (details: PaymentSubmitDetails) => PosOrder
+  onUpdateDemoPaymentStatus: (
+    orderCode: string,
+    status: 'paid' | 'cancelled',
+  ) => PosOrder | null
   onViewQueue: () => void
   onRefreshOrders: () => Promise<void>
   posConnected: boolean
@@ -197,6 +201,7 @@ export function PaymentOrderModal({
   onBrowseMenu,
   onSubmitOrder,
   onSaveDemoOrder,
+  onUpdateDemoPaymentStatus,
   onViewQueue,
   onRefreshOrders,
   posConnected,
@@ -206,6 +211,7 @@ export function PaymentOrderModal({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [sandboxBusy, setSandboxBusy] = useState(false)
+  const [autoPollEnabled, setAutoPollEnabled] = useState(true)
   const [sandboxStatusMsg, setSandboxStatusMsg] = useState('')
   const [apiError, setApiError] = useState('')
   const [validationError, setValidationError] = useState('')
@@ -241,6 +247,27 @@ export function PaymentOrderModal({
     window.setTimeout(() => closeBtnRef.current?.focus(), 20)
   }, [open])
 
+  // Auto-poll live Sandbox Gateway status every 4s while awaiting settlement (with user pause control, R-39)
+  useEffect(() => {
+    if (!open || !pendingOrder || !posConnected || !autoPollEnabled) return
+    if (pendingOrder.orderCode.startsWith('DEMO-')) return
+
+    const timer = window.setInterval(async () => {
+      try {
+        const res = await fetchPaymentStatus(pendingOrder.orderCode)
+        if (res.paymentStatus === 'paid') {
+          await onRefreshOrders()
+          setPendingOrder(null)
+          setReceipt({ order: res.order, isDemo: false })
+        }
+      } catch {
+        // Ignore transient poll errors; user can still check manually
+      }
+    }, 4000)
+
+    return () => window.clearInterval(timer)
+  }, [open, pendingOrder, posConnected, autoPollEnabled, onRefreshOrders])
+
   if (!open) return null
 
   const displayedReceipt: ReceiptContext | null = inspectOrder
@@ -257,11 +284,6 @@ export function PaymentOrderModal({
 
     if (cart.length === 0) {
       setValidationError('Add at least one item before confirming payment.')
-      return null
-    }
-
-    if (paymentMethod === 'qris' && !posConnected && !qrisScanned) {
-      setValidationError('Confirm that the QRIS scan has been completed before continuing.')
       return null
     }
 
@@ -319,9 +341,27 @@ export function PaymentOrderModal({
     const payload = validateBeforeSubmit()
     if (!payload) return
 
-    setSubmitting(true)
     setApiError('')
     setSandboxStatusMsg('')
+
+    // Seamless Vercel / Frontend-only Interactive Demo Mode when backend is offline
+    if (!posConnected) {
+      const demoOrder = onSaveDemoOrder(payload)
+      if (demoOrder.paymentStatus === 'pending' && demoOrder.payment) {
+        setPendingOrder(demoOrder)
+      } else {
+        setReceipt({
+          order: demoOrder,
+          isDemo: true,
+          cashTendered: payload.cashTendered,
+          cashChange: payload.cashChange,
+        })
+      }
+      setQrisScanned(false)
+      return
+    }
+
+    setSubmitting(true)
     try {
       const savedOrder = await onSubmitOrder(payload)
       if (savedOrder.paymentStatus === 'pending' && savedOrder.payment) {
@@ -350,20 +390,40 @@ export function PaymentOrderModal({
     const payload = validateBeforeSubmit()
     if (!payload) return
     const demoOrder = onSaveDemoOrder(payload)
-    setReceipt({
-      order: demoOrder,
-      isDemo: true,
-      cashTendered: payload.cashTendered,
-      cashChange: payload.cashChange,
-    })
+    if (demoOrder.paymentStatus === 'pending' && demoOrder.payment) {
+      setPendingOrder(demoOrder)
+    } else {
+      setReceipt({
+        order: demoOrder,
+        isDemo: true,
+        cashTendered: payload.cashTendered,
+        cashChange: payload.cashChange,
+      })
+    }
     setApiError('')
     setQrisScanned(false)
   }
 
   async function handleSandboxAction(action: 'settle' | 'cancel') {
     if (!pendingOrder) return
-    setSandboxBusy(true)
     setSandboxStatusMsg('')
+
+    // Handle local interactive demo orders without network calls
+    if (pendingOrder.orderCode.startsWith('DEMO-')) {
+      const updated = onUpdateDemoPaymentStatus(
+        pendingOrder.orderCode,
+        action === 'settle' ? 'paid' : 'cancelled',
+      )
+      setPendingOrder(null)
+      if (action === 'settle' && updated) {
+        setReceipt({ order: updated, isDemo: true })
+      } else {
+        setSandboxStatusMsg(`Demo order ${pendingOrder.orderCode} was cancelled.`)
+      }
+      return
+    }
+
+    setSandboxBusy(true)
     try {
       const res = await simulateSandboxPayment(pendingOrder.orderCode, action)
       await onRefreshOrders()
@@ -385,6 +445,11 @@ export function PaymentOrderModal({
 
   async function handleCheckSandboxStatus() {
     if (!pendingOrder) return
+    if (pendingOrder.orderCode.startsWith('DEMO-')) {
+      setSandboxStatusMsg('Interactive Demo Mode: click "Simulate Sandbox Paid" to complete.')
+      return
+    }
+
     setSandboxBusy(true)
     setSandboxStatusMsg('')
     try {
@@ -419,9 +484,7 @@ export function PaymentOrderModal({
 
   const ctaLabel =
     paymentMethod === 'qris'
-      ? posConnected
-        ? `Generate QRIS Sandbox · $${total.toFixed(2)}`
-        : `Confirm QRIS Payment · $${total.toFixed(2)}`
+      ? `Generate QRIS Sandbox · $${total.toFixed(2)}`
       : paymentMethod === 'card'
         ? `Pay $${total.toFixed(2)} by Card`
         : `Record Cash Payment · $${total.toFixed(2)}`
@@ -451,7 +514,7 @@ export function PaymentOrderModal({
 
           <div className="pay-head-actions">
             <span className="pay-sync-label">
-              {posConnected ? 'POS Server Online' : 'Local Demo Ready'}
+              {posConnected ? 'Sandbox API Connected' : 'Interactive Demo Mode'}
             </span>
             <button
               ref={closeBtnRef}
@@ -543,6 +606,15 @@ export function PaymentOrderModal({
               >
                 Cancel Order
               </button>
+              {posConnected && !pendingOrder.orderCode.startsWith('DEMO-') && (
+                <button
+                  type="button"
+                  className="btn pay-btn-ghost"
+                  onClick={() => setAutoPollEnabled((prev) => !prev)}
+                >
+                  {autoPollEnabled ? 'Pause Auto-Check' : 'Resume Auto-Check'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn pay-btn-secondary"

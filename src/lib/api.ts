@@ -1,5 +1,13 @@
 import type { BranchLocation, MenuItem } from '../data/catalog'
 
+const API_BASE = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
+).replace(/\/$/, '')
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`
+}
+
 export interface LiveMenuItem extends MenuItem {
   stock?: number
   isAvailable?: boolean
@@ -64,6 +72,7 @@ export interface CreateOrderPayload {
   cashTendered?: number
   cashChange?: number
   cardLast4?: string
+  idempotencyKey?: string
   items: {
     menuItemId?: string
     name: string
@@ -74,20 +83,20 @@ export interface CreateOrderPayload {
 }
 
 export async function fetchHealth(): Promise<{ ok: boolean; database?: string }> {
-  const res = await fetch('/api/health')
+  const res = await fetch(apiUrl('/api/health'))
   if (!res.ok) throw new Error('API health check failed')
   return res.json()
 }
 
 export async function fetchMenu(): Promise<LiveMenuItem[]> {
-  const res = await fetch('/api/menu')
+  const res = await fetch(apiUrl('/api/menu'))
   if (!res.ok) throw new Error('Failed to load menu from PostgreSQL')
   const data = (await res.json()) as { items: LiveMenuItem[] }
   return data.items
 }
 
 export async function fetchBranches(): Promise<BranchLocation[]> {
-  const res = await fetch('/api/branches')
+  const res = await fetch(apiUrl('/api/branches'))
   if (!res.ok) throw new Error('Failed to load branches')
   const data = (await res.json()) as { branches: BranchLocation[] }
   return data.branches
@@ -97,16 +106,21 @@ export async function fetchOrders(): Promise<{
   orders: PosOrder[]
   summary: { totalOrders: number; totalRevenue: number }
 }> {
-  const res = await fetch('/api/orders?limit=20')
+  const res = await fetch(apiUrl('/api/orders?limit=20'))
   if (!res.ok) throw new Error('Failed to load POS orders')
   return res.json()
 }
 
 export async function createOrder(payload: CreateOrderPayload): Promise<PosOrder> {
-  const res = await fetch('/api/orders', {
+  const { idempotencyKey, ...body } = payload
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (idempotencyKey) {
+    headers['Idempotency-Key'] = idempotencyKey
+  }
+  const res = await fetch(apiUrl('/api/orders'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    headers,
+    body: JSON.stringify(body),
   })
   if (!res.ok) {
     const errBody = (await res.json().catch(() => ({}))) as { error?: string }
@@ -120,7 +134,7 @@ export async function updateOrderStatus(
   orderId: number,
   status: OrderStatus,
 ): Promise<{ id: number; orderCode: string; status: OrderStatus }> {
-  const res = await fetch(`/api/orders/${orderId}/status`, {
+  const res = await fetch(apiUrl(`/api/orders/${orderId}/status`), {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ status }),
@@ -138,7 +152,7 @@ export async function fetchPaymentStatus(orderCode: string): Promise<{
   order: PosOrder
   payment: PosPaymentRecord | null
 }> {
-  const res = await fetch(`/api/payments/${encodeURIComponent(orderCode)}/status`)
+  const res = await fetch(apiUrl(`/api/payments/${encodeURIComponent(orderCode)}/status`))
   if (!res.ok) throw new Error('Failed to check payment status')
   return res.json()
 }
@@ -152,7 +166,7 @@ export async function simulateSandboxPayment(
   order: PosOrder
   payment: PosPaymentRecord | null
 }> {
-  const res = await fetch(`/api/payments/${encodeURIComponent(orderCode)}/simulate`, {
+  const res = await fetch(apiUrl(`/api/payments/${encodeURIComponent(orderCode)}/simulate`), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action }),
