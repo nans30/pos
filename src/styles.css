@@ -7432,3 +7432,527 @@ textarea {
     gap: 6px !important;
   }
 }
+
+
+/* =========================================================
+   CASHIER & KITCHEN DISPLAY (KDS) WORKSPACE
+   Dual-theme (Dark + Light), 3-state Responsive
+   ========================================================= */
+.kds-backdrop {
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.kds-modal {
+  width: min(100%, 1080px);
+  max-height: min(92dvh, 900px);
+  overflow-y: auto;
+  background-color: #1C1715;
+  color: #EEEAD7;
+  border: 1px solid rgba(238, 234, 215, 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kds-refresh-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+.kds-ledger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: #262019;
+  border: 1px solid rgba(238, 234, 215, 0.18);
+}
+
+.kds-ledger-primary {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.kds-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kds-metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #C8BEB0;
+}
+
+.kds-metric-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #EEEAD7;
+}
+
+.kds-method-split {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kds-split-item {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  border-left: 1px solid rgba(238, 234, 215, 0.2);
+}
+
+.kds-split-item dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #C8BEB0;
+}
+
+.kds-split-item dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+  color: #EEEAD7;
+}
+
+/* Filter & Search Bar */
+.kds-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kds-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kds-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(238, 234, 215, 0.26);
+  background-color: #262019;
+  color: #EEEAD7;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.kds-filter-btn:hover {
+  border-color: #9DA596;
+}
+
+.kds-filter-btn.is-active {
+  background-color: #6D0808;
+  border-color: #EEEAD7;
+  color: #EEEAD7;
+}
+
+.kds-filter-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+.kds-search-wrap {
+  flex: 1 1 220px;
+  max-width: 280px;
+}
+
+.kds-search-input {
+  min-height: 44px;
+}
+
+.kds-error-banner {
+  margin: 0;
+}
+
+/* Order Ticket Grid (2 columns desktop, 1 column tablet/mobile) */
+.kds-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kds-ticket {
+  background-color: #262019;
+  border: 1.5px solid rgba(238, 234, 215, 0.2);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kds-ticket-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kds-ticket-code-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.kds-ticket-code {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #EEEAD7;
+}
+
+.kds-ticket-time {
+  font-size: 0.78rem;
+  color: #C8BEB0;
+  font-variant-numeric: tabular-nums;
+}
+
+.kds-ticket-guest {
+  font-size: 0.84rem;
+  color: #C8BEB0;
+  margin-top: 2px;
+}
+
+.kds-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.kds-status-tag,
+.kds-pay-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(238, 234, 215, 0.28);
+  white-space: nowrap;
+}
+
+.kds-stage-pending {
+  background-color: #1C1715;
+  color: #EEEAD7;
+}
+
+.kds-stage-preparing {
+  background-color: #6D0808;
+  color: #EEEAD7;
+  border-color: #EEEAD7;
+}
+
+.kds-stage-ready,
+.kds-stage-completed {
+  background-color: #9DA596;
+  color: #141010;
+  border-color: #9DA596;
+}
+
+.kds-stage-cancelled {
+  background-color: #1C1715;
+  color: #F6A8A1;
+  border-color: #F6A8A1;
+}
+
+.kds-pay-tag {
+  background-color: #1C1715;
+  color: #C8BEB0;
+}
+
+.kds-pay-refunded,
+.kds-pay-cancelled {
+  color: #F6A8A1;
+  border-color: #F6A8A1;
+}
+
+.kds-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kds-item-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kds-item-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #EEEAD7;
+}
+
+.kds-item-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: #C8BEB0;
+}
+
+.kds-item-price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #EEEAD7;
+  white-space: nowrap;
+}
+
+.kds-note {
+  margin: 0;
+}
+
+.kds-ticket-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(238, 234, 215, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kds-ticket-total {
+  font-size: 0.9rem;
+  color: #C8BEB0;
+}
+
+.kds-ticket-total strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: #EEEAD7;
+  font-variant-numeric: tabular-nums;
+  margin-left: 6px;
+}
+
+.kds-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kds-action-btn {
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 0.85rem;
+}
+
+.kds-danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #F6A8A1;
+  background-color: #6D0808;
+  color: #EEEAD7;
+  font-weight: 800;
+}
+
+/* Header KDS Trigger Button */
+.kds-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(238, 234, 215, 0.28);
+  background-color: rgba(38, 32, 25, 0.8);
+  color: #EEEAD7;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.kds-header-btn:hover {
+  border-color: #9DA596;
+  background-color: #6D0808;
+}
+
+/* =========================================================
+   LIGHT MODE OVERRIDES FOR KDS (R-21 & R-34)
+   ========================================================= */
+[data-theme='light'] .kds-modal {
+  background-color: #E7E0D2;
+  color: #2A0B0D;
+  border-color: rgba(42, 11, 13, 0.22);
+}
+
+[data-theme='light'] .kds-ledger,
+[data-theme='light'] .kds-ticket {
+  background-color: #F5EFE1;
+  border-color: rgba(42, 11, 13, 0.22);
+}
+
+[data-theme='light'] .kds-metric-label,
+[data-theme='light'] .kds-split-item dt,
+[data-theme='light'] .kds-ticket-time,
+[data-theme='light'] .kds-ticket-guest,
+[data-theme='light'] .kds-item-sub,
+[data-theme='light'] .kds-ticket-total {
+  color: #533A3B;
+}
+
+[data-theme='light'] .kds-metric-val,
+[data-theme='light'] .kds-split-item dd,
+[data-theme='light'] .kds-ticket-code,
+[data-theme='light'] .kds-item-name,
+[data-theme='light'] .kds-item-price,
+[data-theme='light'] .kds-ticket-total strong {
+  color: #2A0B0D;
+}
+
+[data-theme='light'] .kds-split-item {
+  border-left-color: rgba(42, 11, 13, 0.2);
+}
+
+[data-theme='light'] .kds-filter-btn {
+  background-color: #F5EFE1;
+  color: #2A0B0D;
+  border-color: rgba(42, 11, 13, 0.28);
+}
+
+[data-theme='light'] .kds-filter-btn:hover {
+  border-color: #6D0808;
+}
+
+[data-theme='light'] .kds-filter-btn.is-active {
+  background-color: #6D0808;
+  border-color: #6D0808;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .kds-stage-pending,
+[data-theme='light'] .kds-pay-tag {
+  background-color: #E7E0D2;
+  color: #2A0B0D;
+  border-color: rgba(42, 11, 13, 0.28);
+}
+
+[data-theme='light'] .kds-stage-preparing {
+  background-color: #6D0808;
+  color: #F5EFE1;
+  border-color: #6D0808;
+}
+
+[data-theme='light'] .kds-stage-ready,
+[data-theme='light'] .kds-stage-completed {
+  background-color: #2A0B0D;
+  color: #F5EFE1;
+  border-color: #2A0B0D;
+}
+
+[data-theme='light'] .kds-stage-cancelled,
+[data-theme='light'] .kds-pay-refunded,
+[data-theme='light'] .kds-pay-cancelled {
+  background-color: #F5EFE1;
+  color: #8C1111;
+  border-color: #8C1111;
+}
+
+[data-theme='light'] .kds-ticket-footer {
+  border-top-color: rgba(42, 11, 13, 0.16);
+}
+
+[data-theme='light'] .kds-danger-btn {
+  background-color: #8C1111;
+  border-color: #8C1111;
+  color: #F5EFE1;
+}
+
+[data-theme='light'] .kds-header-btn {
+  background-color: #F5EFE1;
+  color: #2A0B0D;
+  border-color: rgba(42, 11, 13, 0.26);
+}
+
+[data-theme='light'] .kds-header-btn:hover {
+  background-color: #6D0808;
+  border-color: #6D0808;
+  color: #F5EFE1;
+}
+
+/* =========================================================
+   KDS RESPONSIVE REFLOW: TABLET (<= 959px) & MOBILE (<= 639px)
+   ========================================================= */
+@media (max-width: 959px) {
+  .kds-modal {
+    padding: 20px 18px 22px;
+  }
+
+  .kds-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kds-search-wrap {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .kds-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .kds-modal {
+    padding: 16px 14px 20px;
+    border-radius: var(--radius-md);
+    max-height: 94dvh;
+  }
+
+  .kds-split-item {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .kds-ticket-top {
+    flex-direction: column;
+  }
+
+  .kds-badges {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .kds-header-btn-label {
+    display: none;
+  }
+}
