@@ -15,7 +15,7 @@ export interface LiveMenuItem extends MenuItem {
 
 export type PaymentMethod = 'cash' | 'qris' | 'card'
 export type OrderStatus = 'pending' | 'preparing' | 'ready' | 'completed' | 'cancelled'
-export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'expired' | 'cancelled'
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'expired' | 'cancelled' | 'refunded'
 export type GatewayProvider = 'midtrans_sandbox' | 'sandbox_simulator' | 'counter_cash'
 
 export interface PosPaymentRecord {
@@ -174,6 +174,21 @@ export async function simulateSandboxPayment(
   if (!res.ok) {
     const errBody = (await res.json().catch(() => ({}))) as { error?: string }
     throw new Error(errBody.error || 'Failed to simulate sandbox payment')
+  }
+  return res.json()
+}
+
+export async function refundOrderPayment(orderCode: string): Promise<{
+  refunded: boolean
+  order: PosOrder
+  payment: PosPaymentRecord | null
+}> {
+  const res = await fetch(apiUrl(`/api/payments/${encodeURIComponent(orderCode)}/refund`), {
+    method: 'POST',
+  })
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { error?: string }
+    throw new Error(errBody.error || 'Failed to refund order')
   }
   return res.json()
 }

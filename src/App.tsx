@@ -36,11 +36,13 @@ import {
   PaymentOrderModal,
   type PaymentSubmitDetails,
 } from './components/PaymentOrderModal'
+import { CashierKdsModal } from './components/CashierKdsModal'
 import {
   createOrder,
   fetchBranches,
   fetchMenu,
   fetchOrders,
+  refundOrderPayment,
   updateOrderStatus,
   type LiveMenuItem,
   type OrderStatus,
@@ -127,6 +129,7 @@ export default function App() {
   const [pickupBranchId, setPickupBranchId] = useState<string>(BRANCHES[0].id)
   const [orderNotes, setOrderNotes] = useState<string>('')
   const [paymentOpen, setPaymentOpen] = useState<boolean>(false)
+  const [kdsOpen, setKdsOpen] = useState<boolean>(false)
   const [inspectOrder, setInspectOrder] = useState<PosOrder | null>(null)
   const [updatingOrderId, setUpdatingOrderId] = useState<number | null>(null)
 
@@ -315,6 +318,7 @@ export default function App() {
       if (event.key === 'Escape') {
         setCartOpen(false)
         setPaymentOpen(false)
+        setKdsOpen(false)
         setInspectOrder(null)
         setAccountOpen(false)
         setSelectedBranch(null)
@@ -642,7 +646,7 @@ export default function App() {
 
   function handleUpdateDemoPaymentStatus(
     orderCode: string,
-    paymentStatus: 'paid' | 'cancelled',
+    paymentStatus: 'paid' | 'cancelled' | 'refunded',
   ): PosOrder | null {
     let updatedOrder: PosOrder | null = null
     setPosOrders((prev) => {
@@ -652,7 +656,10 @@ export default function App() {
         const patched: PosOrder = {
           ...row,
           paymentStatus,
-          status: paymentStatus === 'cancelled' ? 'cancelled' : row.status,
+          status:
+            paymentStatus === 'cancelled' || paymentStatus === 'refunded'
+              ? 'cancelled'
+              : row.status,
           payment: row.payment
             ? {
                 ...row.payment,
@@ -673,6 +680,34 @@ export default function App() {
       return next
     })
     return updatedOrder
+  }
+
+  async function handleCancelOrder(order: PosOrder) {
+    if (order.orderCode.startsWith('DEMO-')) {
+      handleUpdateDemoPaymentStatus(order.orderCode, 'cancelled')
+      return
+    }
+    setUpdatingOrderId(order.id)
+    try {
+      await updateOrderStatus(order.id, 'cancelled')
+      await refreshPosState()
+    } finally {
+      setUpdatingOrderId(null)
+    }
+  }
+
+  async function handleRefundOrder(order: PosOrder) {
+    if (order.orderCode.startsWith('DEMO-')) {
+      handleUpdateDemoPaymentStatus(order.orderCode, 'refunded')
+      return
+    }
+    setUpdatingOrderId(order.id)
+    try {
+      await refundOrderPayment(order.orderCode)
+      await refreshPosState()
+    } finally {
+      setUpdatingOrderId(null)
+    }
   }
 
   async function handleAdvanceStatus(order: PosOrder) {
@@ -921,6 +956,19 @@ export default function App() {
               ) : (
                 <MoonIcon width={18} height={18} aria-hidden="true" />
               )}
+            </button>
+
+            <button
+              type="button"
+              className="kds-header-btn"
+              aria-label={`Open Kitchen and Cashier Desk (${posOrders.length} orders)`}
+              onClick={() => setKdsOpen(true)}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M8 21h8M12 18v3M7 9h4M7 13h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <span className="kds-header-btn-label">POS Desk</span>
             </button>
 
             <button
@@ -2019,6 +2067,29 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* CASHIER & KITCHEN DISPLAY (KDS) MODAL */}
+      <CashierKdsModal
+        open={kdsOpen}
+        onClose={() => setKdsOpen(false)}
+        orders={posOrders}
+        branches={liveBranches}
+        posConnected={posConnected}
+        updatingOrderId={updatingOrderId}
+        onAdvanceStatus={handleAdvanceStatus}
+        onCancelOrder={handleCancelOrder}
+        onRefundOrder={handleRefundOrder}
+        onInspectReceipt={(order) => {
+          setKdsOpen(false)
+          setInspectOrder(order)
+          setPaymentOpen(true)
+        }}
+        onRefresh={refreshPosState}
+        onBrowseMenu={() => {
+          setActiveNav('menu')
+          document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
 
       {/* PAYMENT ORDER WORKSPACE MODAL */}
       <PaymentOrderModal
