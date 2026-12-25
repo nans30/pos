@@ -33,6 +33,10 @@ import {
 } from './components/Icons'
 import { BranchOsmMap } from './components/BranchOsmMap'
 import {
+  PaymentOrderModal,
+  type PaymentSubmitDetails,
+} from './components/PaymentOrderModal'
+import {
   createOrder,
   fetchBranches,
   fetchMenu,
@@ -90,9 +94,11 @@ export default function App() {
   }>({ totalOrders: 0, totalRevenue: 0 })
   const [drawerTab, setDrawerTab] = useState<'bag' | 'orders'>('bag')
   const [customerName, setCustomerName] = useState<string>('')
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash')
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qris')
   const [pickupBranchId, setPickupBranchId] = useState<string>(BRANCHES[0].id)
-  const [checkoutError, setCheckoutError] = useState<string>('')
+  const [orderNotes, setOrderNotes] = useState<string>('')
+  const [paymentOpen, setPaymentOpen] = useState<boolean>(false)
+  const [inspectOrder, setInspectOrder] = useState<PosOrder | null>(null)
   const [updatingOrderId, setUpdatingOrderId] = useState<number | null>(null)
 
   const heroDrinks = useMemo(
@@ -255,8 +261,6 @@ export default function App() {
   const [cart, setCart] = useState<CartEntry[]>([])
   const [cartOpen, setCartOpen] = useState<boolean>(false)
   const [bagPulse, setBagPulse] = useState<boolean>(false)
-  const [checkoutState, setCheckoutState] = useState<'idle' | 'submitting' | 'done'>('idle')
-  const [lastOrderRef, setLastOrderRef] = useState<string>('')
 
   // Account modal state
   const [accountOpen, setAccountOpen] = useState<boolean>(false)
@@ -281,6 +285,8 @@ export default function App() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setCartOpen(false)
+        setPaymentOpen(false)
+        setInspectOrder(null)
         setAccountOpen(false)
         setSelectedBranch(null)
         setMobileMenuOpen((wasOpen) => {
@@ -430,8 +436,6 @@ export default function App() {
   const cartTotal = cartSubtotal + cartTax
 
   function addEntryToCart(entry: Omit<CartEntry, 'quantity'>) {
-    setCheckoutState('idle')
-    setCheckoutError('')
     setDrawerTab('bag')
     setCart((prev) => {
       const existing = prev.find((item) => item.id === entry.id)
@@ -509,34 +513,64 @@ export default function App() {
     }
   }
 
-  async function handleCheckout() {
-    if (cart.length === 0) return
-    setCheckoutState('submitting')
-    setCheckoutError('')
+  async function handlePaymentSubmit(details: PaymentSubmitDetails): Promise<PosOrder> {
+    const order = await createOrder({
+      customerName: details.customerName || signedInEmail || 'Walk-in Guest',
+      branchId: details.branchId,
+      paymentMethod: details.paymentMethod,
+      notes: details.notes,
+      items: cart.map((entry) => ({
+        menuItemId: entry.menuItemId,
+        name: entry.name,
+        unitPrice: entry.price,
+        quantity: entry.quantity,
+        customization: entry.subtitle,
+      })),
+    })
+    setCart([])
+    setOrderNotes('')
+    await refreshPosState()
+    return order
+  }
 
-    try {
-      const order = await createOrder({
-        customerName: customerName.trim() || signedInEmail || 'Walk-in Guest',
-        branchId: pickupBranchId,
-        paymentMethod,
-        items: cart.map((entry) => ({
-          menuItemId: entry.menuItemId,
-          name: entry.name,
-          unitPrice: entry.price,
-          quantity: entry.quantity,
-          customization: entry.subtitle,
-        })),
-      })
-      setLastOrderRef(order.orderCode)
-      setCart([])
-      setCheckoutState('done')
-      await refreshPosState()
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Unable to reach Hono POS API.'
-      setCheckoutError(message)
-      setCheckoutState('idle')
+  function handleSaveDemoOrder(details: PaymentSubmitDetails): PosOrder {
+    const subtotalVal = Number(
+      cart.reduce((sum, entry) => sum + entry.price * entry.quantity, 0).toFixed(2),
+    )
+    const taxVal = Number((subtotalVal * 0.08875).toFixed(2))
+    const totalVal = Number((subtotalVal + taxVal).toFixed(2))
+    const demoId = Date.now()
+    const suffix = String(demoId).slice(-4)
+    const demoOrder: PosOrder = {
+      id: demoId,
+      orderCode: `DEMO-${suffix}`,
+      customerName: details.customerName || signedInEmail || 'Walk-in Guest',
+      branchId: details.branchId,
+      paymentMethod: details.paymentMethod,
+      status: 'pending',
+      subtotal: subtotalVal,
+      tax: taxVal,
+      total: totalVal,
+      notes: details.notes ?? null,
+      createdAt: new Date().toISOString(),
+      items: cart.map((entry, idx) => ({
+        id: idx + 1,
+        menuItemId: entry.menuItemId ?? null,
+        name: entry.name,
+        unitPrice: entry.price,
+        quantity: entry.quantity,
+        customization: entry.subtitle,
+      })),
     }
+
+    setPosOrders((prev) => [demoOrder, ...prev])
+    setPosSummary((prev) => ({
+      totalOrders: prev.totalOrders + 1,
+      totalRevenue: Number((prev.totalRevenue + totalVal).toFixed(2)),
+    }))
+    setCart([])
+    setOrderNotes('')
+    return demoOrder
   }
 
   async function handleAdvanceStatus(order: PosOrder) {
@@ -549,6 +583,14 @@ export default function App() {
     }
     const next = nextMap[order.status]
     if (!next) return
+
+    if (order.orderCode.startsWith('DEMO-')) {
+      setPosOrders((prev) =>
+        prev.map((row) => (row.id === order.id ? { ...row, status: next } : row)),
+      )
+      return
+    }
+
     setUpdatingOrderId(order.id)
     try {
       await updateOrderStatus(order.id, next)
@@ -1751,56 +1793,39 @@ export default function App() {
                             </li>
                           ))}
                         </ul>
-                        {order.status !== 'completed' && order.status !== 'cancelled' && (
+                        <div className="pos-order-actions">
+                          {order.status !== 'completed' && order.status !== 'cancelled' && (
+                            <button
+                              type="button"
+                              className="btn btn-outline-light pos-advance-btn"
+                              disabled={updatingOrderId === order.id}
+                              onClick={() => handleAdvanceStatus(order)}
+                            >
+                              {updatingOrderId === order.id
+                                ? 'Updating...'
+                                : order.status === 'pending'
+                                  ? 'Mark Preparing'
+                                  : order.status === 'preparing'
+                                    ? 'Mark Ready'
+                                    : 'Complete Order'}
+                            </button>
+                          )}
                           <button
                             type="button"
                             className="btn btn-outline-light pos-advance-btn"
-                            disabled={updatingOrderId === order.id}
-                            onClick={() => handleAdvanceStatus(order)}
+                            onClick={() => {
+                              setCartOpen(false)
+                              setInspectOrder(order)
+                              setPaymentOpen(true)
+                            }}
                           >
-                            {updatingOrderId === order.id
-                              ? 'Updating...'
-                              : order.status === 'pending'
-                                ? 'Mark Preparing'
-                                : order.status === 'preparing'
-                                  ? 'Mark Ready'
-                                  : 'Complete Order'}
+                            View Receipt
                           </button>
-                        )}
+                        </div>
                       </li>
                     ))}
                   </ul>
                 )}
-              </div>
-            ) : checkoutState === 'done' ? (
-              <div className="state-panel" role="status">
-                <h3>POS Order Saved</h3>
-                <p>
-                  Order <strong>{lastOrderRef}</strong> has been stored in
-                  PostgreSQL and queued for pickup.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-                  <button
-                    type="button"
-                    className="btn btn-lime"
-                    onClick={() => {
-                      setCheckoutState('idle')
-                      setDrawerTab('orders')
-                    }}
-                  >
-                    View POS Queue
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-outline-light"
-                    onClick={() => {
-                      setCheckoutState('idle')
-                      setCartOpen(false)
-                    }}
-                  >
-                    Continue
-                  </button>
-                </div>
               </div>
             ) : cart.length === 0 ? (
               <div className="state-panel">
@@ -1858,60 +1883,6 @@ export default function App() {
                   ))}
                 </ul>
 
-                <div className="pos-checkout-fields">
-                  <div className="pos-field">
-                    <label htmlFor="pos-customer" className="pos-label">
-                      Customer Name
-                    </label>
-                    <input
-                      id="pos-customer"
-                      type="text"
-                      className="pos-input"
-                      placeholder="Walk-in Guest"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                    />
-                  </div>
-                  <div className="pos-field">
-                    <label htmlFor="pos-branch" className="pos-label">
-                      Pickup Branch
-                    </label>
-                    <select
-                      id="pos-branch"
-                      className="pos-input"
-                      value={pickupBranchId}
-                      onChange={(e) => setPickupBranchId(e.target.value)}
-                    >
-                      {liveBranches.map((branch) => (
-                        <option key={branch.id} value={branch.id}>
-                          {branch.city} · {branch.district}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="pos-field">
-                    <span className="pos-label">Payment Method</span>
-                    <div className="pos-pay-row">
-                      {(['cash', 'qris', 'card'] as const).map((method) => (
-                        <button
-                          key={method}
-                          type="button"
-                          className={`pos-pay-btn ${paymentMethod === method ? 'is-active' : ''}`}
-                          onClick={() => setPaymentMethod(method)}
-                        >
-                          {method.toUpperCase()}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {checkoutError && (
-                  <p className="form-error" role="alert">
-                    {checkoutError}
-                  </p>
-                )}
-
                 <div className="cart-summary">
                   <div className="summary-row">
                     <span>Subtotal</span>
@@ -1928,12 +1899,13 @@ export default function App() {
                   <button
                     type="button"
                     className="btn btn-lime"
-                    disabled={checkoutState === 'submitting'}
-                    onClick={handleCheckout}
+                    onClick={() => {
+                      setCartOpen(false)
+                      setInspectOrder(null)
+                      setPaymentOpen(true)
+                    }}
                   >
-                    {checkoutState === 'submitting'
-                      ? 'Saving to PostgreSQL...'
-                      : 'Submit POS Order'}
+                    Proceed to Payment · ${cartTotal.toFixed(2)}
                   </button>
                 </div>
               </>
@@ -1941,6 +1913,36 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* PAYMENT ORDER WORKSPACE MODAL */}
+      <PaymentOrderModal
+        open={paymentOpen}
+        onClose={() => setPaymentOpen(false)}
+        cart={cart}
+        branches={liveBranches}
+        customerName={customerName}
+        onCustomerNameChange={setCustomerName}
+        pickupBranchId={pickupBranchId}
+        onPickupBranchChange={setPickupBranchId}
+        paymentMethod={paymentMethod}
+        onPaymentMethodChange={setPaymentMethod}
+        orderNotes={orderNotes}
+        onOrderNotesChange={setOrderNotes}
+        onUpdateQuantity={updateQuantity}
+        onBrowseMenu={() => {
+          setActiveNav('menu')
+          document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })
+        }}
+        onSubmitOrder={handlePaymentSubmit}
+        onSaveDemoOrder={handleSaveDemoOrder}
+        onViewQueue={() => {
+          setDrawerTab('orders')
+          setCartOpen(true)
+        }}
+        posConnected={posConnected}
+        inspectOrder={inspectOrder}
+        onClearInspectOrder={() => setInspectOrder(null)}
+      />
 
       {/* MEMBER ACCOUNT MODAL */}
       {accountOpen && (
