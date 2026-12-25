@@ -519,6 +519,9 @@ export default function App() {
       branchId: details.branchId,
       paymentMethod: details.paymentMethod,
       notes: details.notes,
+      cashTendered: details.cashTendered,
+      cashChange: details.cashChange,
+      cardLast4: details.cardLast4,
       items: cart.map((entry) => ({
         menuItemId: entry.menuItemId,
         name: entry.name,
@@ -1939,6 +1942,7 @@ export default function App() {
           setDrawerTab('orders')
           setCartOpen(true)
         }}
+        onRefreshOrders={refreshPosState}
         posConnected={posConnected}
         inspectOrder={inspectOrder}
         onClearInspectOrder={() => setInspectOrder(null)}

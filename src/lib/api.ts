@@ -7,6 +7,26 @@ export interface LiveMenuItem extends MenuItem {
 
 export type PaymentMethod = 'cash' | 'qris' | 'card'
 export type OrderStatus = 'pending' | 'preparing' | 'ready' | 'completed' | 'cancelled'
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'expired' | 'cancelled'
+export type GatewayProvider = 'midtrans_sandbox' | 'sandbox_simulator' | 'counter_cash'
+
+export interface PosPaymentRecord {
+  orderCode: string
+  provider: GatewayProvider
+  gatewayTransactionId: string
+  paymentMethod: PaymentMethod
+  status: PaymentStatus
+  grossAmountCents: number
+  grossAmountIdr: number
+  qrString: string | null
+  qrUrl: string | null
+  redirectUrl: string | null
+  cardLast4: string | null
+  cashTendered: number | null
+  cashChange: number | null
+  expiresAt: string | null
+  paidAt: string | null
+}
 
 export interface PosOrderItem {
   id: number
@@ -23,13 +43,17 @@ export interface PosOrder {
   customerName: string
   branchId: string | null
   paymentMethod: PaymentMethod
+  paymentStatus?: PaymentStatus
   status: OrderStatus
   subtotal: number
   tax: number
   total: number
+  cashTendered?: number | null
+  cashChange?: number | null
   notes: string | null
   createdAt: string
   items: PosOrderItem[]
+  payment?: PosPaymentRecord | null
 }
 
 export interface CreateOrderPayload {
@@ -37,6 +61,9 @@ export interface CreateOrderPayload {
   branchId?: string
   paymentMethod: PaymentMethod
   notes?: string
+  cashTendered?: number
+  cashChange?: number
+  cardLast4?: string
   items: {
     menuItemId?: string
     name: string
@@ -103,4 +130,36 @@ export async function updateOrderStatus(
     order: { id: number; orderCode: string; status: OrderStatus }
   }
   return data.order
+}
+
+export async function fetchPaymentStatus(orderCode: string): Promise<{
+  orderCode: string
+  paymentStatus: PaymentStatus
+  order: PosOrder
+  payment: PosPaymentRecord | null
+}> {
+  const res = await fetch(`/api/payments/${encodeURIComponent(orderCode)}/status`)
+  if (!res.ok) throw new Error('Failed to check payment status')
+  return res.json()
+}
+
+export async function simulateSandboxPayment(
+  orderCode: string,
+  action: 'settle' | 'expire' | 'cancel',
+): Promise<{
+  simulated: boolean
+  action: string
+  order: PosOrder
+  payment: PosPaymentRecord | null
+}> {
+  const res = await fetch(`/api/payments/${encodeURIComponent(orderCode)}/simulate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action }),
+  })
+  if (!res.ok) {
+    const errBody = (await res.json().catch(() => ({}))) as { error?: string }
+    throw new Error(errBody.error || 'Failed to simulate sandbox payment')
+  }
+  return res.json()
 }

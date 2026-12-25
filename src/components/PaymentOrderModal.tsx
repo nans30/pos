@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { BranchLocation } from '../data/catalog'
-import type { PaymentMethod, PosOrder } from '../lib/api'
+import {
+  fetchPaymentStatus,
+  simulateSandboxPayment,
+  type PaymentMethod,
+  type PosOrder,
+} from '../lib/api'
 import { CloseIcon } from './Icons'
 
 export interface PaymentCartEntry {
@@ -21,6 +26,7 @@ export interface PaymentSubmitDetails {
   notes?: string
   cashTendered?: number
   cashChange?: number
+  cardLast4?: string
 }
 
 interface PaymentOrderModalProps {
@@ -41,6 +47,7 @@ interface PaymentOrderModalProps {
   onSubmitOrder: (details: PaymentSubmitDetails) => Promise<PosOrder>
   onSaveDemoOrder: (details: PaymentSubmitDetails) => PosOrder
   onViewQueue: () => void
+  onRefreshOrders: () => Promise<void>
   posConnected: boolean
   inspectOrder: PosOrder | null
   onClearInspectOrder: () => void
@@ -191,14 +198,18 @@ export function PaymentOrderModal({
   onSubmitOrder,
   onSaveDemoOrder,
   onViewQueue,
+  onRefreshOrders,
   posConnected,
   inspectOrder,
   onClearInspectOrder,
 }: PaymentOrderModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [sandboxBusy, setSandboxBusy] = useState(false)
+  const [sandboxStatusMsg, setSandboxStatusMsg] = useState('')
   const [apiError, setApiError] = useState('')
   const [validationError, setValidationError] = useState('')
+  const [pendingOrder, setPendingOrder] = useState<PosOrder | null>(null)
   const [receipt, setReceipt] = useState<ReceiptContext | null>(null)
 
   // Method-specific state
@@ -249,7 +260,7 @@ export function PaymentOrderModal({
       return null
     }
 
-    if (paymentMethod === 'qris' && !qrisScanned) {
+    if (paymentMethod === 'qris' && !posConnected && !qrisScanned) {
       setValidationError('Confirm that the QRIS scan has been completed before continuing.')
       return null
     }
@@ -296,6 +307,10 @@ export function PaymentOrderModal({
       notes: orderNotes.trim() || undefined,
       cashTendered: paymentMethod === 'cash' ? validCashNum : undefined,
       cashChange: paymentMethod === 'cash' ? Math.max(0, cashChange) : undefined,
+      cardLast4:
+        paymentMethod === 'card'
+          ? cardNumber.replace(/\D/g, '').slice(-4)
+          : undefined,
     }
   }
 
@@ -306,14 +321,19 @@ export function PaymentOrderModal({
 
     setSubmitting(true)
     setApiError('')
+    setSandboxStatusMsg('')
     try {
       const savedOrder = await onSubmitOrder(payload)
-      setReceipt({
-        order: savedOrder,
-        isDemo: false,
-        cashTendered: payload.cashTendered,
-        cashChange: payload.cashChange,
-      })
+      if (savedOrder.paymentStatus === 'pending' && savedOrder.payment) {
+        setPendingOrder(savedOrder)
+      } else {
+        setReceipt({
+          order: savedOrder,
+          isDemo: false,
+          cashTendered: payload.cashTendered,
+          cashChange: payload.cashChange,
+        })
+      }
       setQrisScanned(false)
     } catch (err) {
       const msg =
@@ -340,8 +360,56 @@ export function PaymentOrderModal({
     setQrisScanned(false)
   }
 
+  async function handleSandboxAction(action: 'settle' | 'cancel') {
+    if (!pendingOrder) return
+    setSandboxBusy(true)
+    setSandboxStatusMsg('')
+    try {
+      const res = await simulateSandboxPayment(pendingOrder.orderCode, action)
+      await onRefreshOrders()
+      if (action === 'settle') {
+        setPendingOrder(null)
+        setReceipt({ order: res.order, isDemo: false })
+      } else {
+        setPendingOrder(null)
+        setSandboxStatusMsg(`Order ${res.order.orderCode} was cancelled in Sandbox.`)
+      }
+    } catch (err) {
+      setSandboxStatusMsg(
+        err instanceof Error ? err.message : 'Unable to reach Sandbox payment endpoint.',
+      )
+    } finally {
+      setSandboxBusy(false)
+    }
+  }
+
+  async function handleCheckSandboxStatus() {
+    if (!pendingOrder) return
+    setSandboxBusy(true)
+    setSandboxStatusMsg('')
+    try {
+      const res = await fetchPaymentStatus(pendingOrder.orderCode)
+      await onRefreshOrders()
+      if (res.paymentStatus === 'paid') {
+        setPendingOrder(null)
+        setReceipt({ order: res.order, isDemo: false })
+      } else {
+        setPendingOrder(res.order)
+        setSandboxStatusMsg(`Gateway status: ${res.paymentStatus.toUpperCase()}.`)
+      }
+    } catch (err) {
+      setSandboxStatusMsg(
+        err instanceof Error ? err.message : 'Could not refresh gateway status.',
+      )
+    } finally {
+      setSandboxBusy(false)
+    }
+  }
+
   function handleCloseAll() {
     setReceipt(null)
+    setPendingOrder(null)
+    setSandboxStatusMsg('')
     setApiError('')
     setValidationError('')
     setCashInput(null)
@@ -351,7 +419,9 @@ export function PaymentOrderModal({
 
   const ctaLabel =
     paymentMethod === 'qris'
-      ? `Confirm QRIS Payment · $${total.toFixed(2)}`
+      ? posConnected
+        ? `Generate QRIS Sandbox · $${total.toFixed(2)}`
+        : `Confirm QRIS Payment · $${total.toFixed(2)}`
       : paymentMethod === 'card'
         ? `Pay $${total.toFixed(2)} by Card`
         : `Record Cash Payment · $${total.toFixed(2)}`
@@ -395,8 +465,103 @@ export function PaymentOrderModal({
           </div>
         </div>
 
-        {/* STATE 1: PAID RECEIPT */}
-        {displayedReceipt ? (
+        {/* STATE 0: PENDING SANDBOX GATEWAY PAYMENT */}
+        {pendingOrder && pendingOrder.payment ? (
+          <div className="pay-receipt-view" role="status" aria-live="polite">
+            <div className="pay-receipt-banner">
+              <QrIcon />
+              <div>
+                <h3>Awaiting Sandbox Payment ({pendingOrder.orderCode})</h3>
+                <p>
+                  Provider:{' '}
+                  <strong>
+                    {pendingOrder.payment.provider === 'midtrans_sandbox'
+                      ? 'Midtrans Sandbox (Live API)'
+                      : 'Sandbox Simulator (Midtrans-Compatible)'}
+                  </strong>{' '}
+                  · Trx ID: <strong>{pendingOrder.payment.gatewayTransactionId}</strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="pay-receipt-sheet">
+              <div className="pay-qris-panel">
+                <div className="pay-qris-box">
+                  {pendingOrder.payment.qrUrl ? (
+                    <img
+                      src={pendingOrder.payment.qrUrl}
+                      alt={`Midtrans Sandbox QRIS for ${pendingOrder.orderCode}`}
+                      width={164}
+                      height={164}
+                      className="pay-qris-svg"
+                    />
+                  ) : (
+                    <DemoQrisSvg
+                      seed={pendingOrder.payment.qrString ?? pendingOrder.orderCode}
+                      amountLabel={`$${pendingOrder.total.toFixed(2)}`}
+                    />
+                  )}
+                </div>
+
+                <div className="pay-qris-info">
+                  <p className="pay-qris-merchant">
+                    <strong>{pendingOrder.paymentMethod.toUpperCase()}</strong> ·{' '}
+                    {pendingOrder.customerName}
+                  </p>
+                  <p className="pay-qris-amount">
+                    ${pendingOrder.total.toFixed(2)} (Rp{' '}
+                    {pendingOrder.payment.grossAmountIdr.toLocaleString('id-ID')})
+                  </p>
+                  <p className="pay-disclaimer">
+                    Complete payment in Midtrans Sandbox or use the simulator button
+                    below to trigger a settlement webhook locally.
+                  </p>
+                  {pendingOrder.payment.redirectUrl && (
+                    <a
+                      href={pendingOrder.payment.redirectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn pay-btn-secondary"
+                    >
+                      Open Midtrans Sandbox Page
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {sandboxStatusMsg && (
+                <p className="pay-receipt-note">{sandboxStatusMsg}</p>
+              )}
+            </div>
+
+            <div className="pay-receipt-actions">
+              <button
+                type="button"
+                className="btn pay-btn-ghost"
+                disabled={sandboxBusy}
+                onClick={() => handleSandboxAction('cancel')}
+              >
+                Cancel Order
+              </button>
+              <button
+                type="button"
+                className="btn pay-btn-secondary"
+                disabled={sandboxBusy}
+                onClick={handleCheckSandboxStatus}
+              >
+                {sandboxBusy ? 'Checking...' : 'Check Payment Status'}
+              </button>
+              <button
+                type="button"
+                className="btn pay-btn-primary"
+                disabled={sandboxBusy}
+                onClick={() => handleSandboxAction('settle')}
+              >
+                {sandboxBusy ? 'Settling...' : 'Simulate Sandbox Paid'}
+              </button>
+            </div>
+          </div>
+        ) : displayedReceipt ? (
           <div className="pay-receipt-view" role="status" aria-live="polite">
             <div className="pay-receipt-banner">
               <CheckMarkIcon />
