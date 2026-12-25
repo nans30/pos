@@ -1,0 +1,10 @@
+{
+  "name": "caire-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts CaireMotion30s out/caire-coffee-motion-30s.mp4 --codec h264 --crf 17 --pixel-format yuv420p",
+    "render:portrait": "remotion render src/index.ts CaireMotion30sPortrait out/caire-coffee-motion-30s-ig-story.mp4 --codec h264 --crf 17 --pixel-format yuv420p"
+  }
+}
