@@ -7401,6 +7401,11 @@ textarea {
 }
 
 @media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
   body * {
     visibility: hidden;
   }
@@ -7408,14 +7413,22 @@ textarea {
   .pay-receipt-sheet,
   .pay-receipt-sheet * {
     visibility: visible;
+    color: #000000 !important;
   }
 
   .pay-receipt-sheet {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 72mm !important;
     background: #FFFFFF !important;
-    color: #000000 !important;
     border: 0 !important;
-    padding: 24px !important;
+    padding: 8px !important;
+    font-size: 11px !important;
+  }
+
+  .pay-receipt-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
   }
 }
